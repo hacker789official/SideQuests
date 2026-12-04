@@ -1,7 +1,8 @@
+import { clerkMiddleware } from "@clerk/nextjs/server"
 import { NextResponse, type NextRequest } from "next/server"
 import { checkRateLimit } from "@/lib/security/rate-limiter"
 
-export function middleware(request: NextRequest) {
+function applySecurityAndRateLimit(request: NextRequest) {
   const forwardedFor = request.headers.get("x-forwarded-for")
   const realIp = request.headers.get("x-real-ip")
   const clientIp = forwardedFor
@@ -49,8 +50,14 @@ export function middleware(request: NextRequest) {
   return response
 }
 
+export default clerkMiddleware(async (_auth, request) =>
+  applySecurityAndRateLimit(request as NextRequest)
+)
+
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/(api|trpc)(.*)",
+    "/__clerk/(.*)",
   ],
 }

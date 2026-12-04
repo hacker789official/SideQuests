@@ -14,6 +14,7 @@ import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { DynamicProviders } from "@/components/dynamic-providers"
 import { AdBlockNotice } from "@/components/adblock-notice"
 import { MobileBottomNav } from "@/components/mobile-bottom-nav"
+import { ClerkAuthProvider } from "@/components/clerk-auth-provider"
 
 export const runtime = "nodejs"
 
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           GeistSans.variable
         )}
       >
+        <ClerkAuthProvider enabled={Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)}>
         <HolyLoader color="#ccc" />
           <div className="relative flex min-h-screen flex-col theme-ocean" data-sq-theme="ocean" vaul-drawer-wrapper="">
             <GridBg />
@@ -63,6 +65,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           <DynamicProviders />
         
         <Toaster />
+        </ClerkAuthProvider>
       </body>
     </html>
   )

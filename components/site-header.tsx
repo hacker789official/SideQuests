@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { User, Zap } from "lucide-react"
+import { Sparkles, User, Zap } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -71,6 +71,18 @@ export const SiteHeader = () => {
           </Suspense>
 
           <SiteSettings />
+
+          <Link
+            href="/subscribe"
+            aria-label="SideQuests Membership"
+            title="Membership"
+            className="inline-flex size-9 shrink-0 items-center justify-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] text-cyan-100 transition hover:border-cyan-200/40 hover:bg-cyan-300/[0.12] sm:w-auto sm:px-3"
+          >
+            <Sparkles className="size-4" />
+            <span className="hidden text-[11px] font-bold uppercase tracking-wider sm:inline">
+              Membership
+            </span>
+          </Link>
 
           <Button
             variant="outline"

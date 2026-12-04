@@ -1,4 +1,5 @@
 import { hydrateMediaProgressFromSync } from "@/lib/local-watch-data"
+import { getProfileWatchData, syncProfileWatchData } from "@/lib/profile-account"
 
 export const WATCH_DATA_UPDATED = "WATCH_DATA_UPDATED"
 
@@ -15,6 +16,7 @@ export type AccountSummary = {
   email: string
   displayName: string
   username: string
+  clerkUserId?: string
   accountCode: string
   createdAt: string
   updatedAt: string
@@ -42,8 +44,8 @@ export const signInAccount = (username: string, pin: string) =>
 
 export const signOutAccount = () => api<{ ok: boolean }>("/api/account", { method: "POST", body: JSON.stringify({ action: "logout" }) })
 export const getAccountSession = () => api<{ account: AccountSummary | null }>("/api/account?action=me")
-export const retrieveFromCloud = async (): Promise<WatchData | null> => { try { return (await api<{ data: WatchData }>("/api/account?action=data")).data } catch { return null } }
-export const syncToCloud = async (data: WatchData): Promise<boolean> => { try { await api("/api/account", { method: "POST", body: JSON.stringify({ action: "sync", data }) }); return true } catch { return false } }
+export const retrieveFromCloud = async (): Promise<WatchData | null> => { try { return (await getProfileWatchData()).data } catch { return null } }
+export const syncToCloud = async (data: WatchData): Promise<boolean> => { try { await syncProfileWatchData(data); return true } catch (error) { console.error("Profile sync failed", error); return false } }
 export const syncToAccountCloud = async (_identifier: string, _pin: string, data: WatchData, _force = false): Promise<boolean> => syncToCloud(data)
 export const retrieveFromAccountCloud = async (_identifier?: string, _pin?: string) => retrieveFromCloud()
 export const getLastSyncTime = async (_identifier?: string, _pin?: string) => { const data = await retrieveFromCloud(); return data?.updated_at ? Date.parse(data.updated_at) : null }

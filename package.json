@@ -20,6 +20,7 @@
   "dependencies": {
     "@capacitor/android": "^8.5.0",
     "@capacitor/core": "^8.5.0",
+    "@clerk/nextjs": "^7.10.13",
     "@next/third-parties": "^16.3.6",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-aspect-ratio": "^1.1.2",
@@ -60,6 +61,7 @@
     "react-dom": "^18.3.1",
     "sharp": "^0.35.4",
     "sonner": "^2.0.1",
+    "stripe": "^23.2.0",
     "tailwind-merge": "^1.14.0",
     "tailwindcss-animate": "^1.0.7",
     "use-debounce": "^10.0.1",

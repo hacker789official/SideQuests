@@ -5,8 +5,8 @@ import Link from "next/link"
 import { Bookmark, Cloud, Loader2, Play, Sparkles } from "lucide-react"
 
 import { getLocalWatchData } from "@/lib/local-watch-data"
-import { getSyncCredentials } from "@/lib/sync-config"
 import { getWatchData } from "@/lib/watch-data"
+import { useAuthSession } from "@/hooks/use-auth-session"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { HistoryCardWrapper } from "@/components/history-card-wrapper"
@@ -41,14 +41,12 @@ const lastActivity = (item: LibraryItem) =>
 export default function LibraryPage() {
   const [watchlist, setWatchlist] = useState<LibraryItem[]>([])
   const [history, setHistory] = useState<LibraryItem[]>([])
-  const [syncEmail, setSyncEmail] = useState<string | null>(null)
   const [showSyncDialog, setShowSyncDialog] = useState(false)
   const [loading, setLoading] = useState(true)
+  const { user } = useAuthSession()
 
   const loadData = useCallback(async () => {
     try {
-      const credentials = getSyncCredentials()
-      setSyncEmail(credentials?.email || null)
       const watchData = await getWatchData()
       const localData = getLocalWatchData()
       const saved = watchData?.watches
@@ -111,14 +109,14 @@ export default function LibraryPage() {
         >
           <span
             className={
-              syncEmail
+              user
                 ? "sq-library__sync-dot is-connected"
                 : "sq-library__sync-dot"
             }
           />
           <span>
-            <b>{syncEmail ? "Synced" : "Sync across devices"}</b>
-            <small>{syncEmail || "This device only"}</small>
+            <b>{user ? "Synced profile" : "Sign in to sync"}</b>
+            <small>{user ? user.email : "This device only"}</small>
           </span>
           <Cloud className="size-4" />
         </button>

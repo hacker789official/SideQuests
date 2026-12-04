@@ -128,6 +128,11 @@ export const startAutoSync = () => {
 }
 
 export const stopAutoSync = () => {
+  if (syncTimeout) {
+    clearTimeout(syncTimeout)
+    syncTimeout = null
+  }
+
   if (syncInterval) {
     clearInterval(syncInterval)
     syncInterval = null

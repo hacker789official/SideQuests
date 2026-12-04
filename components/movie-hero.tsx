@@ -2,14 +2,26 @@ import Link from "next/link"
 import { Movie } from "@/tmdb/models"
 import { Play, Zap } from "lucide-react"
 
+import { HeroTrailerPreview } from "@/components/hero-trailer-preview"
 import { MediaBackdrop } from "@/components/media-backdrop"
+import {
+  SideQuestShuffle,
+  type ShuffleChoice,
+} from "@/components/sidequest-shuffle"
 
 interface MovieHeroProps {
   movies: Movie[]
   label: string
+  trailerKey?: string
+  shuffleChoices?: ShuffleChoice[]
 }
 
-export const MovieHero: React.FC<MovieHeroProps> = ({ movies, label }) => {
+export const MovieHero: React.FC<MovieHeroProps> = ({
+  movies,
+  label,
+  trailerKey,
+  shuffleChoices = [],
+}) => {
   const item = movies[0]
 
   if (!item) {
@@ -76,6 +88,11 @@ export const MovieHero: React.FC<MovieHeroProps> = ({ movies, label }) => {
             >
               <Play className="size-4 fill-current" /> PLAY TITLE
             </Link>
+            <SideQuestShuffle
+              choices={shuffleChoices}
+              featuredMovieId={item.id}
+            />
+            <HeroTrailerPreview trailerKey={trailerKey} />
           </div>
         </div>
       </div>

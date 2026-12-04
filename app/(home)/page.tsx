@@ -55,9 +55,35 @@ export default async function Home() {
     tmdb.trending.tv({ time: "day", page: "1" }),
   ])
 
+  const featured = movies[0]
+  const trailerKey = featured
+    ? await tmdb.movie
+        .videos({ id: featured.id })
+        .then(
+          (response) =>
+            response.results.find(
+              (video) => video.site === "YouTube" && video.type === "Trailer"
+            )?.key
+        )
+        .catch(() => undefined)
+    : undefined
+  const shuffleChoices = [
+    ...movies
+      .slice(0, 8)
+      .map((item) => ({ id: item.id, mediaType: "movie" as const })),
+    ...tvShows
+      .slice(0, 8)
+      .map((item) => ({ id: item.id, mediaType: "tv" as const })),
+  ]
+
   return (
     <main className="sq-home">
-      <MovieHero movies={movies} label="THE ARCADE SELECTS" />
+      <MovieHero
+        movies={movies}
+        label="THE ARCADE SELECTS"
+        trailerKey={trailerKey}
+        shuffleChoices={shuffleChoices}
+      />
       <section className="sq-portals" aria-label="Explore SideQuests">
         <div className="sq-portals__intro">
           <p>

@@ -1,76 +1,103 @@
-# SideQuests
+<div align="center">
+  <img src="https://raw.githubusercontent.com/hacker789official/SideQuests/master/public/images/sidequests-neon-glow.jpg" alt="SideQuests cyan neon visual" width="100%" />
+  <h1>SideQuests</h1>
+  <p><strong>Your next great watch starts with a side quest.</strong></p>
+  <p>A cinematic, cyan-lit discovery experience for movies, series, and anime — with a personal library that remembers where you left off.</p>
+  <p>
+    <a href="https://sidequestsofficial.vercel.app">Open SideQuests</a>
+    ·
+    <a href="https://github.com/hacker789official/SideQuests/issues">Report an issue</a>
+  </p>
+  <p>
+    <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App%20Router-000000?logo=nextdotjs&logoColor=white" />
+    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-React-3178C6?logo=typescript&logoColor=white" />
+    <img alt="Tailwind CSS" src="https://img.shields.io/badge/Tailwind%20CSS-styled-06B6D4?logo=tailwindcss&logoColor=white" />
+    <img alt="Clerk" src="https://img.shields.io/badge/Auth-Clerk-6C47FF?logo=clerk&logoColor=white" />
+  </p>
+</div>
 
-A cinematic web app for discovering movies, TV shows, and anime, built with Next.js 15, Tailwind CSS, and Radix UI. Powered by the TMDB API and AniList.
+---
 
-SideQuests helps you find your next obsession, explore rich media details, select seasons and episodes, and return to titles you have already started.
+## Discover what to watch next
 
-Built by [Arnav Rana](https://arnavrana.netlify.app/).
+SideQuests brings movies, television, and anime into one focused, mobile-friendly place. Browse what is popular, explore titles and episodes, then keep your watchlist and progress close at hand.
 
-## Features
+### Highlights
 
-- **Media Discovery**: Browse movies, TV series, anime, and cast details with genre, date, language, and rating filters.
-- **Cinematic Home**: Explore trending releases through immersive hero sections and carousels.
-- **VidLink HD Player**: Selected movies and TV episodes generate deterministic VidLink URLs with the configured embedded-player customization parameters.
-- **Continue Watching**: Recently explored titles are stored in the browser and can be resumed from the home page.
-- **Watch History**: A separate local-storage-backed history section is available on the home page and in My Library.
-- **Local Privacy**: Watch history, progress, and the history preference remain available in local storage without requiring Supabase.
-- **Optional Account Sync**: Existing account-sync features remain available elsewhere in the application when configured.
-- **Responsive Layout**: Designed for mobile, tablet, and desktop screens with a dark cinematic visual system.
+- **Find your next favorite** — browse and search a broad catalog of films, shows, and anime.
+- **Explore the details** — open title pages, cast information, seasons, and episodes.
+- **Keep your place** — track recent watches and resume from your library.
+- **Make it yours** — organize a watchlist and choose profiles under your account.
+- **A cinematic interface** — cyan glass accents, responsive layouts, and atmospheric hero treatments.
+- **Account-backed sync** — Clerk handles sign-in; Supabase stores account and profile data when configured.
 
-## Tech Stack
+> SideQuests uses TMDB and AniList data sources. Their names and marks belong to their respective owners; this project is not affiliated with or endorsed by either service.
 
-- **Framework**: Next.js 15 App Router, React 18
-- **Styling**: Tailwind CSS, Radix UI primitives, Lucide Icons
-- **Data & API**: TMDB API v3, AniList GraphQL
-- **Playback**: VidLink embedded player
-- **Carousels**: Embla Carousel
+## Built with
 
-## Getting Started
+| Layer | Technologies |
+| --- | --- |
+| Web app | Next.js App Router, React, TypeScript |
+| Interface | Tailwind CSS, Radix UI, Lucide |
+| Identity | Clerk |
+| Durable profile storage | Supabase REST API, server-only credentials |
+| Catalog data | TMDB, AniList GraphQL |
+| Testing | Playwright |
 
-### Prerequisites
+## Run locally
 
-- Node.js 18 or higher
-- TMDB API key and read token
+### Requirements
 
-### Setup
+- Node.js 20 or newer
+- A TMDB API key or read token for catalog requests
+- Clerk and Supabase credentials for account sign-in and cross-device profiles
 
-1. Clone the repository and enter the SideQuests directory:
-   ```bash
-   git clone <your-sidequests-repository-url>
-   cd sidequests
-   ```
+### Install and start
 
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
+```bash
+git clone https://github.com/hacker789official/SideQuests.git
+cd SideQuests
+npm install
+cp .env.example .env.local
+npm run dev
+```
 
-3. Create a `.env.local` file in the root directory:
-   ```env
-   TMDB_API_KEY=
-   TMDB_READ_TOKEN=
+Open [http://localhost:3000](http://localhost:3000).
 
-   # Required by the existing optional account-sync/auth features
-   NEXT_PUBLIC_SUPABASE_URL=
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=
-   ```
+Create `.env.local` with the variables you have configured. Keep secret values server-side and never commit the file:
 
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
+```dotenv
+# Catalog access (use a valid TMDB credential)
+TMDB_API_KEY=
+TMDB_READ_TOKEN=
 
-Open `http://localhost:3000` in your browser.
+# Clerk authentication
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=
+CLERK_SECRET_KEY=
 
-## Available Scripts
+# Durable server-side profile storage
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
 
-- `npm run dev` — Starts the development server.
-- `npm run build` — Builds the application for production.
-- `npm run start` — Runs the built production server.
-- `npm run lint` — Runs Next.js lint checks.
-- `npm run typecheck` — Runs TypeScript type checking.
-- `npm run format:write` — Formats code with Prettier.
+# Optional personalization
+OPENAI_API_KEY=
+```
 
-## License
+`NEXT_PUBLIC_SUPABASE_URL` is also accepted in place of `SUPABASE_URL`; a server-side Supabase secret/service-role key is required for durable profile storage. Do not prefix server secrets with `NEXT_PUBLIC_`. Stripe checkout is intentionally disabled.
 
-Distributed under the MIT License. See `LICENSE` for details.
+To initialize Supabase, apply [`supabase/migrations/202612040001_private_app_store.sql`](./supabase/migrations/202612040001_private_app_store.sql) in the Supabase SQL editor and follow [`SUPABASE_SETUP.md`](./SUPABASE_SETUP.md).
+
+## Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the local development server |
+| `npm run typecheck` | Check TypeScript types |
+| `npm run build` | Create a production build |
+| `npm run test:e2e` | Run the Playwright end-to-end suite |
+
+A valid TMDB credential is needed for build-time catalog requests. Without one, data-backed routes may fail during prerendering.
+
+## Contributing
+
+Issues and focused pull requests are welcome. For larger changes, open an issue first so the scope and expected behavior can be discussed. Please do not include credentials, private account data, or other secrets in issues or commits.
