@@ -50,8 +50,13 @@ function applySecurityAndRateLimit(request: NextRequest) {
   return response
 }
 
-export default clerkMiddleware(async (_auth, request) =>
-  applySecurityAndRateLimit(request as NextRequest)
+export default clerkMiddleware(
+  async (_auth, request) => applySecurityAndRateLimit(request as NextRequest),
+  {
+    frontendApiProxy: {
+      enabled: true,
+    },
+  },
 )
 
 export const config = {

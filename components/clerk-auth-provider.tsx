@@ -51,7 +51,7 @@ function ClerkSessionBridge({ children }: { children: ReactNode }) {
 export function ClerkAuthProvider({ children, enabled }: { children: ReactNode; enabled: boolean }) {
   if (!enabled) return <AuthSessionContext.Provider value={{ session: null, loading: false }}>{children}</AuthSessionContext.Provider>
   return (
-    <ClerkProvider>
+    <ClerkProvider proxyUrl="/__clerk">
       <ClerkSessionBridge>{children}</ClerkSessionBridge>
     </ClerkProvider>
   )
