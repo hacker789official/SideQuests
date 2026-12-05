@@ -7,14 +7,14 @@ import { Button } from "@/components/ui/button"
 import { setSyncCredentials } from "@/lib/sync-config"
 import { stopAutoSync } from "@/lib/auto-sync"
 
-export function ClerkSignOutButton() {
+export function ClerkSignOutButton({ label = false }: { label?: boolean }) {
   const { signOut } = useClerk()
   const [pending, setPending] = useState(false)
   return (
     <Button
       size="sm"
       variant="outline"
-      className="h-7 px-2 text-[11px]"
+      className={label ? "h-9 gap-2 px-3" : "h-7 px-2 text-[11px]"}
       disabled={pending}
       onClick={async () => {
         setPending(true)
@@ -25,6 +25,7 @@ export function ClerkSignOutButton() {
       aria-label="Sign out"
     >
       {pending ? <Loader2 className="size-3 animate-spin" /> : <LogOut className="size-3" />}
+      {label ? <span>Sign out</span> : null}
     </Button>
   )
 }

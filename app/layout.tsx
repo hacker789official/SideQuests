@@ -6,14 +6,9 @@ import HolyLoader from "holy-loader"
 
 import { cn } from "@/lib/utils"
 import { Toaster } from "@/components/ui/toaster"
-import { GridBg } from "@/components/grid-bg"
-import { ScrollTop } from "@/components/scroll-top"
-import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
+import { AppFrame } from "@/components/app-frame"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { DynamicProviders } from "@/components/dynamic-providers"
-import { AdBlockNotice } from "@/components/adblock-notice"
-import { MobileBottomNav } from "@/components/mobile-bottom-nav"
 import { ClerkAuthProvider } from "@/components/clerk-auth-provider"
 
 export const runtime = "nodejs"
@@ -52,16 +47,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
       >
         <ClerkAuthProvider enabled={Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)}>
         <HolyLoader color="#ccc" />
-          <div className="relative flex min-h-screen flex-col theme-ocean" data-sq-theme="ocean" vaul-drawer-wrapper="">
-            <GridBg />
-            <SiteHeader />
-            <AdBlockNotice />
-            <div className="relative flex-1 px-0 pb-24 pt-4 lg:pb-4">{children}</div>
-            <SiteFooter />
-            <MobileBottomNav />
-          </div>
+          <AppFrame>{children}</AppFrame>
           <TailwindIndicator />
-          <ScrollTop />
           <DynamicProviders />
         
         <Toaster />

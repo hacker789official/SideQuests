@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { useAuthSession } from "@/hooks/use-auth-session"
+import { ClerkSignOutButton } from "@/components/clerk-sign-out-button"
 
 interface SyncDialogProps {
   open: boolean
@@ -20,8 +21,11 @@ export default function SyncDialog({ open, onOpenChange }: SyncDialogProps) {
         </DialogHeader>
         {user ? (
           <div className="space-y-3 text-sm text-slate-300">
-            <p>Signed in as {user.email}. Your profiles and saved library sync through your account.</p>
-            <Button className="w-full" onClick={() => onOpenChange(false)}>Done</Button>
+            <p>Signed in as {user.email || user.displayName || user.username}. Your profiles and saved library sync through your account.</p>
+            <div className="flex gap-2">
+              <Button className="flex-1" onClick={() => onOpenChange(false)}>Continue browsing</Button>
+              <ClerkSignOutButton label />
+            </div>
           </div>
         ) : (
           <div className="space-y-4 text-sm text-slate-300">

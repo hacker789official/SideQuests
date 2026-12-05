@@ -13,9 +13,11 @@ import { SiteMenu } from "@/components/site-menu"
 import { SiteNav } from "@/components/site-nav"
 import { SiteSettings } from "@/components/site-settings"
 import SyncDialog from "@/components/sync-dialog"
+import { useAuthSession } from "@/hooks/use-auth-session"
 
 export const SiteHeader = () => {
   const pathname = usePathname()
+  const { user, loading: accountLoading } = useAuthSession()
   const [showSyncDialog, setShowSyncDialog] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
 
@@ -89,10 +91,10 @@ export const SiteHeader = () => {
             size="icon"
             className="size-9 shrink-0 rounded-full border border-cyan-300/15 bg-white/[0.04] text-zinc-300 shadow-sm backdrop-blur-md transition-all hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100 active:scale-95"
             onClick={() => setShowSyncDialog(true)}
-            title="Sync Account"
+            title={accountLoading ? "Checking account" : user ? `Signed in as ${user.email || user.displayName}` : "Sign in"}
           >
             <User className="size-4" />
-            <span className="sr-only">Sync Account</span>
+            <span className="sr-only">{accountLoading ? "Checking account" : user ? "Your account" : "Sign in"}</span>
           </Button>
 
           <div className="2xl:hidden">

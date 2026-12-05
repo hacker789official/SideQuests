@@ -51,7 +51,27 @@ function applySecurityAndRateLimit(request: NextRequest) {
 }
 
 export default clerkMiddleware(
-  async (_auth, request) => applySecurityAndRateLimit(request as NextRequest),
+  async (auth, request) => {
+    const response = applySecurityAndRateLimit(request as NextRequest)
+    if (response.status === 429) return response
+
+    const pathname = request.nextUrl.pathname
+    const isAuthRoute = ["/sign-in", "/sign-up"].some(
+      (route) => pathname === route || pathname.startsWith(`${route}/`),
+    )
+    const isApiRoute =
+      pathname === "/api" || pathname.startsWith("/api/") ||
+      pathname === "/trpc" || pathname.startsWith("/trpc/")
+    const isClerkProxyRoute = pathname === "/__clerk" || pathname.startsWith("/__clerk/")
+
+    if (process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && !isAuthRoute && !isApiRoute && !isClerkProxyRoute) {
+      const signInUrl = new URL("/sign-in", request.url)
+      signInUrl.searchParams.set("redirect_url", `${pathname}${request.nextUrl.search}`)
+      await auth.protect({ unauthenticatedUrl: signInUrl.toString() })
+    }
+
+    return response
+  },
   {
     frontendApiProxy: {
       enabled: true,

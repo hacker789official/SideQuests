@@ -22,7 +22,19 @@ function ClerkSessionBridge({ children }: { children: ReactNode }) {
       window.dispatchEvent(new Event("ACCOUNT_SESSION_UPDATED"))
       return
     }
-    setLoading(true)
+    const email = user.primaryEmailAddress?.emailAddress || user.emailAddresses[0]?.emailAddress || ""
+    const fallbackSession: SessionAccount = {
+      email,
+      displayName: user.fullName || user.firstName || email.split("@")[0] || "SideQuests member",
+      username: user.username || user.id,
+      clerkUserId: user.id,
+      accountCode: "",
+      createdAt: "",
+      updatedAt: "",
+    }
+    setSession(fallbackSession)
+    setLoading(false)
+    window.dispatchEvent(new Event("ACCOUNT_SESSION_UPDATED"))
     fetch("/api/account?action=me", { cache: "no-store", credentials: "include" })
       .then(async (response) => {
         const payload = await response.json().catch(() => ({}))
@@ -31,18 +43,16 @@ function ClerkSessionBridge({ children }: { children: ReactNode }) {
       })
       .then((account) => {
         if (!active) return
-        setSession(account)
-        setLoading(false)
+        setSession(account || fallbackSession)
         window.dispatchEvent(new Event("ACCOUNT_SESSION_UPDATED"))
       })
       .catch(() => {
         if (!active) return
-        setSession(null)
-        setLoading(false)
+        setSession(fallbackSession)
         window.dispatchEvent(new Event("ACCOUNT_SESSION_UPDATED"))
       })
     return () => { active = false }
-  }, [isLoaded, isSignedIn, user?.id])
+  }, [isLoaded, isSignedIn, user])
 
   const value = useMemo(() => ({ session, loading: !isLoaded || loading }), [session, isLoaded, loading])
   return <AuthSessionContext.Provider value={value}>{children}</AuthSessionContext.Provider>
