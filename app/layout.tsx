@@ -45,7 +45,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           GeistSans.variable
         )}
       >
-        <ClerkAuthProvider enabled={Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY)}>
+        <ClerkAuthProvider enabled={Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY)}>
         <HolyLoader color="#ccc" />
           <AppFrame>{children}</AppFrame>
           <TailwindIndicator />
