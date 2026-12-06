@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+
 import { getSignedInAccount } from "@/lib/server/sidequests-session"
 
 export const runtime = "nodejs"
@@ -20,33 +21,64 @@ export async function GET(request: NextRequest) {
     if (action === "me") {
       if (!account) return NextResponse.json({ account: null })
       const legacy = account.legacyAccount || {}
-      return NextResponse.json({ account: {
-        email: account.email,
-        displayName: account.displayName,
-        username: account.username,
-        clerkUserId: account.clerkUserId,
-        accountCode: typeof legacy.accountCode === "string" ? legacy.accountCode : "",
-        createdAt: typeof legacy.createdAt === "string" ? legacy.createdAt : "",
-        updatedAt: typeof legacy.updatedAt === "string" ? legacy.updatedAt : "",
-      } }, { headers: { "Cache-Control": "no-store" } })
+      const adminEmail =
+        process.env.SIDEQUESTS_ADMIN_EMAIL?.trim().toLowerCase()
+      return NextResponse.json(
+        {
+          account: {
+            email: account.email,
+            displayName: account.displayName,
+            username: account.username,
+            clerkUserId: account.clerkUserId,
+            isAdmin: Boolean(
+              adminEmail && account.email.trim().toLowerCase() === adminEmail
+            ),
+            accountCode:
+              typeof legacy.accountCode === "string" ? legacy.accountCode : "",
+            createdAt:
+              typeof legacy.createdAt === "string" ? legacy.createdAt : "",
+            updatedAt:
+              typeof legacy.updatedAt === "string" ? legacy.updatedAt : "",
+          },
+        },
+        { headers: { "Cache-Control": "no-store" } }
+      )
     }
     if (action === "data") {
-      if (!account) return NextResponse.json({ error: "Sign in to continue." }, { status: 401 })
-      const data = account.legacyAccount?.data && typeof account.legacyAccount.data === "object"
-        ? account.legacyAccount.data
-        : emptyData()
-      return NextResponse.json({ data }, { headers: { "Cache-Control": "no-store" } })
+      if (!account)
+        return NextResponse.json(
+          { error: "Sign in to continue." },
+          { status: 401 }
+        )
+      const data =
+        account.legacyAccount?.data &&
+        typeof account.legacyAccount.data === "object"
+          ? account.legacyAccount.data
+          : emptyData()
+      return NextResponse.json(
+        { data },
+        { headers: { "Cache-Control": "no-store" } }
+      )
     }
-    return NextResponse.json({ error: "Unknown account action." }, { status: 400 })
+    return NextResponse.json(
+      { error: "Unknown account action." },
+      { status: 400 }
+    )
   } catch (error) {
     console.error("[Account] Clerk session lookup failed", error)
-    return NextResponse.json({ error: "Account session is unavailable." }, { status: 503 })
+    return NextResponse.json(
+      { error: "Account session is unavailable." },
+      { status: 503 }
+    )
   }
 }
 
 export async function POST() {
   return NextResponse.json(
-    { error: "Username/PIN account endpoints are retired. Use Clerk sign-in; existing accounts are matched by verified email." },
+    {
+      error:
+        "Username/PIN account endpoints are retired. Use Clerk sign-in; existing accounts are matched by verified email.",
+    },
     { status: 410 }
   )
 }

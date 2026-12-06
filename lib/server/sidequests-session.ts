@@ -1,5 +1,9 @@
 import { auth, currentUser } from "@clerk/nextjs/server"
-import { hasAccountStoreConfig as isAccountStoreConfigured, readAccountStore } from "@/lib/server/app-store"
+
+import {
+  hasAccountStoreConfig as isAccountStoreConfigured,
+  readAccountStore,
+} from "@/lib/server/app-store"
 
 export type SignedInAccount = {
   username: string
@@ -13,30 +17,64 @@ export function hasAccountStoreConfig() {
   return isAccountStoreConfigured()
 }
 
+export async function getCurrentSignedInClerkUser() {
+  const { isAuthenticated, userId } = await auth()
+  if (!isAuthenticated || !userId) return null
+
+  const user = await currentUser()
+  if (!user || user.id !== userId) return null
+  const primary = user.emailAddresses.find(
+    (address) => address.id === user.primaryEmailAddressId
+  )
+  if (!primary || primary.verification?.status !== "verified") return null
+  return { user, email: primary.emailAddress.trim().toLowerCase() }
+}
+
 /**
  * Resolve Clerk identity to the existing SideQuests identity by verified email.
  * Existing users keep their username and profile/storage key. New users use
  * their immutable Clerk user ID as the stable account key.
  */
-export async function getSignedInAccount(_request?: Request): Promise<SignedInAccount | null> {
-  const { isAuthenticated, userId } = await auth()
-  if (!isAuthenticated || !userId) return null
-
-  const user = await currentUser()
-  if (!user) return null
-  const primary = user.emailAddresses.find((address) => address.id === user.primaryEmailAddressId)
-  if (!primary || primary.verification?.status !== "verified") return null
-
-  const email = primary.emailAddress.trim().toLowerCase()
+export async function getSignedInAccount(
+  _request?: Request
+): Promise<SignedInAccount | null> {
+  const identity = await getCurrentSignedInClerkUser()
+  if (!identity) return null
+  const { user, email } = identity
   const store = await readAccountStore()
-  const legacy = Object.values(store.accounts || {}).find((account) =>
-    typeof account.email === "string" && account.email.trim().toLowerCase() === email
+  const legacy = Object.values(store.accounts || {}).find(
+    (account) =>
+      typeof account.email === "string" &&
+      account.email.trim().toLowerCase() === email
   ) as Record<string, unknown> | undefined
-  const username = typeof legacy?.username === "string" ? legacy.username : userId
-  const clerkName = [user.firstName, user.lastName].filter(Boolean).join(" ").trim()
-  const displayName = typeof legacy?.displayName === "string" && legacy.displayName.trim()
-    ? legacy.displayName
-    : clerkName || email.split("@")[0]
+  const privateMetadata = (user.privateMetadata || {}) as Record<
+    string,
+    unknown
+  >
+  const sideQuestsProfile = privateMetadata.sidequestsProfile as
+    | Record<string, unknown>
+    | undefined
+  const profileName =
+    typeof sideQuestsProfile?.name === "string"
+      ? sideQuestsProfile.name.trim()
+      : ""
+  const username =
+    typeof legacy?.username === "string" ? legacy.username : user.id
+  const clerkName = [user.firstName, user.lastName]
+    .filter(Boolean)
+    .join(" ")
+    .trim()
+  const displayName =
+    profileName ||
+    (typeof legacy?.displayName === "string" && legacy.displayName.trim()
+      ? legacy.displayName
+      : clerkName || email.split("@")[0])
 
-  return { username, email, displayName, clerkUserId: userId, legacyAccount: legacy }
+  return {
+    username,
+    email,
+    displayName,
+    clerkUserId: user.id,
+    legacyAccount: legacy,
+  }
 }
