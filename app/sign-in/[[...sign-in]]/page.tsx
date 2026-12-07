@@ -169,7 +169,10 @@ export default function SignInPage() {
                     headerSubtitle: "text-slate-400",
                     formFieldLabel: "text-slate-200",
                     formFieldInput:
-                      "border-white/10 bg-[#11161d] text-white placeholder:text-slate-500",
+                      "!border-white/15 !bg-[#11161d] !text-white opacity-100 placeholder:text-slate-500 focus:!border-cyan-200/70 focus:!ring-2 focus:!ring-cyan-200/20",
+                    otpCodeField: "gap-2",
+                    otpCodeFieldInput:
+                      "!h-12 !w-11 !rounded-xl !border !border-cyan-100/35 !bg-[#10161e] !text-center !text-xl !font-bold !text-white !opacity-100 caret-cyan-200 shadow-none focus:!border-cyan-200 focus:!bg-[#10161e] focus:!text-white focus:!opacity-100 focus:!ring-2 focus:!ring-cyan-200/30",
                     formButtonPrimary:
                       "bg-cyan-300 text-slate-950 hover:bg-cyan-200",
                     footerActionText: "text-slate-400",

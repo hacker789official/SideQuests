@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { clerkClient } from "@clerk/nextjs/server"
 
+import { findClerkUserByHandle } from "@/lib/server/sidequests-directory"
 import {
   isSideQuestsProfileComplete,
   normalizeSideQuestsProfileInput,
@@ -12,6 +13,10 @@ export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
 const privateHeaders = { "Cache-Control": "private, no-store" }
+const sameOrigin = (request: NextRequest) => {
+  const origin = request.headers.get("origin")
+  return origin === request.nextUrl.origin
+}
 
 export async function GET() {
   try {
@@ -24,7 +29,11 @@ export async function GET() {
     }
     const profile = readSideQuestsProfile(identity.user.privateMetadata)
     return NextResponse.json(
-      { profile, complete: isSideQuestsProfileComplete(profile) },
+      {
+        profile,
+        complete: isSideQuestsProfileComplete(profile),
+        imageUrl: identity.user.imageUrl,
+      },
       { headers: privateHeaders }
     )
   } catch (error) {
@@ -38,6 +47,12 @@ export async function GET() {
 
 export async function POST(request: NextRequest) {
   try {
+    if (!sameOrigin(request)) {
+      return NextResponse.json(
+        { error: "Cross-origin request rejected." },
+        { status: 403, headers: privateHeaders }
+      )
+    }
     const identity = await getCurrentSignedInClerkUser()
     if (!identity) {
       return NextResponse.json(
@@ -51,12 +66,30 @@ export async function POST(request: NextRequest) {
     >
     const normalized = normalizeSideQuestsProfileInput(
       body.name,
-      body.countryCode
+      body.countryCode,
+      body.handle,
+      body.avatarId
     )
     if (!normalized) {
       return NextResponse.json(
-        { error: "Enter a name (up to 60 characters) and choose a country." },
+        {
+          error:
+            "Enter a name and country, choose an avatar, and use a 3–20 character handle (letters, numbers, underscores).",
+        },
         { status: 400, headers: privateHeaders }
+      )
+    }
+    if (normalized.avatarId === "photo" && !identity.user.imageUrl) {
+      return NextResponse.json(
+        { error: "Upload your profile photo before selecting it." },
+        { status: 400, headers: privateHeaders }
+      )
+    }
+    const existingHandle = await findClerkUserByHandle(normalized.handle)
+    if (existingHandle && existingHandle.id !== identity.user.id) {
+      return NextResponse.json(
+        { error: "That username is already taken. Choose another handle." },
+        { status: 409, headers: privateHeaders }
       )
     }
 

@@ -1,12 +1,10 @@
 import {
-  CalendarIcon,
   ClapperboardIcon,
   HeartIcon,
   HomeIcon,
   Library,
   LucideIcon,
   PlayIcon,
-  RadioTowerIcon,
   ShieldAlert,
   SmileIcon,
   StarIcon,
@@ -177,12 +175,37 @@ const cartoons = {
   description: "Browse animated movies and series by language.",
 }
 
+const friends = {
+  title: "Friends & Chat",
+  href: "/friends",
+  icon: User,
+  description:
+    "Find friends by username, chat privately, and start a watch party.",
+}
+
+const replay = {
+  title: "Year in Replay",
+  href: "/wrapped",
+  icon: Trophy,
+  description:
+    "See a private recap of the playback sessions you started this year.",
+}
+
 export const navigation = {
-  items: [home, movies, tvShows, cartoons, trending, animeManga, myLibrary] as NavItem[],
+  items: [
+    home,
+    movies,
+    tvShows,
+    cartoons,
+    trending,
+    animeManga,
+    myLibrary,
+    friends,
+    replay,
+  ] as NavItem[],
 }
 
 {
-  
 }
 
 export const availableParams = [

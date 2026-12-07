@@ -2085,3 +2085,21 @@ html.sq-wide-reading .container {
 .sq-home .streamhub-rail {
   margin-inline: 0;
 }
+
+/* Keep Clerk email-code boxes legible in light and dark browser themes. */
+.cl-otpCodeFieldInput {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  background-color: #10161e !important;
+  border: 1px solid rgba(165, 243, 252, 0.38) !important;
+  opacity: 1 !important;
+  caret-color: #a5f3fc !important;
+}
+
+.cl-otpCodeFieldInput:focus {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background-color: #10161e !important;
+  border-color: #a5f3fc !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.2) !important;
+}

@@ -1,8 +1,12 @@
 "use client"
 
-import { FormEvent, useEffect, useState } from "react"
-import { Loader2, Sparkles } from "lucide-react"
+import { FormEvent, useEffect, useRef, useState } from "react"
+import { ImagePlus, Loader2, Sparkles } from "lucide-react"
 
+import {
+  PROFILE_CHARACTER_AVATARS,
+  type ProfileAvatarId,
+} from "@/lib/profile-avatars"
 import { regions } from "@/lib/regions"
 import { useAuthSession } from "@/hooks/use-auth-session"
 import { Button } from "@/components/ui/button"
@@ -13,19 +17,38 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog"
+import { ProfileAvatar } from "@/components/profile-avatar"
 
 const inputClassName =
   "h-11 w-full rounded-xl border border-white/10 bg-[#10161e] px-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/15"
 
 type GateState = "inactive" | "checking" | "complete" | "form" | "error"
+type SavedProfile = {
+  name?: string
+  countryCode?: string
+  handle?: string
+  avatarId?: ProfileAvatarId
+}
 
 export function ProfileCompletionGate() {
   const { user, loading, refresh } = useAuthSession()
   const [state, setState] = useState<GateState>("inactive")
   const [name, setName] = useState("")
   const [countryCode, setCountryCode] = useState("")
+  const [handle, setHandle] = useState("")
+  const [avatarId, setAvatarId] = useState<ProfileAvatarId>("hero")
+  const [imageUrl, setImageUrl] = useState<string | null>(null)
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const fileRef = useRef<HTMLInputElement>(null)
+
+  const applyProfile = (profile?: SavedProfile) => {
+    setName(profile?.name || "")
+    setCountryCode(profile?.countryCode || "")
+    setHandle(profile?.handle || "")
+    setAvatarId(profile?.avatarId || "hero")
+  }
 
   useEffect(() => {
     let active = true
@@ -44,18 +67,15 @@ export function ProfileCompletionGate() {
           throw new Error(payload.error || "Profile check failed.")
         return payload as {
           complete?: boolean
-          profile?: { name?: string; countryCode?: string }
+          profile?: SavedProfile
+          imageUrl?: string | null
         }
       })
       .then((payload) => {
         if (!active) return
-        if (payload.complete) {
-          setState("complete")
-          return
-        }
-        setName(payload.profile?.name || "")
-        setCountryCode(payload.profile?.countryCode || "")
-        setState("form")
+        setImageUrl(payload.imageUrl || user.imageUrl || null)
+        applyProfile(payload.profile)
+        setState(payload.complete ? "complete" : "form")
       })
       .catch((reason) => {
         if (!active) return
@@ -84,8 +104,8 @@ export function ProfileCompletionGate() {
         throw new Error(payload.error || "Profile check failed.")
       if (payload.complete) setState("complete")
       else {
-        setName(payload.profile?.name || "")
-        setCountryCode(payload.profile?.countryCode || "")
+        applyProfile(payload.profile)
+        setImageUrl(payload.imageUrl || user?.imageUrl || null)
         setState("form")
       }
     } catch (reason) {
@@ -95,6 +115,43 @@ export function ProfileCompletionGate() {
           : "Your profile could not be checked."
       )
       setState("error")
+    }
+  }
+
+  const handlePhoto = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    event.target.value = ""
+    if (!file) return
+    if (
+      !/^image\/(jpeg|png|webp)$/.test(file.type) ||
+      file.size > 2 * 1024 * 1024
+    ) {
+      setError("Choose a JPEG, PNG, or WebP photo smaller than 2 MB.")
+      return
+    }
+    setUploading(true)
+    setError("")
+    try {
+      const form = new FormData()
+      form.append("file", file)
+      const response = await fetch("/api/account/profile-image", {
+        method: "POST",
+        credentials: "include",
+        body: form,
+      })
+      const payload = await response.json().catch(() => ({}))
+      if (!response.ok) throw new Error(payload.error || "Photo upload failed.")
+      setImageUrl(payload.imageUrl || null)
+      setAvatarId("photo")
+      await refresh()
+    } catch (reason) {
+      setError(
+        reason instanceof Error
+          ? reason.message
+          : "Photo upload failed. Please try again."
+      )
+    } finally {
+      setUploading(false)
     }
   }
 
@@ -108,7 +165,7 @@ export function ProfileCompletionGate() {
         cache: "no-store",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, countryCode }),
+        body: JSON.stringify({ name, countryCode, handle, avatarId }),
       })
       const payload = await response.json().catch(() => ({}))
       if (!response.ok)
@@ -132,7 +189,7 @@ export function ProfileCompletionGate() {
   return (
     <Dialog open={open} onOpenChange={() => undefined}>
       <DialogContent
-        className="max-h-[92svh] max-w-md overflow-y-auto rounded-3xl border border-cyan-200/20 bg-[#080c12]/[0.98] p-6 text-white shadow-[0_30px_100px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:p-8 [&>button]:hidden"
+        className="max-h-[92svh] max-w-lg overflow-y-auto rounded-3xl border border-cyan-200/20 bg-[#080c12]/[0.98] p-6 text-white shadow-[0_30px_100px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:p-8 [&>button]:hidden"
         onEscapeKeyDown={(event) => event.preventDefault()}
         onInteractOutside={(event) => event.preventDefault()}
       >
@@ -153,8 +210,8 @@ export function ProfileCompletionGate() {
             </DialogTitle>
           </div>
           <DialogDescription className="text-sm leading-6 text-slate-300">
-            Add your name and choose your country to finish setting up your
-            account. Your country is based only on what you select here.
+            Choose your public @username, country, and a profile look. You can
+            use one of the character avatars or upload your own photo.
           </DialogDescription>
         </DialogHeader>
 
@@ -208,6 +265,37 @@ export function ProfileCompletionGate() {
             </div>
             <div className="space-y-2">
               <label
+                htmlFor="sidequests-profile-handle"
+                className="text-xs font-semibold text-slate-200"
+              >
+                Username
+              </label>
+              <div className="flex h-11 items-center rounded-xl border border-white/10 bg-[#10161e] px-3 focus-within:border-cyan-300/60 focus-within:ring-2 focus-within:ring-cyan-300/15">
+                <span className="mr-1 text-sm text-cyan-200">@</span>
+                <input
+                  id="sidequests-profile-handle"
+                  autoComplete="username"
+                  minLength={3}
+                  maxLength={20}
+                  pattern="[A-Za-z0-9_]{3,20}"
+                  required
+                  value={handle}
+                  onChange={(event) =>
+                    setHandle(
+                      event.target.value.toLowerCase().replace(/^@/, "")
+                    )
+                  }
+                  placeholder="yourname"
+                  className="h-full min-w-0 flex-1 bg-transparent text-sm text-white outline-none placeholder:text-slate-500"
+                />
+              </div>
+              <p className="text-[11px] text-slate-500">
+                Friends can find you by this exact handle. Use 3–20 letters,
+                numbers, or underscores.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <label
                 htmlFor="sidequests-profile-country"
                 className="text-xs font-semibold text-slate-200"
               >
@@ -234,6 +322,70 @@ export function ProfileCompletionGate() {
                 ))}
               </select>
             </div>
+
+            <fieldset className="space-y-2">
+              <legend className="text-xs font-semibold text-slate-200">
+                Profile picture
+              </legend>
+              <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+                {PROFILE_CHARACTER_AVATARS.map((avatar) => (
+                  <button
+                    key={avatar.id}
+                    type="button"
+                    onClick={() => setAvatarId(avatar.id)}
+                    aria-pressed={avatarId === avatar.id}
+                    className={`flex flex-col items-center gap-1.5 rounded-xl border p-2 text-center transition ${
+                      avatarId === avatar.id
+                        ? "border-cyan-200/70 bg-cyan-300/10 text-cyan-100"
+                        : "border-white/10 bg-white/[0.025] text-slate-300 hover:border-cyan-200/35"
+                    }`}
+                  >
+                    <ProfileAvatar avatarId={avatar.id} name={name} size="md" />
+                    <span className="text-[9px] font-semibold leading-tight">
+                      {avatar.label}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-white/[0.025] p-3">
+                <ProfileAvatar
+                  avatarId="photo"
+                  imageUrl={imageUrl}
+                  name={name}
+                  size="md"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-white">
+                    Use your own photo
+                  </p>
+                  <p className="mt-0.5 text-[10px] text-slate-500">
+                    JPEG, PNG, or WebP · up to 2 MB
+                  </p>
+                </div>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  className="sr-only"
+                  onChange={(event) => void handlePhoto(event)}
+                />
+                <Button
+                  type="button"
+                  variant="outline"
+                  disabled={uploading}
+                  onClick={() => fileRef.current?.click()}
+                  className="h-9 rounded-lg border-cyan-200/20 bg-cyan-300/[0.06] text-xs text-cyan-100 hover:bg-cyan-300/10"
+                >
+                  {uploading ? (
+                    <Loader2 className="mr-2 size-3.5 animate-spin" />
+                  ) : (
+                    <ImagePlus className="mr-2 size-3.5" />
+                  )}
+                  {uploading ? "Uploading…" : "Upload photo"}
+                </Button>
+              </div>
+            </fieldset>
+
             {error && (
               <p
                 className="rounded-xl border border-rose-300/20 bg-rose-500/10 p-3 text-sm text-rose-100"
@@ -245,7 +397,13 @@ export function ProfileCompletionGate() {
             <Button
               type="submit"
               className="mt-2 h-11 w-full rounded-xl bg-cyan-300 font-bold text-slate-950 hover:bg-cyan-200"
-              disabled={saving || !name.trim() || !countryCode}
+              disabled={
+                saving ||
+                uploading ||
+                !name.trim() ||
+                !countryCode ||
+                handle.trim().length < 3
+              }
             >
               {saving ? (
                 <>
@@ -257,8 +415,8 @@ export function ProfileCompletionGate() {
               )}
             </Button>
             <p className="text-center text-[11px] leading-5 text-slate-500">
-              This takes a moment and helps SideQuests keep your account details
-              consistent across devices.
+              Your country is based only on what you select. Your @username is
+              shared only when someone searches for it.
             </p>
           </form>
         )}

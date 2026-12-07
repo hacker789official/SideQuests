@@ -30,6 +30,9 @@ export async function GET(request: NextRequest) {
             displayName: account.displayName,
             username: account.username,
             clerkUserId: account.clerkUserId,
+            handle: account.handle,
+            avatarId: account.avatarId,
+            imageUrl: account.imageUrl,
             isAdmin: Boolean(
               adminEmail && account.email.trim().toLowerCase() === adminEmail
             ),
@@ -41,7 +44,7 @@ export async function GET(request: NextRequest) {
               typeof legacy.updatedAt === "string" ? legacy.updatedAt : "",
           },
         },
-        { headers: { "Cache-Control": "no-store" } }
+        { headers: { "Cache-Control": "private, no-store" } }
       )
     }
     if (action === "data") {
@@ -57,7 +60,7 @@ export async function GET(request: NextRequest) {
           : emptyData()
       return NextResponse.json(
         { data },
-        { headers: { "Cache-Control": "no-store" } }
+        { headers: { "Cache-Control": "private, no-store" } }
       )
     }
     return NextResponse.json(

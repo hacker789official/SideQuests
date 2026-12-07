@@ -4,12 +4,16 @@ import {
   hasAccountStoreConfig as isAccountStoreConfigured,
   readAccountStore,
 } from "@/lib/server/app-store"
+import { readSideQuestsProfile } from "@/lib/server/sidequests-profile"
 
 export type SignedInAccount = {
   username: string
   email: string
   displayName: string
   clerkUserId: string
+  handle: string
+  avatarId: string
+  imageUrl: string | null
   legacyAccount?: Record<string, unknown>
 }
 
@@ -32,8 +36,8 @@ export async function getCurrentSignedInClerkUser() {
 
 /**
  * Resolve Clerk identity to the existing SideQuests identity by verified email.
- * Existing users keep their username and profile/storage key. New users use
- * their immutable Clerk user ID as the stable account key.
+ * Existing users keep their legacy username and profile/storage key. New users
+ * use their immutable Clerk user ID as the stable account key.
  */
 export async function getSignedInAccount(
   _request?: Request
@@ -47,17 +51,7 @@ export async function getSignedInAccount(
       typeof account.email === "string" &&
       account.email.trim().toLowerCase() === email
   ) as Record<string, unknown> | undefined
-  const privateMetadata = (user.privateMetadata || {}) as Record<
-    string,
-    unknown
-  >
-  const sideQuestsProfile = privateMetadata.sidequestsProfile as
-    | Record<string, unknown>
-    | undefined
-  const profileName =
-    typeof sideQuestsProfile?.name === "string"
-      ? sideQuestsProfile.name.trim()
-      : ""
+  const profile = readSideQuestsProfile(user.privateMetadata)
   const username =
     typeof legacy?.username === "string" ? legacy.username : user.id
   const clerkName = [user.firstName, user.lastName]
@@ -65,7 +59,7 @@ export async function getSignedInAccount(
     .join(" ")
     .trim()
   const displayName =
-    profileName ||
+    profile.name ||
     (typeof legacy?.displayName === "string" && legacy.displayName.trim()
       ? legacy.displayName
       : clerkName || email.split("@")[0])
@@ -75,6 +69,9 @@ export async function getSignedInAccount(
     email,
     displayName,
     clerkUserId: user.id,
+    handle: profile.handle,
+    avatarId: profile.avatarId,
+    imageUrl: profile.avatarId === "photo" ? user.imageUrl : null,
     legacyAccount: legacy,
   }
 }

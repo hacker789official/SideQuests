@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { anilist } from "@/anilist/api"
 import {
@@ -8,7 +9,7 @@ import {
   scoreToTenPoint,
   stripDescriptionHtml,
 } from "@/anilist/utils"
-import { Play } from "lucide-react"
+import { Play, UsersRound } from "lucide-react"
 
 import { AnimeWatchPlayer } from "@/components/anime-watch-player"
 
@@ -111,6 +112,15 @@ export default async function AnimeDetailPage({
               <Play className="size-4 fill-current" />
               Watch in SideQuests
             </a>
+            <Link
+              href={`/friends?watchType=anime&watchId=${
+                Media.id
+              }&watchTitle=${encodeURIComponent(title)}`}
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-200/25 bg-cyan-300/[0.06] px-4 py-2.5 text-sm font-bold text-cyan-100 transition hover:border-cyan-200/50 hover:bg-cyan-300/10"
+            >
+              <UsersRound className="size-4" />
+              Watch together
+            </Link>
             <span className="text-xs text-muted-foreground">
               Choose an episode and audio option below when supported by the
               configured source.
@@ -129,6 +139,7 @@ export default async function AnimeDetailPage({
           title={title}
           malId={Media.idMal}
           totalEpisodes={Media.episodes}
+          genres={Media.genres || []}
         />
       </div>
     </div>

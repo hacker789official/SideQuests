@@ -20,6 +20,9 @@ export type AccountSummary = {
   displayName: string
   username: string
   clerkUserId?: string
+  handle?: string
+  avatarId?: string
+  imageUrl?: string | null
   isAdmin?: boolean
   accountCode: string
   createdAt: string

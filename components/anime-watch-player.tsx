@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useMemo, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { Check, Play, Radio, Subtitles } from "lucide-react"
 
 import {
@@ -15,6 +15,7 @@ import {
   type AnimeSourceId,
 } from "@/lib/player-sources"
 import { cn } from "@/lib/utils"
+import { getWatchHistoryEnabled } from "@/lib/watch-data"
 import { Button } from "@/components/ui/button"
 
 interface AnimeWatchPlayerProps {
@@ -22,6 +23,7 @@ interface AnimeWatchPlayerProps {
   title: string
   malId: number | null
   totalEpisodes: number | null
+  genres?: string[]
 }
 
 type AudioMode = "sub" | "dub"
@@ -33,6 +35,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
   title,
   malId,
   totalEpisodes,
+  genres = [],
 }) => {
   const [episode, setEpisode] = useState(1)
   const [audioMode, setAudioMode] = useState<AudioMode>("sub")
@@ -44,6 +47,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
   const [dataSaver, setDataSaver] = useState(false)
   const [playerLoaded, setPlayerLoaded] = useState(false)
   const [mounted, setMounted] = useState(false)
+  const replayTrackedKey = useRef("")
 
   const safeEpisode = Math.max(1, Math.min(episode, totalEpisodes || 9999))
   const progressKey = `${animeId}_${safeEpisode}`
@@ -145,6 +149,28 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
       const isEnded = payload.event === "ended" || payload.type === "ended"
       if (!Number.isFinite(currentTime) && !isEnded) return
 
+      const playbackKey = `${animeId}_${safeEpisode}`
+      if (
+        ((Number.isFinite(currentTime) && currentTime >= 2) || isEnded) &&
+        replayTrackedKey.current !== playbackKey
+      ) {
+        replayTrackedKey.current = playbackKey
+        if (getWatchHistoryEnabled()) {
+          void fetch("/api/wrapped", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mediaId: animeId,
+              mediaType: "anime",
+              title,
+              genres,
+              timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+            }),
+          }).catch(() => undefined)
+        }
+      }
+
       const progress = isEnded
         ? 100
         : duration > 0
@@ -177,6 +203,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
     sessionSeconds,
     source,
     title,
+    genres,
   ])
 
   const changeEpisode = (nextEpisode: number) => {

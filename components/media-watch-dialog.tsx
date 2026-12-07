@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import {
   ChevronRight,
   ExternalLink,
@@ -10,6 +11,7 @@ import {
   ShieldCheck,
   Sparkles,
   Tv,
+  UsersRound,
 } from "lucide-react"
 
 import {
@@ -26,6 +28,7 @@ import {
 } from "@/lib/player-sources"
 import { getTmdbApiKey } from "@/lib/security/config"
 import { cn } from "@/lib/utils"
+import { getWatchHistoryEnabled } from "@/lib/watch-data"
 import { buttonVariants } from "@/components/ui/button"
 import {
   Dialog,
@@ -79,6 +82,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
   onOpenChange: controlledOnOpenChange,
   showTrigger = true,
 }) => {
+  const router = useRouter()
   const [src, setSrc] = useState<string>("")
   const [activeSource, setActiveSource] = useState<PlayerSourceId>("vidcore")
   const [availableSources, setAvailableSources] = useState(PLAYER_SOURCES)
@@ -105,8 +109,10 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
     overview: string
     releaseDate: string
     backdropPath: string
+    genres: string[]
   } | null>(null)
   const dialogTriggerRef = useRef<HTMLButtonElement>(null)
+  const replayRecordedForOpen = useRef(false)
   const isTv = mediaType
     ? mediaType === "tv"
     : typeof window !== "undefined"
@@ -188,6 +194,11 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
           overview: data.overview || "",
           releaseDate: data.first_air_date || data.release_date || "",
           backdropPath: data.backdrop_path || "",
+          genres: Array.isArray(data.genres)
+            ? data.genres
+                .map((genre: { name?: string }) => genre.name || "")
+                .filter(Boolean)
+            : [],
         })
 
         if (isTv) {
@@ -207,6 +218,28 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
       fetchMediaDetails()
     }
   }, [tmdbid, isTv])
+
+  useEffect(() => {
+    if (!open) {
+      replayRecordedForOpen.current = false
+      return
+    }
+    if (replayRecordedForOpen.current || !mediaInfo?.title) return
+    replayRecordedForOpen.current = true
+    if (!getWatchHistoryEnabled()) return
+    void fetch("/api/wrapped", {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mediaId: tmdbid,
+        mediaType: isTv ? "tv" : "movie",
+        title: mediaInfo.title,
+        genres: mediaInfo.genres,
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      }),
+    }).catch(() => undefined)
+  }, [open, tmdbid, isTv, mediaInfo])
 
   useEffect(() => {
     loadWatchProgress()
@@ -527,21 +560,45 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
     }
   }
 
+  const openWatchTogether = () => {
+    const type = isTv ? "tv" : "movie"
+    const params = new URLSearchParams({
+      watchType: type,
+      watchId: String(tmdbid),
+      watchTitle:
+        mediaInfo?.title || `${type === "tv" ? "TV show" : "Movie"} #${tmdbid}`,
+    })
+    router.push(`/friends?${params.toString()}`)
+  }
+
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen} modal>
         {showTrigger && (
-          <DialogTrigger
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "group relative mr-2 flex min-w-[120px] items-center gap-2 rounded-full font-medium transition-all duration-300 hover:border-primary hover:bg-primary/10 hover:text-primary"
-            )}
-            ref={dialogTriggerRef}
-            onClick={() => setOpen(true)}
-          >
-            <Play className="group-hover:scale-110 size-4 transition-transform duration-200" />
-            <span>Stream</span>
-          </DialogTrigger>
+          <div className="flex flex-wrap items-center gap-2">
+            <DialogTrigger
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "group relative mr-2 flex min-w-[120px] items-center gap-2 rounded-full font-medium transition-all duration-300 hover:border-primary hover:bg-primary/10 hover:text-primary"
+              )}
+              ref={dialogTriggerRef}
+              onClick={() => setOpen(true)}
+            >
+              <Play className="group-hover:scale-110 size-4 transition-transform duration-200" />
+              <span>Stream</span>
+            </DialogTrigger>
+            <button
+              type="button"
+              onClick={openWatchTogether}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "group flex min-w-[150px] items-center gap-2 rounded-full border-cyan-200/25 font-medium text-cyan-100 transition hover:border-cyan-200/55 hover:bg-cyan-300/10"
+              )}
+            >
+              <UsersRound className="size-4" />
+              <span>Watch together</span>
+            </button>
+          </div>
         )}
 
         {tmdbid && src && (
