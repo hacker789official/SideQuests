@@ -33,6 +33,16 @@ export default function SyncDialog({ open, onOpenChange }: SyncDialogProps) {
               Signed in as {user.email || user.displayName || user.username}.
               Your profiles and saved library sync through your account.
             </p>
+            <Button
+              variant="outline"
+              className="w-full border-cyan-200/20 text-cyan-100 hover:bg-cyan-300/10"
+              onClick={() => {
+                onOpenChange(false)
+                window.dispatchEvent(new Event("SIDEQUESTS_EDIT_PROFILE"))
+              }}
+            >
+              Edit account details
+            </Button>
             {user.isAdmin && (
               <Button
                 asChild

@@ -1,6 +1,7 @@
 "use client"
 
 import { FormEvent, useEffect, useRef, useState } from "react"
+import { useUser } from "@clerk/nextjs"
 import { ImagePlus, Loader2, Sparkles } from "lucide-react"
 
 import {
@@ -32,6 +33,7 @@ type SavedProfile = {
 
 export function ProfileCompletionGate() {
   const { user, loading, refresh } = useAuthSession()
+  const { user: clerkUser } = useUser()
   const [state, setState] = useState<GateState>("inactive")
   const [name, setName] = useState("")
   const [countryCode, setCountryCode] = useState("")
@@ -91,6 +93,35 @@ export function ProfileCompletionGate() {
     }
   }, [loading, user?.clerkUserId])
 
+  useEffect(() => {
+    const openEditor = async () => {
+      if (!user || loading) return
+      setError("")
+      try {
+        const response = await fetch("/api/account/profile", {
+          cache: "no-store",
+          credentials: "include",
+        })
+        const payload = await response.json().catch(() => ({}))
+        if (!response.ok)
+          throw new Error(payload.error || "Profile could not be loaded.")
+        applyProfile(payload.profile)
+        setImageUrl(payload.imageUrl || user.imageUrl || null)
+        setState("form")
+      } catch (reason) {
+        setError(
+          reason instanceof Error
+            ? reason.message
+            : "Profile could not be loaded."
+        )
+        setState("error")
+      }
+    }
+    window.addEventListener("SIDEQUESTS_EDIT_PROFILE", openEditor)
+    return () =>
+      window.removeEventListener("SIDEQUESTS_EDIT_PROFILE", openEditor)
+  }, [loading, user])
+
   const checkProfile = async () => {
     setState("checking")
     setError("")
@@ -143,6 +174,7 @@ export function ProfileCompletionGate() {
       if (!response.ok) throw new Error(payload.error || "Photo upload failed.")
       setImageUrl(payload.imageUrl || null)
       setAvatarId("photo")
+      await clerkUser?.reload()
       await refresh()
     } catch (reason) {
       setError(

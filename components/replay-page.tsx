@@ -123,7 +123,7 @@ export default function ReplayPage() {
           <p className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-cyan-200">
             <Sparkles className="size-3.5" /> SideQuests Replay
           </p>
-          <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mt-4 flex flex-col gap-5">
             <div>
               <h1 className="text-4xl font-black tracking-[-0.05em] sm:text-6xl">
                 Your year in stories.
@@ -133,13 +133,13 @@ export default function ReplayPage() {
                 SideQuests.
               </p>
             </div>
-            <label className="flex items-center gap-2 text-xs font-semibold text-slate-300">
-              Year{" "}
+            <label className="flex w-fit items-center gap-3 rounded-xl border border-cyan-200/15 bg-slate-950/70 px-3 py-2 text-xs font-semibold text-slate-300">
+              <span>Replay year</span>
               <select
                 aria-label="Replay year"
                 value={year}
                 onChange={(event) => setYear(Number(event.target.value))}
-                className="h-10 rounded-xl border border-cyan-200/20 bg-slate-950 px-3 text-sm text-white outline-none focus:border-cyan-200/60"
+                className="h-9 min-w-24 rounded-lg border border-cyan-200/20 bg-slate-950 px-3 text-sm text-white outline-none focus:border-cyan-200/60"
               >
                 {Array.from(
                   { length: Math.max(1, currentYear - 2023) },
