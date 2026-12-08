@@ -1764,6 +1764,9 @@ html.sq-wide-reading .container {
 }
 
 /* Follow-up polish: prevent fixed-search overlap and make small screens breathe. */
+.sq-replay {
+  padding-top: clamp(8.5rem, 12vw, 10rem);
+}
 .sq-library {
   padding-top: clamp(8rem, 10vw, 9rem);
   padding-bottom: calc(7rem + env(safe-area-inset-bottom));

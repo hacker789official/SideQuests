@@ -116,3 +116,37 @@ test("annual Replay explains data limits and places its year selector below the 
     page.getByText(/older views that were never saved/i)
   ).toBeVisible()
 })
+
+test("Replay hero clears the fixed search header on mobile and desktop", async ({
+  page,
+}) => {
+  await page.route("**/api/wrapped?*", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ year: new Date().getFullYear(), events: [] }),
+    })
+  )
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 1536, height: 960 },
+  ]) {
+    await page.setViewportSize(viewport)
+    await page.goto("/wrapped")
+    const header = await page.locator(".sq-site-header").boundingBox()
+    const search = await page
+      .getByRole("textbox", { name: "Search movies, shows, anime…" })
+      .boundingBox()
+    const hero = await page
+      .locator(".sq-replay > section")
+      .first()
+      .boundingBox()
+
+    expect(header).not.toBeNull()
+    expect(search).not.toBeNull()
+    expect(hero).not.toBeNull()
+    expect(hero!.y).toBeGreaterThan(header!.y + header!.height)
+    expect(hero!.y).toBeGreaterThan(search!.y + search!.height)
+  }
+})

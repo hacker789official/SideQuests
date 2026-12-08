@@ -113,7 +113,7 @@ export default function ReplayPage() {
   }, [data])
 
   return (
-    <main className="container min-h-[80vh] space-y-8 pb-16 pt-24 text-white">
+    <main className="sq-replay container min-h-[80vh] space-y-8 pb-16 pt-24 text-white">
       <section className="relative overflow-hidden rounded-[2rem] border border-cyan-200/15 bg-[#06111a] px-6 py-10 shadow-[0_25px_90px_rgba(0,0,0,.35)] sm:px-10 sm:py-14">
         <div
           aria-hidden="true"
