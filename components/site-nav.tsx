@@ -18,7 +18,7 @@ import {
 const SiteNav = () => {
   return (
     <div className="flex min-w-0 items-center">
-      <NavigationMenu className="hidden 2xl:flex">
+      <NavigationMenu className="hidden min-[1920px]:flex">
         <NavigationMenuList>
           {navigation.items.map((item) =>
             item.items ? (
@@ -75,14 +75,15 @@ const SiteNavItemSingle = ({ title, icon, href }: NavItem) => {
 
   return (
     <NavigationMenuItem>
-      <Link href={href} legacyBehavior passHref prefetch={false}>
-        <NavigationMenuLink
-          className={cn(
-            "inline-flex h-10 w-max select-none items-center justify-center gap-2 rounded-xl border border-transparent bg-transparent px-3 text-[11px] font-extrabold uppercase tracking-widest text-zinc-300 transition-all duration-200 hover:bg-cyan-300/[0.08] hover:text-white",
-            isActive &&
-              "border-cyan-300/30 bg-cyan-300/10 text-cyan-100 shadow-[0_0_24px_hsl(var(--primary)/0.16)] hover:bg-cyan-300/15 hover:text-cyan-100"
-          )}
-        >
+      <NavigationMenuLink
+        asChild
+        className={cn(
+          "inline-flex h-10 w-max select-none items-center justify-center gap-2 rounded-xl border border-transparent bg-transparent px-3 text-[11px] font-extrabold uppercase tracking-widest text-zinc-300 transition-all duration-200 hover:bg-cyan-300/[0.08] hover:text-white",
+          isActive &&
+            "border-cyan-300/30 bg-cyan-300/10 text-cyan-100 shadow-[0_0_24px_hsl(var(--primary)/0.16)] hover:bg-cyan-300/15 hover:text-cyan-100"
+        )}
+      >
+        <Link href={href} prefetch={false}>
           <Icon
             className={cn(
               "size-4",
@@ -90,8 +91,8 @@ const SiteNavItemSingle = ({ title, icon, href }: NavItem) => {
             )}
           />{" "}
           {title}
-        </NavigationMenuLink>
-      </Link>
+        </Link>
+      </NavigationMenuLink>
     </NavigationMenuItem>
   )
 }

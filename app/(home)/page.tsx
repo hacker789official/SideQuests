@@ -3,6 +3,7 @@ import Link from "next/link"
 import { tmdb } from "@/tmdb/api"
 import {
   ArrowUpRight,
+  BookOpen,
   Clapperboard,
   Compass,
   MonitorPlay,
@@ -12,10 +13,15 @@ import {
 import { MovieHero } from "@/components/movie-hero"
 import { PersonalRecommendations } from "@/components/personal-recommendations"
 import { QuickGenreFilters } from "@/components/quick-genre-filters"
+import { SideQuestsOverview } from "@/components/sidequests-overview"
 import { TrendCarousel } from "@/components/trend-carousel"
 import { WatchHistoryCarousel } from "@/components/watch-history-carousel"
 
-export const metadata: Metadata = { title: "Home" }
+export const metadata: Metadata = {
+  title: "Discover Movies, Series, Anime, and More",
+  description:
+    "Explore movies, series, anime, manga, and cartoons in SideQuests. Find trending picks, follow your watch progress, organize a personal library, and discover stories with friends.",
+}
 export const revalidate = 604800
 
 const destinations = [
@@ -39,6 +45,13 @@ const destinations = [
     title: "Anime",
     icon: Sparkles,
     tone: "anime",
+  },
+  {
+    href: "/manga",
+    label: "READING ROOM",
+    title: "Manga",
+    icon: BookOpen,
+    tone: "manga",
   },
   {
     href: "/cartoons",
@@ -112,6 +125,7 @@ export default async function Home() {
           )}
         </div>
       </section>
+      <SideQuestsOverview />
       <QuickGenreFilters />
       <div className="sq-home__lanes">
         <section className="sq-home__continue">

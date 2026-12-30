@@ -22,7 +22,7 @@ export type SiteConfig = typeof siteConfig
 export const siteConfig = {
   name: "SideQuests",
   description:
-    "SideQuests is your cinematic companion for discovering movies, TV shows, and anime. Find your next obsession, keep your place, and return to every story when you are ready.",
+    "SideQuests is an entertainment discovery hub for movies, series, anime, manga, and cartoons. Find trending picks, browse by genre, save a personal watchlist, track what you are watching, and connect with friends for chats and watch parties.",
   mainNav: [
     {
       title: "Home",

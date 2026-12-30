@@ -124,7 +124,7 @@ export const SiteHeader = () => {
             </span>
           </Button>
 
-          <div className="2xl:hidden">
+          <div className="min-[1920px]:hidden">
             <SiteMenu />
           </div>
         </div>
