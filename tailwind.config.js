@@ -20,7 +20,7 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--nf-font-sans)", "var(--font-jakarta)", ...fontFamily.sans],
+        sans: ["var(--font-inter)", "Inter", "Segoe UI", "system-ui", "-apple-system", "sans-serif"],
       },
       aspectRatio: {
         poster: "2 / 3",

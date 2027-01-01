@@ -2,7 +2,7 @@ import "@/styles/tokens.css"
 import "@/styles/globals.css"
 import { Metadata } from "next"
 import { siteConfig } from "@/config"
-import { Plus_Jakarta_Sans } from "next/font/google"
+import { Inter } from "next/font/google"
 import HolyLoader from "holy-loader"
 
 import { cn } from "@/lib/utils"
@@ -19,7 +19,7 @@ export const viewport = {
   themeColor: "#000000",
 }
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" })
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400","500","600","700","800"], display: "swap" })
 
 export const runtime = "nodejs"
 
@@ -52,7 +52,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          jakarta.variable
+          inter.variable
         )}
       >
         <ClerkAuthProvider enabled={Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY)}>

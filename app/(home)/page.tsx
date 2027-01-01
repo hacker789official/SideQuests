@@ -95,7 +95,7 @@ export default async function Home() {
   return (
     <main className="nf-home">
       {/* 1 — Featured title */}
-      <div className="px-[var(--nf-gutter)] pt-4 sm:pt-6">
+      <div>
         {heroTitles.length > 0 ? (
           <FeaturedHero titles={heroTitles} />
         ) : (
@@ -120,7 +120,7 @@ export default async function Home() {
         )}
       </div>
 
-      <div className="sq-home__lanes mt-10 sm:mt-14">
+      <div className="sq-home__lanes mt-12 sm:mt-16">
         {/* 2 — Continue watching (hidden automatically when empty) */}
         <ContinueRail />
 

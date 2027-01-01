@@ -9,14 +9,11 @@ import { cn } from "@/lib/utils"
 interface RailProps {
   title: string
   eyebrow?: string
-  /** "See all" destination. */
   href?: string
   actionLabel?: string
   children: React.ReactNode
   className?: string
-  /** Wider cards (Continue / episodes). */
   variant?: "poster" | "wide"
-  /** Hide the whole rail if it has no children. */
   count?: number
   id?: string
 }
@@ -79,7 +76,10 @@ export function Rail({
       <div className="mb-3 flex items-end justify-between gap-4 px-[var(--nf-gutter)] sm:mb-4">
         <div className="min-w-0">
           {eyebrow ? (
-            <p className="mb-1 text-overline text-nf-faint">{eyebrow}</p>
+            <p className="mb-1.5 flex items-center gap-2 text-overline text-gold">
+              <span aria-hidden className="inline-block h-[2px] w-5 rounded-full bg-gold" />
+              {eyebrow}
+            </p>
           ) : null}
           <h2
             id={id ? `${id}-title` : undefined}
@@ -94,7 +94,7 @@ export function Rail({
             <Link
               href={href}
               prefetch={false}
-              className="group/link hidden items-center gap-1.5 rounded-full px-2 py-1 text-caption font-bold uppercase tracking-[0.14em] text-nf-muted transition-colors hover:text-gold sm:inline-flex"
+              className="group/link hidden items-center gap-1.5 rounded-lg px-2 py-1 text-caption font-extrabold uppercase tracking-[0.14em] text-nf-muted transition-colors hover:text-gold sm:inline-flex"
             >
               {actionLabel}
               <MoveUpRight className="size-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
@@ -108,7 +108,7 @@ export function Rail({
               aria-label={`Scroll ${title} backward`}
               className="nf-rail-arrow"
             >
-              <ArrowLeft className="size-5" />
+              <ArrowLeft className="size-4" />
             </button>
             <button
               type="button"
@@ -117,7 +117,7 @@ export function Rail({
               aria-label={`Scroll ${title} forward`}
               className="nf-rail-arrow"
             >
-              <ArrowRight className="size-5" />
+              <ArrowRight className="size-4" />
             </button>
           </div>
         </div>

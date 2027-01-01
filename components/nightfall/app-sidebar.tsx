@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Download } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import {
@@ -24,42 +25,47 @@ export function AppSidebar() {
   const pathname = usePathname() || "/"
   const { openSearch } = useSearchCommand()
   const secondary = moreNav.filter((item) => secondaryLabels.has(item.label))
-  const utility = moreNav.filter(
-    (item) => item.label === "Membership" || item.label === "Downloads"
-  )
+  const downloadsActive = isNavActive(pathname, {
+    label: "Downloads",
+    href: "/downloads",
+    icon: Download,
+  })
 
   return (
     <aside
       aria-label="Primary sidebar"
-      className="fixed inset-y-0 left-0 z-40 hidden w-rail flex-col border-r border-[var(--nf-line)] bg-[var(--nf-surface)]/95 backdrop-blur-2xl lg:flex xl:w-sidebar"
+      className="fixed inset-y-0 left-0 z-40 hidden w-rail flex-col border-r border-[var(--nf-line)] bg-black lg:flex xl:w-sidebar"
       style={{
         paddingTop: "env(safe-area-inset-top)",
         paddingBottom: "env(safe-area-inset-bottom)",
       }}
     >
-      {/* Brand — the bat emblem is the brightest branded object, used once. */}
-      <div className="flex h-16 shrink-0 items-center gap-3 px-4 xl:px-5">
+      <div className="flex h-16 shrink-0 items-center px-4 xl:px-5">
         <Link
           href="/"
           aria-label="Nightfall home"
-          className="flex items-center gap-3 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/icons/mark.png"
             alt=""
-            className="size-9 shrink-0 drop-shadow-[0_0_14px_rgba(214,174,58,0.35)]"
+            className="size-9 shrink-0 drop-shadow-[0_0_14px_rgba(212,175,55,0.45)]"
           />
-          <span className="hidden whitespace-nowrap text-[17px] font-extrabold tracking-[-0.03em] text-nf-text xl:inline">
-            Nightfall
+          <span className="hidden whitespace-nowrap leading-none xl:block">
+            <span className="block text-[17px] font-extrabold tracking-[-0.03em] text-nf-text">
+              Nightfall
+            </span>
+            <span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[0.32em] text-gold">
+              Alfred Edition
+            </span>
           </span>
         </Link>
       </div>
 
-      {/* Primary navigation */}
       <nav
         aria-label="Main"
-        className="nf-no-scrollbar flex-1 space-y-1 overflow-y-auto px-3 py-2 xl:px-4"
+        className="nf-no-scrollbar flex-1 space-y-1 overflow-y-auto px-3 py-3 xl:px-4"
       >
         {primaryNav.map((item) => (
           <SidebarItem
@@ -70,14 +76,14 @@ export function AppSidebar() {
           />
         ))}
 
-        <div
-          className="mx-2 my-3 h-px bg-[var(--nf-line)]"
-          aria-hidden="true"
-        />
+        <div className="mx-2 my-4 flex items-center gap-3" aria-hidden="true">
+          <span className="h-px flex-1 bg-[var(--nf-line)]" />
+          <span className="hidden text-[9px] font-extrabold uppercase tracking-[0.28em] text-nf-faint xl:block">
+            Explore
+          </span>
+          <span className="h-px flex-1 bg-[var(--nf-line)] xl:hidden" />
+        </div>
 
-        <p className="hidden px-3 pb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-nf-faint xl:block">
-          Explore
-        </p>
         {secondary.map((item) => (
           <SidebarItem
             key={item.label}
@@ -89,27 +95,23 @@ export function AppSidebar() {
         ))}
       </nav>
 
-      {/* Utility links + profile pinned to the bottom */}
-      <div className="shrink-0 space-y-1 border-t border-[var(--nf-line)] p-3 xl:p-4">
-        <div className="flex items-center justify-center gap-1 xl:justify-start">
-          {utility.map((item) => {
-            const Icon = item.icon
-            return (
-              <Link
-                key={item.label}
-                href={item.href!}
-                title={item.label}
-                aria-label={item.label}
-                className={cn(
-                  "flex h-10 flex-1 items-center justify-center gap-2 rounded-full px-3 text-xs font-bold text-nf-muted transition-colors hover:bg-white/[0.06] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:flex-none xl:justify-start"
-                )}
-              >
-                <Icon className="size-[18px] shrink-0" />
-                <span className="hidden xl:inline">{item.label}</span>
-              </Link>
-            )
-          })}
-        </div>
+      <div className="shrink-0 space-y-2 border-t border-[var(--nf-line)] p-3 xl:p-4">
+        <Link
+          href="/downloads"
+          aria-current={downloadsActive ? "page" : undefined}
+          className={cn(
+            "flex h-11 items-center justify-center gap-2.5 rounded-xl border px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:justify-start",
+            downloadsActive
+              ? "border-[var(--nf-gold-line)] bg-[var(--nf-gold-soft)] text-gold"
+              : "border-[var(--nf-line)] bg-[var(--nf-surface)] text-nf-muted hover:border-[var(--nf-gold-line)] hover:text-gold"
+          )}
+        >
+          <Download className="size-[18px] shrink-0" />
+          <span className="hidden xl:inline">Downloads</span>
+          <span className="hidden text-[9px] font-extrabold uppercase tracking-[0.2em] text-gold/70 xl:inline">
+            Offline
+          </span>
+        </Link>
         <AccountProfileRow />
       </div>
     </aside>
@@ -129,11 +131,11 @@ function SidebarItem({
 }) {
   const Icon = item.icon
   const classes = cn(
-    "group relative flex h-12 w-full items-center justify-center gap-3 rounded-full px-0 text-[15px] font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:justify-start xl:px-3.5",
-    compact ? "xl:h-11 xl:text-sm" : "",
+    "group relative flex h-11 w-full items-center justify-center gap-3 rounded-xl px-0 text-[15px] font-bold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:justify-start xl:px-3.5",
+    compact ? "xl:h-10 xl:text-sm" : "",
     active
-      ? "bg-[var(--nf-gold-soft)] text-gold"
-      : "text-nf-muted hover:bg-white/[0.05] hover:text-nf-text"
+      ? "bg-[var(--nf-surface-3)] text-gold"
+      : "text-nf-muted hover:bg-[var(--nf-surface-2)] hover:text-nf-text"
   )
 
   const content = (
@@ -141,12 +143,12 @@ function SidebarItem({
       {active && (
         <span
           aria-hidden="true"
-          className="absolute left-0 top-1/2 hidden h-6 w-1 -translate-y-1/2 rounded-r-full bg-gold xl:block"
+          className="absolute left-0 top-1/2 hidden h-6 w-[3px] -translate-y-1/2 rounded-r-full bg-gold shadow-[0_0_10px_rgba(212,175,55,0.7)] xl:block"
         />
       )}
       <Icon
         className={cn(
-          "size-[21px] shrink-0 transition-transform duration-200 group-hover:scale-105",
+          "size-[20px] shrink-0 transition-transform duration-200 group-hover:scale-105",
           active ? "text-gold" : "text-nf-muted group-hover:text-nf-text"
         )}
         strokeWidth={active ? 2.4 : 2}

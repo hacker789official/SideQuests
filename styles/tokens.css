@@ -40,8 +40,10 @@
   --nf-success-wash: rgba(129, 199, 132, 0.12);
 
   /* ---- Type scale: one display, one section title, body, caption ------- */
-  --nf-font-sans: var(--font-jakarta), "Plus Jakarta Sans", "Segoe UI",
-    system-ui, -apple-system, sans-serif;
+  --nf-font-sans: var(--font-inter), Inter, "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  --font-sans: var(--font-inter), Inter, "Segoe UI", system-ui,
+    -apple-system, sans-serif;
 
   --nf-text-display: clamp(2.35rem, 1.55rem + 3.4vw, 4.1rem);
   --nf-text-display-lh: 1.02;

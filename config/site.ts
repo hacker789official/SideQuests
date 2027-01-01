@@ -33,6 +33,8 @@ export const siteConfig = {
   links: {
     tmdb: "https://www.themoviedb.org",
     disclaimer: "{current.site.url}/disclaimer",
+    batcavelab: "https://batcavelab.vercel.app/",
+    batcavemusic: "https://batcavemusic.vercel.app/",
   },
   author: {
     name: "Arnav Rana",
