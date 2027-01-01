@@ -97,7 +97,7 @@ export function MobileBottomNav() {
             <SheetContent side="bottom" className="max-h-[86dvh] overflow-y-auto border-[var(--nf-line)] bg-black">
               <SheetHeader className="px-1 pb-2 text-left">
                 <SheetTitle className="text-title text-nf-text">Browse Nightfall</SheetTitle>
-                <p className="text-caption text-nf-muted">Alfred Edition — movies, TV, anime, manga &amp; offline downloads</p>
+                <p className="text-caption text-nf-muted">A Batcave project — movies, TV, anime, manga &amp; offline downloads</p>
               </SheetHeader>
 
               <button

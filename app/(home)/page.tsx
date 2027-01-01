@@ -23,10 +23,20 @@ export const revalidate = 604800
 
 export default async function Home() {
   // Fetch every row independently so one failing provider never blanks the page.
-  const [moviesResult, tvResult, animeResult, mangaResult] =
+  // Movies and TV are the headline rails; anime/manga sit below them.
+  const [
+    moviesResult,
+    tvResult,
+    popularMoviesResult,
+    popularTvResult,
+    animeResult,
+    mangaResult,
+  ] =
     await Promise.allSettled([
       tmdb.trending.movie({ time: "day", page: "1" }),
       tmdb.trending.tv({ time: "day", page: "1" }),
+      tmdb.movie.list({ list: "popular", page: "1" }),
+      tmdb.tv.list({ list: "popular", page: "1" }),
       anilist.browse.trending({ type: "ANIME", perPage: 14 }),
       anilist.browse.trending({ type: "MANGA", perPage: 14 }),
     ])
@@ -35,6 +45,14 @@ export default async function Home() {
     moviesResult.status === "fulfilled" ? moviesResult.value.results ?? [] : []
   const tvShows =
     tvResult.status === "fulfilled" ? tvResult.value.results ?? [] : []
+  const popularMovies =
+    popularMoviesResult.status === "fulfilled"
+      ? popularMoviesResult.value.results ?? []
+      : []
+  const popularTv =
+    popularTvResult.status === "fulfilled"
+      ? popularTvResult.value.results ?? []
+      : []
   const anime =
     animeResult.status === "fulfilled" ? animeResult.value.Page.media ?? [] : []
   const manga =
@@ -124,7 +142,37 @@ export default async function Home() {
         {/* 2 — Continue watching (hidden automatically when empty) */}
         <ContinueRail />
 
-        {/* 3 — Trending today */}
+        {/* 3 — Movies (headline rail) */}
+        {popularMovies.length > 0 && (
+          <Rail
+            id="movies"
+            title="Movies"
+            eyebrow="Popular right now"
+            href="/movie/popular"
+            count={popularMovies.length}
+          >
+            {popularMovies.map((item) => (
+              <MovieCard key={`pop-movie-${item.id}`} {...item} />
+            ))}
+          </Rail>
+        )}
+
+        {/* 4 — TV Shows (headline rail) */}
+        {popularTv.length > 0 && (
+          <Rail
+            id="tv-shows"
+            title="TV Shows"
+            eyebrow="Popular right now"
+            href="/tv/popular"
+            count={popularTv.length}
+          >
+            {popularTv.map((item) => (
+              <TvCard key={`pop-tv-${item.id}`} {...item} />
+            ))}
+          </Rail>
+        )}
+
+        {/* 5 — Trending today */}
         {trending.length > 0 && (
           <Rail
             id="trending-today"
@@ -143,10 +191,10 @@ export default async function Home() {
           </Rail>
         )}
 
-        {/* 4 — New episodes from saved shows (hidden when none) */}
+        {/* 6 — New episodes from saved shows (hidden when none) */}
         <NewEpisodesRail />
 
-        {/* 5 — Anime */}
+        {/* 7 — Anime */}
         {anime.length > 0 && (
           <Rail
             id="anime"
@@ -161,7 +209,7 @@ export default async function Home() {
           </Rail>
         )}
 
-        {/* 6 — Manga */}
+        {/* 8 — Manga */}
         {manga.length > 0 && (
           <Rail
             id="manga"
@@ -176,7 +224,7 @@ export default async function Home() {
           </Rail>
         )}
 
-        {/* 7 — Mood & genre rows */}
+        {/* 9 — Mood & genre rows */}
         <QuickGenreFilters />
         <PersonalRecommendations />
       </div>

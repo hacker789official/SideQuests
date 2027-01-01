@@ -12,6 +12,7 @@ import {
   LayoutGrid,
   Download,
   Sparkles,
+  Heart,
   type LucideIcon,
 } from "lucide-react"
 
@@ -44,7 +45,7 @@ export const moreNav: NavItem[] = [
   { label: "Cartoons", href: "/cartoons", icon: Sparkles },
   { label: "Collections", href: "/collections", icon: LayoutGrid },
   { label: "Friends & Watch Party", href: "/friends", icon: Users },
-  { label: "Membership", href: "/subscribe", icon: Sparkles },
+  { label: "Support Nightfall", href: "/subscribe", icon: Heart },
   { label: "Downloads", href: "/downloads", icon: Download },
 ]
 
@@ -84,6 +85,6 @@ export function pageTitleForPath(pathname: string): string {
   if (pathname.startsWith("/collections")) return "Collections"
   if (pathname.startsWith("/friends")) return "Friends"
   if (pathname.startsWith("/downloads")) return "Downloads"
-  if (pathname.startsWith("/subscribe")) return "Membership"
+  if (pathname.startsWith("/subscribe")) return "Support Nightfall"
   return "Nightfall"
 }

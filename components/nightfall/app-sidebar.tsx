@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Download } from "lucide-react"
+import { Download, Heart } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import {
@@ -57,7 +57,7 @@ export function AppSidebar() {
               Nightfall
             </span>
             <span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[0.32em] text-gold">
-              Alfred Edition
+              A Batcave project
             </span>
           </span>
         </Link>
@@ -110,6 +110,22 @@ export function AppSidebar() {
           <span className="hidden xl:inline">Downloads</span>
           <span className="hidden text-[9px] font-extrabold uppercase tracking-[0.2em] text-gold/70 xl:inline">
             Offline
+          </span>
+        </Link>
+        <Link
+          href="/subscribe"
+          aria-current={pathname === "/subscribe" ? "page" : undefined}
+          className={cn(
+            "flex h-11 items-center justify-center gap-2.5 rounded-xl border px-3 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold xl:justify-start",
+            pathname === "/subscribe"
+              ? "border-[var(--nf-gold-line)] bg-[var(--nf-gold-soft)] text-gold"
+              : "border-[var(--nf-line)] bg-[var(--nf-surface)] text-nf-muted hover:border-[var(--nf-gold-line)] hover:text-gold"
+          )}
+        >
+          <Heart className="size-[18px] shrink-0 text-gold" />
+          <span className="hidden xl:inline">Support Nightfall</span>
+          <span className="hidden text-[9px] font-extrabold uppercase tracking-[0.2em] text-gold/70 xl:inline">
+            From ₹39/mo
           </span>
         </Link>
         <AccountProfileRow />

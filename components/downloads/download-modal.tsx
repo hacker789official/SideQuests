@@ -40,6 +40,10 @@ import {
   type SubtitleSearchResult,
 } from "@/lib/downloads/types"
 import { useDownloads } from "@/components/downloads/downloads-provider"
+import {
+  entitlementsFor,
+  getStoredMembership,
+} from "@/lib/membership"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -231,6 +235,25 @@ export function DownloadModal({
   const handleStart = async () => {
     setError(null)
     if (!canStart) return
+    // Plan gate (mirrors Alfred): Free 5 downloads, Plus 100, Founder unlimited.
+    // Re-downloads of the same title don't count against the limit.
+    const ent = entitlementsFor(getStoredMembership().tier)
+    if (ent.downloadLimit !== null) {
+      const alreadyHave =
+        tmdbId != null &&
+        downloads.some(
+          (d) =>
+            String(d.tmdbId ?? d.mediaId ?? "") === String(tmdbId) &&
+            (d.season ?? null) === (season ?? null) &&
+            (d.episode ?? null) === (episode ?? null)
+        )
+      if (!alreadyHave && downloads.length >= ent.downloadLimit) {
+        setError(
+          `You've used all ${ent.downloadLimit} free offline downloads on the ${ent.tier} plan. Upgrade to Plus (100 downloads) or Founder (unlimited) at /subscribe — watching stays free.`
+        )
+        return
+      }
+    }
     setStarting(true)
     try {
       const name = fileName.trim() || "Nightfall download"

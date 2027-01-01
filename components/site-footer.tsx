@@ -45,7 +45,7 @@ export const SiteFooter: React.FC<ComponentProps<"footer">> = () => {
                   Nightfall
                 </span>
                 <span className="mt-1 block text-[9px] font-extrabold uppercase tracking-[0.32em] text-gold">
-                  Alfred Edition
+                  A Batcave project
                 </span>
               </span>
             </div>
@@ -122,6 +122,12 @@ export const SiteFooter: React.FC<ComponentProps<"footer">> = () => {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <Link
+              href="/subscribe"
+              className="inline-flex items-center justify-center rounded-xl bg-gold px-4 py-2 text-xs font-extrabold text-gold-ink shadow-[0_8px_28px_rgba(212,175,55,0.35)] transition hover:brightness-110"
+            >
+              ♥ Support Nightfall — from ₹39/mo
+            </Link>
             <Link
               href="/contact"
               className="inline-flex items-center justify-center rounded-xl border border-[var(--nf-gold-line)] bg-[var(--nf-gold-soft)] px-4 py-2 text-xs font-bold text-gold transition hover:bg-gold hover:text-gold-ink"

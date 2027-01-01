@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Heart } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { SiteSettings } from "@/components/site-settings"
@@ -69,7 +70,7 @@ export const SiteHeader = () => {
               Nightfall
             </span>
             <span className="mt-0.5 block text-[8px] font-extrabold uppercase tracking-[0.3em] text-gold">
-              Alfred Edition
+              A Batcave project
             </span>
           </span>
         </Link>
@@ -90,6 +91,20 @@ export const SiteHeader = () => {
         </div>
 
         <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          <Link
+            href="/subscribe"
+            aria-current={pathname === "/subscribe" ? "page" : undefined}
+            className={cn(
+              "mr-1 hidden items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold transition sm:inline-flex",
+              pathname === "/subscribe"
+                ? "bg-gold text-gold-ink shadow-[0_8px_28px_rgba(212,175,55,0.4)]"
+                : "border border-[var(--nf-gold-line)] bg-[var(--nf-gold-soft)] text-gold hover:bg-gold hover:text-gold-ink"
+            )}
+          >
+            <Heart className="size-3.5" />
+            Support
+            <span className="hidden xl:inline">Nightfall</span>
+          </Link>
           <KeyboardShortcuts />
           <SiteSettings />
           <AccountIconButton className="lg:hidden" />
