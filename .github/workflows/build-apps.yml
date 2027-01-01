@@ -32,7 +32,8 @@ on:
         default: true
 
 env:
-  NODE_VERSION: "20"
+  # Capacitor CLI requires Node >= 22
+  NODE_VERSION: "22"
 
 jobs:
   # -------------------------------------------------------------------------
