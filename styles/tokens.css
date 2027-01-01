@@ -1,0 +1,143 @@
+/* ==========================================================================
+   NIGHTFALL DESIGN TOKENS — the single source of truth
+   A private screening room: dark, calm, editorial, confident.
+   Artwork supplies the color; these tokens keep the interface quiet.
+
+   Alfred Edition: palette now matches Alfred's brand theme exactly
+   (CommonTheme.kt) — pure black surfaces, warm off-white text, signature
+   gold #D4AF37 — on top of the same 8pt rhythm and soft corner scale.
+   ========================================================================== */
+
+:root {
+
+  /* ---- Alfred brand palette (CommonTheme.kt, exact values) ------------- */
+  --nf-bg: #000000; /* Alfred background/surface: pure black */
+  --nf-surface: #0a0a0a; /* Alfred surfaceContainer */
+  --nf-surface-2: #111111; /* Alfred surfaceContainerHigh (hover) */
+  --nf-surface-3: #16140e; /* Alfred surfaceVariant / Highest (pressed) */
+  --nf-line: rgba(212, 175, 55, 0.18); /* gold-tinted hairline (outlineVariant) */
+  --nf-line-strong: rgba(212, 175, 55, 0.38);
+  --nf-line-faint: rgba(255, 255, 255, 0.06);
+
+  --nf-text: #f5f2eb; /* Alfred onBackground/onSurface */
+  --nf-text-2: #a39e93; /* Alfred onSurfaceVariant */
+  --nf-text-3: #8c8578; /* tertiary / captions */
+
+  --nf-gold: #d4af37; /* Alfred primary / DefaultThemeColor — signature */
+  --nf-gold-strong: #f3d27a; /* Alfred secondary (hover) */
+  --nf-gold-deep: #8c7228; /* Alfred outline (pressed) */
+  --nf-gold-ink: #000000; /* Alfred onPrimary */
+  --nf-gold-soft: rgba(212, 175, 55, 0.14); /* Alfred primaryContainer wash */
+  --nf-gold-line: rgba(212, 175, 55, 0.45);
+
+  --nf-cyan: #22cfe0; /* rare secondary signal: live / new only */
+  --nf-cyan-soft: #8be9f2;
+  --nf-cyan-wash: rgba(34, 207, 224, 0.12);
+
+  --nf-danger: #e05252; /* Alfred error */
+  --nf-danger-wash: rgba(224, 82, 82, 0.12);
+  --nf-success: #81c784;
+  --nf-success-wash: rgba(129, 199, 132, 0.12);
+
+  /* ---- Type scale: one display, one section title, body, caption ------- */
+  --nf-font-sans: var(--font-jakarta), "Plus Jakarta Sans", "Segoe UI",
+    system-ui, -apple-system, sans-serif;
+
+  --nf-text-display: clamp(2.35rem, 1.55rem + 3.4vw, 4.1rem);
+  --nf-text-display-lh: 1.02;
+  --nf-text-display-ls: -0.032em;
+
+  --nf-text-title: 1.3125rem; /* 21px section title */
+  --nf-text-title-lh: 1.25;
+  --nf-text-title-ls: -0.018em;
+
+  --nf-text-body: 0.9375rem; /* 15px */
+  --nf-text-body-lh: 1.6;
+
+  --nf-text-caption: 0.75rem; /* 12px */
+  --nf-text-caption-lh: 1.45;
+
+  /* Supporting roles (kept small on purpose) */
+  --nf-text-hero: clamp(2.75rem, 1.7rem + 4.6vw, 5.1rem);
+  --nf-text-page: clamp(1.9rem, 1.35rem + 2.2vw, 2.9rem);
+  --nf-text-overline: 0.6875rem; /* 11px */
+  --nf-text-small: 0.8125rem; /* 13px */
+
+  --nf-weight-medium: 500;
+  --nf-weight-semibold: 600;
+  --nf-weight-bold: 700;
+  --nf-weight-extrabold: 800;
+
+  /* ---- 8-point spacing rhythm (4px half-step for tight details) --------- */
+  --nf-sp-0: 0;
+  --nf-sp-1: 0.25rem; /* 4  */
+  --nf-sp-2: 0.5rem; /* 8  */
+  --nf-sp-3: 0.75rem; /* 12 */
+  --nf-sp-4: 1rem; /* 16 */
+  --nf-sp-5: 1.5rem; /* 24 */
+  --nf-sp-6: 2rem; /* 32 */
+  --nf-sp-7: 3rem; /* 48 */
+  --nf-sp-8: 4rem; /* 64 */
+  --nf-sp-9: 6rem; /* 96 */
+
+  /* ---- Corner shape (Alfred family: soft cards, rounder sheets) -------- */
+  --nf-r-media: 0.75rem; /* 12px artwork / thumbnails */
+  --nf-r-card: 1.25rem; /* 20px cards, panels, inputs */
+  --nf-r-sheet: 1.75rem; /* 28px dialogs, popovers */
+  --nf-r-sheet-top: 2rem; /* 32px bottom sheets */
+  --nf-r-pill: 999px; /* filters, chips, pill buttons */
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --nf-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --nf-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --nf-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --nf-dur-fast: 140ms;
+  --nf-dur-base: 220ms;
+  --nf-dur-slow: 420ms;
+  --nf-dur-hero: 720ms;
+
+  /* ---- Elevation / shadows -------------------------------------------- */
+  --nf-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 34px -18px rgba(0, 0, 0, 0.75);
+  --nf-shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.4),
+    0 26px 52px -22px rgba(0, 0, 0, 0.85);
+  --nf-shadow-sheet: 0 40px 96px -24px rgba(0, 0, 0, 0.92);
+  --nf-shadow-gold: 0 12px 34px -12px rgba(212, 175, 55, 0.55);
+  --nf-shadow-cyan: 0 10px 30px -12px rgba(34, 207, 224, 0.4);
+
+  /* ---- Focus ring (gold, consistent everywhere) ----------------------- */
+  --nf-focus-ring: 0 0 0 2px var(--nf-bg), 0 0 0 4px var(--nf-gold);
+  --nf-focus-ring-inset: inset 0 0 0 2px var(--nf-gold);
+
+  /* ---- Layout chrome --------------------------------------------------- */
+  --nf-sidebar-w: 15.25rem; /* 244px expanded desktop sidebar */
+  --nf-rail-w: 4.75rem; /* 76px icon rail (tablet / narrow desktop) */
+  --nf-topbar-h: 4rem; /* 64px thin top area */
+  --nf-bottomnav-h: 4.5rem; /* 72px phone bottom bar */
+  --nf-gutter: clamp(1rem, 2.6vw, 2.75rem);
+  --nf-content-max: 104rem;
+
+  /* ---- shadcn/ui variable bridge (HSL channels, dark only) ------------ */
+  --background: 0 0% 0%;
+  --foreground: 43 33% 94%;
+  --card: 0 0% 4%;
+  --card-foreground: 43 33% 94%;
+  --popover: 40 14% 5%;
+  --popover-foreground: 43 33% 94%;
+  --primary: 43 64% 53%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 40 10% 9%;
+  --secondary-foreground: 43 33% 94%;
+  --muted: 40 8% 8%;
+  --muted-foreground: 40 8% 65%;
+  --accent: 40 12% 10%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 68% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 43 30% 18%;
+  --input: 40 10% 16%;
+  --ring: 43 64% 53%;
+  --radius: 0.875rem;
+
+  color-scheme: dark;
+}

@@ -1,0 +1,138 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Home",
+      "entry": true
+    },
+    {
+      "path": "/anime",
+      "title": "Anime"
+    },
+    {
+      "path": "/anime/popular",
+      "title": "Popular"
+    },
+    {
+      "path": "/anime/top-rated",
+      "title": "Top Rated"
+    },
+    {
+      "path": "/anime/trending",
+      "title": "Trending"
+    },
+    {
+      "path": "/manga",
+      "title": "Manga"
+    },
+    {
+      "path": "/manga/popular",
+      "title": "Popular"
+    },
+    {
+      "path": "/manga/top-rated",
+      "title": "Top Rated"
+    },
+    {
+      "path": "/manga/trending",
+      "title": "Trending"
+    },
+    {
+      "path": "/cartoons",
+      "title": "Cartoons"
+    },
+    {
+      "path": "/collections",
+      "title": "Collections"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact"
+    },
+    {
+      "path": "/disclaimer",
+      "title": "Disclaimer"
+    },
+    {
+      "path": "/movie",
+      "title": "Movie"
+    },
+    {
+      "path": "/movie/discover",
+      "title": "Discover"
+    },
+    {
+      "path": "/movie/now-playing",
+      "title": "Now Playing"
+    },
+    {
+      "path": "/movie/popular",
+      "title": "Popular"
+    },
+    {
+      "path": "/movie/top-rated",
+      "title": "Top Rated"
+    },
+    {
+      "path": "/search",
+      "title": "Search"
+    },
+    {
+      "path": "/status",
+      "title": "Status"
+    },
+    {
+      "path": "/trending/movie",
+      "title": "Movie"
+    },
+    {
+      "path": "/trending/tv",
+      "title": "Tv"
+    },
+    {
+      "path": "/tv",
+      "title": "Tv"
+    },
+    {
+      "path": "/tv/discover",
+      "title": "Discover"
+    },
+    {
+      "path": "/tv/popular",
+      "title": "Popular"
+    },
+    {
+      "path": "/tv/top-rated",
+      "title": "Top Rated"
+    },
+    {
+      "path": "/downloads",
+      "title": "Downloads"
+    },
+    {
+      "path": "/friends",
+      "title": "Friends"
+    },
+    {
+      "path": "/library",
+      "title": "Library"
+    },
+    {
+      "path": "/pwa-install",
+      "title": "Pwa Install"
+    },
+    {
+      "path": "/subscribe",
+      "title": "Subscribe"
+    },
+    {
+      "path": "/wrapped",
+      "title": "Wrapped"
+    },
+    {
+      "path": "/admin/accounts",
+      "title": "Accounts",
+      "noindex": true
+    }
+  ]
+}

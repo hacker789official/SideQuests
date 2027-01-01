@@ -1,0 +1,217 @@
+# Nightfall — continuous checks + native app builds.
+#
+# What this produces:
+#   • Web job: type-check, lint and a production Next.js build on every push/PR.
+#   • Android: an installable debug APK (Capacitor shell).
+#   • Windows:  .exe (NSIS) + .msi installers (Tauri).
+#   • macOS:    universal .dmg / .app (Tauri, Apple Silicon + Intel).
+#   • Linux:    .deb, .AppImage and .rpm bundles (Tauri).
+#
+# The heavy native builds run on version tags (v*) and via "Run workflow"
+# (workflow_dispatch) so ordinary commits don't burn build minutes.
+#
+# Required GitHub repository secrets for the WEB build to fetch catalog data:
+#   TMDB_API_KEY, TMDB_READ_TOKEN   (the same values as your local .env.local)
+# The native shells load the hosted Nightfall URL (see capacitor.config.ts and
+# desktop/src-tauri/src/main.rs), so deploy the redesigned web app first, then
+# build the shells. The desktop shell can be pointed at a different URL at
+# compile time with NIGHTFALL_APP_URL.
+
+name: Build Nightfall apps
+
+on:
+  push:
+    branches: [main, master, "redesign/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_native:
+        description: "Build Android + desktop apps"
+        type: boolean
+        default: true
+
+env:
+  NODE_VERSION: "20"
+
+jobs:
+  # -------------------------------------------------------------------------
+  # Web: verify the Next.js app
+  # -------------------------------------------------------------------------
+  web:
+    name: Web · typecheck / lint / build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Production build
+        run: npm run build
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY }}
+          CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+
+  # -------------------------------------------------------------------------
+  # Android (Capacitor)
+  # -------------------------------------------------------------------------
+  android:
+    name: Android · APK
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' && inputs.build_native
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Setup Java (JDK 21)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform 36
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nightfall-Android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  # -------------------------------------------------------------------------
+  # Desktop (Tauri) — Windows, macOS, Linux
+  # -------------------------------------------------------------------------
+  desktop:
+    name: Desktop · ${{ matrix.platform.name }}
+    needs: web
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' && inputs.build_native
+    strategy:
+      fail-fast: false
+      matrix:
+        platform:
+          - name: Windows
+            os: windows-latest
+          - name: macOS
+            os: macos-latest
+          - name: Linux
+            os: ubuntu-22.04
+
+    runs-on: ${{ matrix.platform.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform.name == 'macOS' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install Linux dependencies
+        if: matrix.platform.name == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            libssl-dev \
+            libgtk-3-dev \
+            patchelf \
+            build-essential \
+            file
+
+      - name: Install desktop CLI dependencies
+        working-directory: desktop
+        run: npm install
+
+      - name: Build Tauri app (Windows / Linux)
+        if: matrix.platform.name != 'macOS'
+        working-directory: desktop
+        env:
+          NIGHTFALL_APP_URL: ${{ vars.NIGHTFALL_APP_URL }}
+        run: npx tauri build
+
+      - name: Build Tauri app (macOS universal)
+        if: matrix.platform.name == 'macOS'
+        working-directory: desktop
+        env:
+          NIGHTFALL_APP_URL: ${{ vars.NIGHTFALL_APP_URL }}
+        run: npx tauri build --target universal-apple-darwin
+
+      - name: Upload Windows installers
+        if: matrix.platform.name == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nightfall-Windows-installers
+          if-no-files-found: warn
+          path: |
+            desktop/src-tauri/target/release/bundle/nsis/*-setup.exe
+            desktop/src-tauri/target/release/bundle/msi/*.msi
+
+      - name: Upload macOS disk image
+        if: matrix.platform.name == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nightfall-macOS
+          if-no-files-found: warn
+          path: |
+            desktop/src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+            desktop/src-tauri/target/universal-apple-darwin/release/bundle/macos/*.app
+
+      - name: Upload Linux packages
+        if: matrix.platform.name == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nightfall-Linux-packages
+          if-no-files-found: warn
+          path: |
+            desktop/src-tauri/target/release/bundle/deb/*.deb
+            desktop/src-tauri/target/release/bundle/appimage/*.AppImage
+            desktop/src-tauri/target/release/bundle/rpm/*.rpm
