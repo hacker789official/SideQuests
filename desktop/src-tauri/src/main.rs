@@ -95,10 +95,25 @@ fn main() {
     }));
 
     log_startup("process started");
-    let base: Url = option_env!("NIGHTFALL_APP_URL")
-        .unwrap_or(DEFAULT_URL)
-        .parse()
-        .expect("NIGHTFALL_APP_URL is not a valid address");
+    // CI passes NIGHTFALL_APP_URL even when the repo variable is unset, which
+    // bakes an EMPTY string in via option_env! — that used to panic here
+    // (RelativeUrlWithoutBase). Treat empty/invalid as "not set".
+    let configured = option_env!("NIGHTFALL_APP_URL")
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+    let base: Url = match configured {
+        Some(raw) => match raw.parse() {
+            Ok(url) => url,
+            Err(e) => {
+                log_startup(&format!(
+                    "ignoring invalid NIGHTFALL_APP_URL {:?}: {}, using default",
+                    raw, e
+                ));
+                DEFAULT_URL.parse().expect("DEFAULT_URL must be valid")
+            }
+        },
+        None => DEFAULT_URL.parse().expect("DEFAULT_URL must be valid"),
+    };
     log_startup("parsed app url");
 
     let download_state = Arc::new(DownloadState::default());

@@ -182,26 +182,30 @@ jobs:
         working-directory: desktop
         run: npm install
 
+      # Only export NIGHTFALL_APP_URL when the repo variable is actually set.
+      # Passing an empty string bakes "" into the binary via option_env!,
+      # which crashed the app on startup (RelativeUrlWithoutBase).
+      - name: Resolve app URL
+        shell: bash
+        run: |
+          if [ -n "${{ vars.NIGHTFALL_APP_URL }}" ]; then
+            echo "NIGHTFALL_APP_URL=${{ vars.NIGHTFALL_APP_URL }}" >> "$GITHUB_ENV"
+          fi
+
       # Windows: single setup launcher like Alfred (NSIS setup EXE only, no MSI)
       - name: Build Tauri app (Windows setup)
         if: matrix.platform.name == 'Windows'
         working-directory: desktop
-        env:
-          NIGHTFALL_APP_URL: ${{ vars.NIGHTFALL_APP_URL }}
         run: npx tauri build --bundles nsis
 
       - name: Build Tauri app (Linux)
         if: matrix.platform.name == 'Linux'
         working-directory: desktop
-        env:
-          NIGHTFALL_APP_URL: ${{ vars.NIGHTFALL_APP_URL }}
         run: npx tauri build
 
       - name: Build Tauri app (macOS universal)
         if: matrix.platform.name == 'macOS'
         working-directory: desktop
-        env:
-          NIGHTFALL_APP_URL: ${{ vars.NIGHTFALL_APP_URL }}
         run: npx tauri build --target universal-apple-darwin
 
       - name: Upload Windows installers
