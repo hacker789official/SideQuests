@@ -7,6 +7,7 @@ fn main() {
                 "get_downloads",
                 "delete_download",
                 "delete_all_downloads",
+                "cancel_download",
                 "get_downloads_size",
                 "show_in_folder",
                 "open_path",
