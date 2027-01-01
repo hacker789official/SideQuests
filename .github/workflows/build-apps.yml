@@ -182,18 +182,20 @@ jobs:
         working-directory: desktop
         run: npm install
 
-      - name: Build Tauri app (Windows / Linux)
-        if: matrix.platform.name != 'macOS'
+      # Windows: single setup launcher like Alfred (NSIS setup EXE only, no MSI)
+      - name: Build Tauri app (Windows setup)
+        if: matrix.platform.name == 'Windows'
         working-directory: desktop
         env:
           NIGHTFALL_APP_URL: ${{ vars.NIGHTFALL_APP_URL }}
-        run: |
-          if [ "${{ matrix.platform.name }}" = "Windows" ]; then
-            # Single setup launcher like Alfred (NSIS setup EXE only, no MSI)
-            npx tauri build --bundles nsis
-          else
-            npx tauri build
-          fi
+        run: npx tauri build --bundles nsis
+
+      - name: Build Tauri app (Linux)
+        if: matrix.platform.name == 'Linux'
+        working-directory: desktop
+        env:
+          NIGHTFALL_APP_URL: ${{ vars.NIGHTFALL_APP_URL }}
+        run: npx tauri build
 
       - name: Build Tauri app (macOS universal)
         if: matrix.platform.name == 'macOS'
