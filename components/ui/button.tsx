@@ -5,25 +5,32 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none ring-offset-background",
+  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-bold tracking-wide transition-[background-color,border-color,color,transform,box-shadow] duration-200 ease-standard focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default:
+          "bg-gold text-gold-ink shadow-[0_10px_28px_-12px_rgba(214,174,58,0.65)] hover:bg-gold-strong hover:shadow-gold",
+        gold: "bg-gold text-gold-ink hover:bg-gold-strong hover:shadow-gold",
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+          "bg-[hsl(var(--destructive))] text-destructive-foreground hover:brightness-110",
         outline:
-          "border border-input hover:bg-accent hover:text-accent-foreground",
+          "border border-[var(--nf-line-strong)] bg-[var(--nf-surface)]/70 text-nf-text backdrop-blur-md hover:border-[var(--nf-gold-line)] hover:bg-[var(--nf-gold-soft)] hover:text-gold",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "underline-offset-4 hover:underline text-primary",
+          "border border-[var(--nf-line)] bg-[var(--nf-surface-2)] text-nf-text hover:bg-[var(--nf-surface-3)]",
+        ghost:
+          "text-nf-muted hover:bg-white/[0.06] hover:text-nf-text",
+        link: "text-gold underline-offset-4 hover:underline",
+        /* Quiet button used for secondary hero actions */
+        quiet:
+          "border border-[var(--nf-line)] bg-white/[0.04] text-nf-text backdrop-blur-md hover:border-[var(--nf-line-strong)] hover:bg-white/[0.08]",
       },
       size: {
-        default: "h-10 py-2 px-4",
-        sm: "h-9 px-3 rounded-md",
-        lg: "h-11 px-8 rounded-md",
-        icon: "h-10 w-10",
+        default: "h-11 px-5 py-2",
+        sm: "h-9 gap-1.5 px-4 text-[13px]",
+        lg: "h-12 gap-2 px-7 text-base",
+        icon: "h-11 w-11",
+        "icon-sm": "h-9 w-9",
       },
     },
     defaultVariants: {

@@ -37,7 +37,7 @@ export const SiteFooter: React.FC<ComponentProps<"footer">> = () => {
         <div className="flex flex-col md:flex-row items-start justify-center gap-10 md:gap-16 mb-12">
           
           <div className="flex flex-col gap-5 md:max-w-xs">
-            <p className="text-sm font-black uppercase tracking-[0.28em] text-primary">SideQuests</p>
+            <p className="text-sm font-black uppercase tracking-[0.28em] text-primary">Nightfall</p>
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
               Discover your next obsession, keep your place, and return to every story in style.
             </p>
@@ -79,14 +79,14 @@ export const SiteFooter: React.FC<ComponentProps<"footer">> = () => {
 
         <div className="w-full select-none overflow-visible py-4 text-center my-6 px-4">
           <h1 className="text-[10vw] md:text-[9vw] lg:text-[8vw] xl:text-[96px] font-black uppercase leading-none tracking-tighter bg-gradient-to-b from-foreground via-foreground/80 to-transparent bg-clip-text text-transparent transition-all duration-500 hover:from-primary hover:via-primary/80 hover:to-transparent select-none cursor-default font-sans">
-            SideQuests
+            Nightfall
           </h1>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-border/30">
           <div className="text-xs md:text-sm text-muted-foreground text-center sm:text-left">
             <p>
-              &copy; 2026 SideQuests &mdash; Built by {""}
+              &copy; 2026 Nightfall &mdash; Built by {""}
               <a
                 href={siteConfig.author.web}
                 target="_blank"
@@ -95,7 +95,10 @@ export const SiteFooter: React.FC<ComponentProps<"footer">> = () => {
               >
                 {siteConfig.author.name}
               </a>
-              . All rights reserved.
+              . All rights reserved.{" "}
+              <a href="https://batcavemusic.vercel.app/" target="_blank" rel="noopener noreferrer" className="hover:text-primary">
+                A Batcave project
+              </a>
             </p>
           </div>
 
@@ -107,13 +110,6 @@ export const SiteFooter: React.FC<ComponentProps<"footer">> = () => {
               Contact / Credits
             </Link>
             <InstallAppButton />
-            <a
-              href="https://drive.usercontent.google.com/download?id=14vhX0IDju2eK14ajdBtqQqD2PMdPj5gZ&export=download&confirm=t"
-              download
-              className="inline-flex items-center justify-center rounded-full border border-cyan-300/20 bg-cyan-300/5 px-4 py-2 text-xs font-bold text-cyan-100 transition hover:border-cyan-300/50 hover:bg-cyan-300/10"
-            >
-              Download Android APK
-            </a>
             <Link
               href="/status"
               className="inline-flex items-center justify-center rounded-full border border-border/60 bg-background/50 px-4 py-2 text-xs font-medium text-muted-foreground backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:text-primary"
@@ -122,7 +118,7 @@ export const SiteFooter: React.FC<ComponentProps<"footer">> = () => {
             </Link>
             <a
               href={disclaimerUrl}
-              className="inline-flex items-center justify-center rounded-full border border-border/60 bg-background/50 px-4 py-2 text-xs md:text-sm font-medium text-foreground backdrop-blur-sm shadow-sm transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:bg-primary/5 hover:text-primary hover:shadow-[0_0_15px_rgba(34,211,238,0.15)]"
+              className="inline-flex items-center justify-center rounded-full border border-border/60 bg-background/50 px-4 py-2 text-xs md:text-sm font-medium text-foreground backdrop-blur-sm shadow-sm transition-all duration-300 hover:scale-105 hover:border-primary/50 hover:bg-primary/5 hover:text-primary hover:"
               target="_blank"
               rel="noopener noreferrer"
             >

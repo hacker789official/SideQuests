@@ -1,27 +1,26 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
 import {
   MovieWithMediaType,
   PersonWithMediaType,
   TvShowWithMediaType,
 } from "@/tmdb/models"
-import { format } from "@/tmdb/utils"
 
-import { Badge } from "@/components/ui/badge"
-import { MediaCard } from "@/components/media-card"
-import { MediaPoster } from "@/components/media-poster"
-import { MediaRating } from "@/components/media-rating"
 import { getDirectSearchPlayEnabled } from "@/lib/watch-data"
+import { PosterCard } from "@/components/nightfall/poster-card"
 
 interface SearchResultCardProps {
   media: MovieWithMediaType | TvShowWithMediaType | PersonWithMediaType
 }
 
-export const SearchResultCard: React.FC<SearchResultCardProps> = ({
-  media,
-}) => {
+const typeLabel: Record<string, string> = {
+  movie: "Movie",
+  tv: "Series",
+  person: "Person",
+}
+
+export const SearchResultCard: React.FC<SearchResultCardProps> = ({ media }) => {
   const { media_type, id } = media
   const [directPlay, setDirectPlay] = useState(false)
 
@@ -36,39 +35,40 @@ export const SearchResultCard: React.FC<SearchResultCardProps> = ({
     ? `/${media_type}/${id}?play=true`
     : `/${media_type}/${id}`
 
+  const title = isPerson
+    ? media.name
+    : isMovie
+    ? media.title
+    : (media as TvShowWithMediaType).name
+
+  const poster = isPerson
+    ? media.profile_path
+    : (media as MovieWithMediaType | TvShowWithMediaType).poster_path
+
+  const year = isPerson
+    ? media.known_for_department || "Person"
+    : isMovie
+    ? media.release_date
+      ? media.release_date.slice(0, 4)
+      : ""
+    : (media as TvShowWithMediaType).first_air_date
+    ? (media as TvShowWithMediaType).first_air_date.slice(0, 4)
+    : ""
+
+  const rating = isPerson ? null : media.vote_average
+
   return (
-    <Link href={href} prefetch={false}>
-      <MediaCard.Root>
-        <MediaPoster
-          image={isPerson ? media.profile_path : media.poster_path}
-          alt={isMovie ? media.title : media.name}
-        />
-        <MediaCard.Content>
-          {!isPerson && (
-            <MediaRating
-              average={media.vote_average}
-              count={media.vote_count}
-              className="mr-2"
-            />
-          )}
-          <Badge className="border-foreground capitalize" variant="outline">
-            {media.media_type === "tv" ? "TV Show" : media.media_type}
-          </Badge>
-
-          <MediaCard.Title className="mt-2">
-            {isMovie ? media.title : media.name}
-          </MediaCard.Title>
-
-          <MediaCard.Excerpt>
-            {isPerson
-              ? `Known for ${media.known_for_department}`
-              : format.year(
-                  isMovie ? media.release_date : media.first_air_date
-                )}
-          </MediaCard.Excerpt>
-        </MediaCard.Content>
-      </MediaCard.Root>
-    </Link>
+    <PosterCard
+      href={href}
+      title={title}
+      posterPath={poster}
+      year={year}
+      rating={rating}
+      badge={
+        <span className="rounded-md bg-black/65 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-[0.14em] text-gold backdrop-blur-sm">
+          {typeLabel[media_type] ?? media_type}
+        </span>
+      }
+    />
   )
 }
-

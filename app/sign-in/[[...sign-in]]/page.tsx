@@ -5,11 +5,11 @@ import { Clapperboard, ShieldCheck, Sparkles } from "lucide-react"
 function BrandMark() {
   return (
     <div className="flex items-center gap-3">
-      <span className="flex size-10 items-center justify-center rounded-2xl border border-cyan-200/30 bg-cyan-300/10 text-cyan-200 shadow-[0_0_28px_rgba(34,211,238,0.18)]">
+      <span className="flex size-10 items-center justify-center rounded-2xl border border-gold-200/30 bg-gold-300/10 text-gold-200 shadow-[0_0_28px_rgba(34,211,238,0.18)]">
         <Clapperboard className="size-5" />
       </span>
       <span className="text-lg font-black tracking-tight text-white">
-        Side<span className="text-cyan-300">Quests</span>
+        Nightfall
       </span>
     </div>
   )
@@ -26,7 +26,7 @@ const worlds = [
     label: "SERIES",
     art: "radial-gradient(circle at 52% 35%, rgba(34,211,238,.75), transparent 19%), radial-gradient(ellipse at 50% 78%, rgba(37,99,235,.6), transparent 34%), linear-gradient(145deg, #102945 0%, #111827 55%, #101019 100%)",
     shape:
-      "left-[38%] top-[30%] h-32 w-32 rotate-12 rounded-[36%] border border-cyan-100/25 bg-cyan-300/10",
+      "left-[38%] top-[30%] h-32 w-32 rotate-12 rounded-[36%] border border-gold-100/25 bg-gold-300/10",
   },
   {
     label: "ANIME",
@@ -83,27 +83,27 @@ export default function SignInPage() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-cyan-200/50 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-gradient-to-r from-transparent via-gold-200/50 to-transparent"
       />
 
       <header className="relative z-10 flex items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
         <BrandMark />
         <div className="hidden items-center gap-2 rounded-full border border-white/10 bg-black/30 px-3 py-2 text-xs text-slate-300 backdrop-blur-xl sm:flex">
-          <ShieldCheck className="size-4 text-cyan-200" />
-          One secure account for your SideQuests library
+          <ShieldCheck className="size-4 text-gold-200" />
+          One secure account for your Nightfall library
         </div>
       </header>
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-8 px-5 pb-10 pt-2 sm:px-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(360px,0.88fr)] lg:gap-14 lg:px-12 lg:pb-14">
         <section className="order-2 max-w-2xl lg:order-1">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-100/15 bg-cyan-200/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-cyan-100/85">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold-100/15 bg-gold-200/[0.06] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.24em] text-gold-100/85">
             <Sparkles className="size-3.5" />
             Your next watch starts here
           </div>
           <h1 className="mt-5 max-w-2xl text-[clamp(3rem,6.2vw,5.7rem)] font-black leading-[0.96] tracking-[-0.065em] text-white">
             Find your next
             <br />
-            <span className="bg-gradient-to-r from-cyan-100 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-gold-100 via-gold-300 to-blue-400 bg-clip-text text-transparent">
               favorite story.
             </span>
           </h1>
@@ -122,7 +122,7 @@ export default function SignInPage() {
             ))}
           </div>
           <div className="mt-8 hidden items-center gap-3 text-xs text-slate-400 sm:flex">
-            <span className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-cyan-100">
+            <span className="flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.05] text-gold-100">
               <Clapperboard className="size-4" />
             </span>
             <span>One sign-in. Your saved library stays with you.</span>
@@ -131,11 +131,11 @@ export default function SignInPage() {
 
         <section className="order-1 mx-auto w-full max-w-[430px] lg:order-2">
           <div className="mb-4 px-1">
-            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-cyan-200/75">
+            <p className="text-[10px] font-bold uppercase tracking-[0.26em] text-gold-200/75">
               Member access
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Welcome to SideQuests.
+              Welcome to Nightfall.
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-400">
               Sign in or create an account to start browsing.
@@ -158,7 +158,7 @@ export default function SignInPage() {
                 signUpFallbackRedirectUrl="/"
                 appearance={{
                   variables: {
-                    colorPrimary: "#67e8f9",
+                    colorPrimary: "#e5c55e",
                     colorBackground: "#090c11",
                   },
                   elements: {
@@ -169,14 +169,14 @@ export default function SignInPage() {
                     headerSubtitle: "text-slate-400",
                     formFieldLabel: "text-slate-200",
                     formFieldInput:
-                      "!border-white/15 !bg-[#11161d] !text-white opacity-100 placeholder:text-slate-500 focus:!border-cyan-200/70 focus:!ring-2 focus:!ring-cyan-200/20",
+                      "!border-white/15 !bg-[#11161d] !text-white opacity-100 placeholder:text-slate-500 focus:!border-gold-200/70 focus:!ring-2 focus:!ring-gold-200/20",
                     otpCodeField: "gap-2",
                     otpCodeFieldInput:
-                      "!h-12 !w-11 !rounded-xl !border !border-cyan-100/35 !bg-[#10161e] !text-center !text-xl !font-bold !text-white !opacity-100 caret-cyan-200 shadow-none focus:!border-cyan-200 focus:!bg-[#10161e] focus:!text-white focus:!opacity-100 focus:!ring-2 focus:!ring-cyan-200/30",
+                      "!h-12 !w-11 !rounded-xl !border !border-gold-100/35 !bg-[#14141b] !text-center !text-xl !font-bold !text-white !opacity-100 caret-gold-200 shadow-none focus:!border-gold-200 focus:!bg-[#14141b] focus:!text-white focus:!opacity-100 focus:!ring-2 focus:!ring-gold-200/30",
                     formButtonPrimary:
-                      "bg-cyan-300 text-slate-950 hover:bg-cyan-200",
+                      "bg-gold-300 text-slate-950 hover:bg-gold-200",
                     footerActionText: "text-slate-400",
-                    footerActionLink: "text-cyan-200 hover:text-cyan-100",
+                    footerActionLink: "text-gold-200 hover:text-gold-100",
                     dividerLine: "bg-white/10",
                     dividerText: "text-slate-400",
                     socialButtonsBlockButton:
@@ -186,7 +186,7 @@ export default function SignInPage() {
               />
             </Suspense>
           ) : (
-            <div className="rounded-3xl border border-cyan-200/20 bg-[#090c11]/90 p-6 shadow-2xl backdrop-blur-2xl">
+            <div className="rounded-3xl border border-gold-200/20 bg-[#090c11]/90 p-6 shadow-2xl backdrop-blur-2xl">
               <h3 className="text-lg font-bold text-white">
                 Sign-in is being configured
               </h3>
@@ -197,15 +197,15 @@ export default function SignInPage() {
             </div>
           )}
           <p className="mt-4 text-center text-xs leading-5 text-slate-500">
-            Your SideQuests account keeps your saved library in sync.
+            Your Nightfall account keeps your saved library in sync.
           </p>
         </section>
       </div>
 
       <footer className="relative z-10 flex flex-col gap-2 border-t border-white/[0.06] px-5 py-4 text-[11px] text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12">
-        <span>SideQuests · Your screen, your next story.</span>
+        <span>Nightfall · Your screen, your next story.</span>
         <span>
-          By continuing, you agree to use SideQuests in accordance with its site
+          By continuing, you agree to use Nightfall in accordance with its site
           policies.
         </span>
       </footer>

@@ -15,7 +15,7 @@ type Subscription = {
 type Props = { plans: PlanFlags; checkoutResult?: string }
 
 const features = [
-  "Support ongoing SideQuests development",
+  "Support ongoing Nightfall development",
   "Help fund security, accessibility, and discovery improvements",
   "No film or show playback access is included",
 ]
@@ -90,10 +90,10 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
 
   return (
     <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-20 sm:px-6 lg:px-8 lg:pt-24">
-      <section className="relative overflow-hidden rounded-[2rem] border border-cyan-200/15 bg-zinc-950/75 p-6 shadow-[0_30px_120px_rgba(0,0,0,0.4)] backdrop-blur-2xl sm:p-10 lg:p-14">
+      <section className="relative overflow-hidden rounded-[2rem] border border-gold-200/15 bg-zinc-950/75 p-6 shadow-[0_30px_120px_rgba(0,0,0,0.4)] backdrop-blur-2xl sm:p-10 lg:p-14">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-cyan-300/10 blur-[100px]"
+          className="pointer-events-none absolute -right-24 -top-32 size-80 rounded-full bg-gold-300/10 blur-[100px]"
         />
         <div
           aria-hidden="true"
@@ -101,23 +101,23 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
         />
         <div className="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
           <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-100/[0.06] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-100">
-              <Sparkles className="size-3.5" /> SideQuests Membership
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-gold-200/20 bg-gold-100/[0.06] px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-100">
+              <Sparkles className="size-3.5" /> Nightfall Membership
             </div>
             <h1 className="max-w-2xl text-4xl font-black tracking-[-0.04em] text-white sm:text-5xl lg:text-6xl">
               More discovery.
               <br />
-              <span className="text-cyan-200">More SideQuests.</span>
+              <span className="text-gold-200">More Nightfall.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-7 text-zinc-300 sm:text-lg">
               We are preparing an optional way to support the next chapter of
-              SideQuests. Paid membership is not active yet and is separate from
+              Nightfall. Paid membership is not active yet and is separate from
               the streaming services that provide playback.
             </p>
             <ul className="mt-8 space-y-3 text-sm text-zinc-200">
               {features.map((feature) => (
                 <li key={feature} className="flex items-start gap-3">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-cyan-300/10 text-cyan-200">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-gold-300/10 text-gold-200">
                     <Check className="size-3.5" />
                   </span>
                   {feature}
@@ -125,7 +125,7 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
               ))}
             </ul>
             <p className="mt-8 max-w-xl text-xs leading-5 text-zinc-500">
-              SideQuests does not host or sell access to films or shows.
+              Nightfall does not host or sell access to films or shows.
               Membership pricing and renewal terms will be shown by Stripe
               before payment confirmation.
             </p>
@@ -141,7 +141,7 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
                   One simple membership
                 </h2>
               </div>
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-cyan-200/20 bg-cyan-200/[0.08] text-cyan-100">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-gold-200/20 bg-gold-200/[0.08] text-gold-100">
                 <CreditCard className="size-5" />
               </span>
             </div>
@@ -172,7 +172,7 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
                       subscription?.entitled === true
                     }
                     onClick={() => void startCheckout(plan)}
-                    className="group min-h-14 rounded-2xl border border-cyan-100/20 bg-cyan-100/[0.07] px-4 py-3 text-left text-sm font-semibold text-white transition hover:border-cyan-100/40 hover:bg-cyan-100/[0.12] disabled:cursor-not-allowed disabled:border-white/10 disabled:bg-white/[0.025] disabled:text-zinc-500"
+                    className="group min-h-14 rounded-2xl border border-gold-100/20 bg-gold-100/[0.07] px-4 py-3 text-left text-sm font-semibold text-white transition hover:border-gold-100/40 hover:bg-gold-100/[0.12] disabled:cursor-not-allowed disabled:border-white/10 disabled:bg-white/[0.025] disabled:text-zinc-500"
                   >
                     <span className="flex items-center justify-between gap-3">
                       <span>
@@ -182,7 +182,7 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
                       </span>
                       <span
                         aria-hidden="true"
-                        className="text-cyan-200 group-disabled:text-zinc-600"
+                        className="text-gold-200 group-disabled:text-zinc-600"
                       >
                         →
                       </span>
@@ -203,9 +203,9 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
             {checkoutResult === "success" && !subscription?.entitled && (
               <p
                 role="status"
-                className="mt-4 rounded-2xl border border-cyan-200/20 bg-cyan-200/[0.05] p-4 text-sm leading-6 text-cyan-100"
+                className="mt-4 rounded-2xl border border-gold-200/20 bg-gold-200/[0.05] p-4 text-sm leading-6 text-gold-100"
               >
-                Checkout returned successfully. SideQuests is waiting for
+                Checkout returned successfully. Nightfall is waiting for
                 Stripe&apos;s signed subscription update before showing
                 membership as active.
               </p>
@@ -213,7 +213,7 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
             {checkoutResult === "cancelled" && (
               <p role="status" className="mt-4 text-sm text-zinc-400">
                 Checkout was cancelled. No subscription was started by
-                SideQuests.
+                Nightfall.
               </p>
             )}
             {message && (
@@ -226,19 +226,19 @@ export function SubscriptionPortal({ plans, checkoutResult }: Props) {
             )}
             {!username && (
               <p className="mt-4 text-xs leading-5 text-zinc-500">
-                Sign in with your SideQuests account to associate a subscription
+                Sign in with your Nightfall account to associate a subscription
                 with your profile.
               </p>
             )}
             <div className="mt-6 flex items-center gap-2 border-t border-white/[0.08] pt-5 text-xs text-zinc-500">
               <LockKeyhole className="size-3.5 shrink-0" /> Secure payment is
-              hosted by Stripe. SideQuests never receives card details.
+              hosted by Stripe. Nightfall never receives card details.
             </div>
             <p className="mt-3 text-center text-[11px] text-zinc-600">
               Questions?{" "}
               <Link
                 href="/"
-                className="text-cyan-200/80 underline-offset-4 hover:underline"
+                className="text-gold-200/80 underline-offset-4 hover:underline"
               >
                 Return to discovery
               </Link>

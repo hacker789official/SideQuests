@@ -21,7 +21,7 @@ import {
 import { ProfileAvatar } from "@/components/profile-avatar"
 
 const inputClassName =
-  "h-11 w-full rounded-xl border border-white/10 bg-[#10161e] px-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-300/60 focus:ring-2 focus:ring-cyan-300/15"
+  "h-11 w-full rounded-xl border border-white/10 bg-[#14141b] px-3 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-gold-300/60 focus:ring-2 focus:ring-gold-300/15"
 
 type GateState = "inactive" | "checking" | "complete" | "form" | "error"
 type SavedProfile = {
@@ -221,12 +221,12 @@ export function ProfileCompletionGate() {
   return (
     <Dialog open={open} onOpenChange={() => undefined}>
       <DialogContent
-        className="max-h-[92svh] max-w-lg overflow-y-auto rounded-3xl border border-cyan-200/20 bg-[#080c12]/[0.98] p-6 text-white shadow-[0_30px_100px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:p-8 [&>button]:hidden"
+        className="max-h-[92svh] max-w-lg overflow-y-auto rounded-3xl border border-gold-200/20 bg-[#0d0d12]/[0.98] p-6 text-white shadow-[0_30px_100px_rgba(0,0,0,0.65)] backdrop-blur-2xl sm:p-8 [&>button]:hidden"
         onEscapeKeyDown={(event) => event.preventDefault()}
         onInteractOutside={(event) => event.preventDefault()}
       >
         <DialogHeader className="space-y-3 text-left">
-          <div className="flex size-11 items-center justify-center rounded-2xl border border-cyan-200/25 bg-cyan-300/10 text-cyan-100 shadow-[0_0_28px_rgba(34,211,238,.14)]">
+          <div className="flex size-11 items-center justify-center rounded-2xl border border-gold-200/25 bg-gold-300/10 text-gold-100 shadow-[0_0_28px_rgba(34,211,238,.14)]">
             {state === "checking" || state === "error" ? (
               <Loader2 className="size-5 animate-spin" />
             ) : (
@@ -234,8 +234,8 @@ export function ProfileCompletionGate() {
             )}
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-200/75">
-              Your SideQuests profile
+            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-gold-200/75">
+              Your Nightfall profile
             </p>
             <DialogTitle className="mt-2 text-2xl font-black tracking-tight text-white">
               Make it yours.
@@ -252,7 +252,7 @@ export function ProfileCompletionGate() {
             className="flex items-center gap-3 py-5 text-sm text-slate-300"
             role="status"
           >
-            <Loader2 className="size-4 animate-spin text-cyan-200" /> Checking
+            <Loader2 className="size-4 animate-spin text-gold-200" /> Checking
             your profile…
           </div>
         ) : state === "error" ? (
@@ -302,8 +302,8 @@ export function ProfileCompletionGate() {
               >
                 Username
               </label>
-              <div className="flex h-11 items-center rounded-xl border border-white/10 bg-[#10161e] px-3 focus-within:border-cyan-300/60 focus-within:ring-2 focus-within:ring-cyan-300/15">
-                <span className="mr-1 text-sm text-cyan-200">@</span>
+              <div className="flex h-11 items-center rounded-xl border border-white/10 bg-[#14141b] px-3 focus-within:border-gold-300/60 focus-within:ring-2 focus-within:ring-gold-300/15">
+                <span className="mr-1 text-sm text-gold-200">@</span>
                 <input
                   id="sidequests-profile-handle"
                   autoComplete="username"
@@ -368,8 +368,8 @@ export function ProfileCompletionGate() {
                     aria-pressed={avatarId === avatar.id}
                     className={`flex flex-col items-center gap-1.5 rounded-xl border p-2 text-center transition ${
                       avatarId === avatar.id
-                        ? "border-cyan-200/70 bg-cyan-300/10 text-cyan-100"
-                        : "border-white/10 bg-white/[0.025] text-slate-300 hover:border-cyan-200/35"
+                        ? "border-gold-200/70 bg-gold-300/10 text-gold-100"
+                        : "border-white/10 bg-white/[0.025] text-slate-300 hover:border-gold-200/35"
                     }`}
                   >
                     <ProfileAvatar avatarId={avatar.id} name={name} size="md" />
@@ -406,7 +406,7 @@ export function ProfileCompletionGate() {
                   variant="outline"
                   disabled={uploading}
                   onClick={() => fileRef.current?.click()}
-                  className="h-9 rounded-lg border-cyan-200/20 bg-cyan-300/[0.06] text-xs text-cyan-100 hover:bg-cyan-300/10"
+                  className="h-9 rounded-lg border-gold-200/20 bg-gold-300/[0.06] text-xs text-gold-100 hover:bg-gold-300/10"
                 >
                   {uploading ? (
                     <Loader2 className="mr-2 size-3.5 animate-spin" />
@@ -428,7 +428,7 @@ export function ProfileCompletionGate() {
             )}
             <Button
               type="submit"
-              className="mt-2 h-11 w-full rounded-xl bg-cyan-300 font-bold text-slate-950 hover:bg-cyan-200"
+              className="mt-2 h-11 w-full rounded-xl bg-gold-300 font-bold text-slate-950 hover:bg-gold-200"
               disabled={
                 saving ||
                 uploading ||
@@ -443,7 +443,7 @@ export function ProfileCompletionGate() {
                   profile…
                 </>
               ) : (
-                "Continue to SideQuests"
+                "Continue to Nightfall"
               )}
             </Button>
             <p className="text-center text-[11px] leading-5 text-slate-500">

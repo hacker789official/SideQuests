@@ -19,60 +19,72 @@ export const PlayerErrorFallback: React.FC<PlayerErrorFallbackProps> = ({
   onRetry,
 }) => {
   return (
-    <div className="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 sm:p-8 bg-zinc-950/95 backdrop-blur-md text-zinc-100 animate-in fade-in duration-200 select-none overflow-y-auto">
-      <div className="max-w-xl w-full flex flex-col items-center text-center space-y-5">
-
+    <div
+      role="alert"
+      className="absolute inset-0 z-30 flex select-none flex-col items-center justify-center overflow-y-auto bg-[#07070a]/95 p-6 text-center backdrop-blur-md animate-in fade-in duration-200 sm:p-8"
+    >
+      <div className="flex w-full max-w-md flex-col items-center space-y-5">
         <div className="relative flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full bg-red-600/15 blur-2xl animate-pulse" />
           <div
             className={cn(
-              "relative size-14 sm:size-16 rounded-2xl border flex items-center justify-center shadow-xl transition-all",
+              "absolute inset-0 animate-pulse rounded-full blur-2xl",
+              isOffline ? "bg-[var(--nf-gold)]/15" : "bg-[hsl(var(--destructive))]/15"
+            )}
+          />
+          <div
+            className={cn(
+              "relative grid size-16 place-items-center rounded-card border sm:size-[4.5rem]",
               isOffline
-                ? "bg-amber-950/40 border-amber-500/30 text-amber-400"
-                : "bg-red-950/40 border-red-500/30 text-red-500"
+                ? "border-[var(--nf-gold-line)] bg-[var(--nf-gold-soft)] text-gold"
+                : "border-[hsl(var(--destructive))]/30 bg-[hsl(var(--destructive))]/10 text-[hsl(var(--destructive))]"
             )}
           >
             {isOffline ? (
-              <WifiOff className="size-7 sm:size-8 animate-pulse" />
+              <WifiOff className="size-8" />
             ) : (
-              <AlertTriangle className="size-7 sm:size-8" />
+              <AlertTriangle className="size-8" />
             )}
           </div>
         </div>
 
-        <div className="space-y-1.5">
-          <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
-            {isOffline ? "Connection Disconnected" : `${sourceName} could not be loaded`}
-          </h3>
-          <p className="text-xs text-zinc-400 max-w-md leading-relaxed px-2">
+        <div className="space-y-2">
+          <h3 className="text-lg font-extrabold tracking-tight text-nf-text sm:text-xl">
             {isOffline
-              ? "You appear to be offline. Check your internet connection to resume playback."
-              : `The player did not respond in time. Retry the ${sourceName} connection or open it in a new tab.`}
+              ? "You’re offline"
+              : `${sourceName} isn’t responding`}
+          </h3>
+          <p className="mx-auto max-w-sm text-sm leading-relaxed text-nf-muted">
+            {isOffline
+              ? "Check your connection, then retry. Your place and settings are kept on this device."
+              : "The source didn’t return a stream in time. Retry this source, or switch to another source from the picker below."}
           </p>
         </div>
 
-        <div className="w-full max-w-md border-t border-zinc-850/90 my-1" />
+        <button
+          type="button"
+          disabled={isRetrying}
+          onClick={onRetry}
+          className={cn(
+            "inline-flex h-12 items-center gap-2.5 rounded-full px-7 text-sm font-extrabold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--nf-bg)]",
+            isRetrying
+              ? "cursor-wait bg-[var(--nf-surface-2)] text-nf-muted"
+              : "bg-gold text-gold-ink shadow-gold hover:bg-gold-strong active:scale-[0.98]"
+          )}
+        >
+          {isRetrying ? (
+            <Loader2 className="size-4 animate-spin" />
+          ) : (
+            <RefreshCw className="size-4" />
+          )}
+          <span>{isRetrying ? "Retrying…" : "Retry source"}</span>
+        </button>
 
-        <div>
-          <button
-            disabled={isRetrying}
-            onClick={onRetry}
-            className={cn(
-              "inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-semibold border transition-all duration-200 shadow-sm",
-              isRetrying
-                ? "bg-zinc-900 border-zinc-800 text-zinc-400 cursor-not-allowed opacity-80"
-                : "bg-zinc-900 border-zinc-800 hover:border-zinc-700 hover:bg-zinc-850 text-zinc-200 hover:text-white active:scale-98"
-            )}
-          >
-            {isRetrying ? (
-              <Loader2 className="size-3.5 animate-spin text-red-500" />
-            ) : (
-              <RefreshCw className="size-3.5 text-zinc-400" />
-            )}
-            <span>{isRetrying ? "Testing Connection..." : "Retry Connection"}</span>
-          </button>
-        </div>
-
+        {!isOffline && (
+          <p className="max-w-xs text-[11px] leading-relaxed text-nf-faint">
+            If retrying doesn’t help, use the source picker below the player to
+            try another provider.
+          </p>
+        )}
       </div>
     </div>
   )

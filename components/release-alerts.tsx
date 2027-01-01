@@ -81,7 +81,7 @@ export function ReleaseAlerts() {
       const previous = new Set(snapshots[alert.query] || [])
       const fresh = alertSignals.filter((signal) => !previous.has(signal.key))
       if (previous.size > 0 && fresh.length > 0 && permission === "granted" && typeof Notification !== "undefined") {
-        new Notification("SideQuests release update", {
+        new Notification("Nightfall release update", {
           body: `${fresh[0].title}: ${fresh[0].detail}`,
           tag: `sidequests-release-${alert.id}`,
         })
@@ -127,7 +127,7 @@ export function ReleaseAlerts() {
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-primary">Online-only notifications</p>
           <h2 id="release-alerts-title" className="mt-1 text-xl font-black">Release radar</h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Save a title or franchise search. SideQuests checks MangaDex, MangaYi, and TMDB when this page is open; no media is downloaded.</p>
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Save a title or franchise search. Nightfall checks MangaDex, MangaYi, and TMDB when this page is open; no media is downloaded.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {permission === "granted" ? (

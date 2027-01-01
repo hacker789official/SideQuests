@@ -57,7 +57,7 @@ export const TvHero: React.FC<TvHeroProps> = ({
   }
 
   return (
-    <div className="h-hero group relative w-full overflow-hidden rounded-2xl border border-cyan-100/20 bg-slate-950 shadow-2xl shadow-cyan-950/30">
+    <div className="h-hero group relative w-full overflow-hidden rounded-2xl border border-gold-100/20 bg-slate-950 shadow-2xl shadow-gold-950/30">
       {items.map((item, index) => {
         const isActive = index === activeIndex
 
@@ -84,14 +84,14 @@ export const TvHero: React.FC<TvHeroProps> = ({
 
             <div className="absolute inset-0 z-10 flex items-end bg-gradient-to-t from-slate-950 via-slate-950/45 to-transparent md:items-center md:bg-gradient-to-r md:from-slate-950/95 md:via-slate-950/35 md:to-transparent">
               <div className="w-full max-w-4xl space-y-4 p-6 pb-12 text-left md:p-16">
-                <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.22em] text-cyan-200">
-                  <span className="flex items-center justify-center rounded-lg border border-cyan-200/70 bg-cyan-300/10 px-1.5 py-1 text-cyan-100 shadow-[0_0_20px_hsl(var(--primary)/0.3)]">
+                <div className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.22em] text-gold-200">
+                  <span className="flex items-center justify-center rounded-lg border border-gold-200/70 bg-gold-300/10 px-1.5 py-1 text-gold-100 shadow-[0_0_20px_hsl(var(--primary)/0.3)]">
                     <Zap className="size-4 fill-current" />
                   </span>
                   <span>{label}</span>
                 </div>
 
-                <h1 className="line-clamp-2 bg-gradient-to-r from-white via-zinc-100 to-cyan-100 bg-clip-text text-4xl font-black leading-none tracking-tight text-transparent drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] md:text-6xl">
+                <h1 className="line-clamp-2 bg-gradient-to-r from-white via-zinc-100 to-gold-100 bg-clip-text text-4xl font-black leading-none tracking-tight text-transparent drop-shadow-[0_4px_12px_rgba(0,0,0,0.9)] md:text-6xl">
                   {item.name}
                 </h1>
 
@@ -99,7 +99,7 @@ export const TvHero: React.FC<TvHeroProps> = ({
                   <span>
                     {item.first_air_date?.slice(0, 4) || "Year unavailable"}
                   </span>
-                  <span className="size-1 rounded-full bg-cyan-300" />
+                  <span className="size-1 rounded-full bg-gold-300" />
                   <span>
                     {item.vote_average
                       ? `${item.vote_average.toFixed(1)} TMDB rating`
@@ -114,14 +114,14 @@ export const TvHero: React.FC<TvHeroProps> = ({
                 <div className="flex flex-wrap items-center gap-3 pt-2">
                   <Link
                     href={`/tv/${item.id}?play=true`}
-                    className="flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-sm font-extrabold text-primary-foreground shadow-[0_12px_35px_rgba(0,0,0,0.3),0_0_28px_hsl(var(--primary)/0.3)] transition hover:-translate-y-0.5 hover:bg-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-[0.98] md:px-8 md:py-3 md:text-base"
+                    className="flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-sm font-extrabold text-primary-foreground shadow-[0_12px_35px_rgba(0,0,0,0.3),0_0_28px_hsl(var(--primary)/0.3)] transition hover:-translate-y-0.5 hover:bg-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-[0.98] md:px-8 md:py-3 md:text-base"
                     prefetch={false}
                   >
                     <Play className="size-4 fill-current md:size-5" /> Play
                   </Link>
                   <Link
                     href={`/tv/${item.id}`}
-                    className="flex items-center gap-2 rounded-xl border border-cyan-100/25 bg-slate-950/45 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-cyan-200/50 hover:bg-cyan-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-[0.98] md:px-7 md:py-3 md:text-base"
+                    className="flex items-center gap-2 rounded-xl border border-gold-100/25 bg-slate-950/45 px-5 py-2.5 text-sm font-bold text-white backdrop-blur-md transition hover:border-gold-200/50 hover:bg-gold-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:scale-[0.98] md:px-7 md:py-3 md:text-base"
                     prefetch={false}
                   >
                     <Info className="size-4 md:size-5" /> More Info
@@ -144,9 +144,9 @@ export const TvHero: React.FC<TvHeroProps> = ({
               type="button"
               onClick={() => setActiveIndex(index)}
               className={cn(
-                "h-2 rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950",
+                "h-2 rounded-full transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-100 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950",
                 index === activeIndex
-                  ? "w-7 bg-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.65)]"
+                  ? "w-7 bg-gold-200 shadow-[0_0_12px_rgba(34,211,238,0.65)]"
                   : "w-2 bg-white/45 hover:bg-white/80"
               )}
               aria-label={`Show ${item.name}`}

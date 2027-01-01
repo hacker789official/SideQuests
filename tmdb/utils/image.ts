@@ -49,6 +49,10 @@ const url = (path: string, type: ImageSize = "original") => {
     console.error("Invalid image path provided.")
     return "/placeholder.png"
   }
+  // Absolute URLs (e.g. AniList cover/banner art or synced full URLs) are used as-is.
+  if (/^https?:\/\//i.test(path)) {
+    return path
+  }
   return `https://image.tmdb.org/t/p/${type}/${path}`
 }
 

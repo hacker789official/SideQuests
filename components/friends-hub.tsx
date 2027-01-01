@@ -184,7 +184,7 @@ export function FriendsHub() {
       const payload = await errorText(response)
       setFoundUser(payload.result || null)
       if (!payload.result)
-        setNotice("No SideQuests member found with that exact username.")
+        setNotice("No Nightfall member found with that exact username.")
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Search failed.")
     } finally {
@@ -319,7 +319,7 @@ export function FriendsHub() {
         className={`max-w-[88%] rounded-2xl border px-3.5 py-2.5 ${
           friendName
             ? "self-start border-white/10 bg-white/[0.045]"
-            : "self-end border-cyan-200/20 bg-cyan-300/10"
+            : "self-end border-gold-200/20 bg-gold-300/10"
         }`}
       >
         <p className="whitespace-pre-wrap break-words text-sm text-slate-100">
@@ -328,7 +328,7 @@ export function FriendsHub() {
         {roomPath && (
           <Link
             href={roomPath}
-            className="mt-2 inline-flex items-center gap-1 rounded-full bg-cyan-300 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-cyan-200"
+            className="mt-2 inline-flex items-center gap-1 rounded-full bg-gold-300 px-3 py-1.5 text-xs font-bold text-slate-950 hover:bg-gold-200"
           >
             <Play className="size-3" /> Open watch party
           </Link>
@@ -344,8 +344,8 @@ export function FriendsHub() {
     <main className="container min-h-[80vh] space-y-6 pb-16 pt-24 text-white">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-cyan-200/75">
-            SideQuests social
+          <p className="text-[10px] font-bold uppercase tracking-[0.28em] text-gold-200/75">
+            Nightfall social
           </p>
           <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">
             Friends & chat
@@ -357,16 +357,16 @@ export function FriendsHub() {
         </div>
         <Link
           href="/wrapped"
-          className="text-xs font-semibold text-cyan-200 hover:text-cyan-100"
+          className="text-xs font-semibold text-gold-200 hover:text-gold-100"
         >
           Your year in Replay →
         </Link>
       </header>
 
       {watchIntent && (
-        <section className="flex flex-col gap-3 rounded-2xl border border-cyan-200/20 bg-cyan-300/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="flex flex-col gap-3 rounded-2xl border border-gold-200/20 bg-gold-300/[0.06] p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-cyan-200">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-200">
               Watch together
             </p>
             <p className="mt-1 font-semibold text-white">
@@ -380,7 +380,7 @@ export function FriendsHub() {
           <Button
             onClick={() => void startWatchParty()}
             disabled={!selectedFriend || startingParty}
-            className="rounded-full bg-cyan-300 font-bold text-slate-950 hover:bg-cyan-200"
+            className="rounded-full bg-gold-300 font-bold text-slate-950 hover:bg-gold-200"
           >
             <UsersRound className="mr-2 size-4" />
             {startingParty
@@ -394,14 +394,14 @@ export function FriendsHub() {
 
       <div className="grid gap-5 lg:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]">
         <aside className="space-y-4">
-          <section className="rounded-2xl border border-white/10 bg-[#080d14]/85 p-4 shadow-xl shadow-black/20">
+          <section className="rounded-2xl border border-white/10 bg-[#0d0d12]/85 p-4 shadow-xl shadow-black/20">
             <h2 className="text-sm font-bold text-white">Find a friend</h2>
             <form
               onSubmit={(event) => void searchForFriend(event)}
               className="mt-3 flex gap-2"
             >
-              <label className="flex h-11 min-w-0 flex-1 items-center rounded-xl border border-white/10 bg-black/30 px-3 focus-within:border-cyan-200/50">
-                <span className="mr-1 text-sm text-cyan-200">@</span>
+              <label className="flex h-11 min-w-0 flex-1 items-center rounded-xl border border-white/10 bg-black/30 px-3 focus-within:border-gold-200/50">
+                <span className="mr-1 text-sm text-gold-200">@</span>
                 <input
                   value={query}
                   onChange={(event) =>
@@ -420,7 +420,7 @@ export function FriendsHub() {
                 size="icon"
                 aria-label="Search username"
                 disabled={busy || query.trim().length < 3}
-                className="size-11 shrink-0 rounded-xl bg-cyan-300 text-slate-950 hover:bg-cyan-200"
+                className="size-11 shrink-0 rounded-xl bg-gold-300 text-slate-950 hover:bg-gold-200"
               >
                 {busy ? (
                   <Loader2 className="size-4 animate-spin" />
@@ -430,7 +430,7 @@ export function FriendsHub() {
               </Button>
             </form>
             {foundUser && (
-              <div className="mt-3 flex items-center gap-3 rounded-xl border border-cyan-200/15 bg-cyan-300/[0.04] p-3">
+              <div className="mt-3 flex items-center gap-3 rounded-xl border border-gold-200/15 bg-gold-300/[0.04] p-3">
                 <ProfileAvatar
                   avatarId={foundUser.avatarId}
                   imageUrl={foundUser.imageUrl}
@@ -440,7 +440,7 @@ export function FriendsHub() {
                   <p className="truncate text-sm font-semibold text-white">
                     {foundUser.displayName}
                   </p>
-                  <p className="text-xs text-cyan-100/70">
+                  <p className="text-xs text-gold-100/70">
                     @{foundUser.handle}
                   </p>
                 </div>
@@ -448,7 +448,7 @@ export function FriendsHub() {
                   size="sm"
                   onClick={() => void requestFriend()}
                   disabled={busy}
-                  className="rounded-full bg-cyan-300 text-slate-950 hover:bg-cyan-200"
+                  className="rounded-full bg-gold-300 text-slate-950 hover:bg-gold-200"
                 >
                   <UserPlus className="mr-1 size-3.5" />
                   Add
@@ -458,10 +458,10 @@ export function FriendsHub() {
           </section>
 
           {state.incoming.length > 0 && (
-            <section className="rounded-2xl border border-cyan-200/15 bg-[#080d14]/85 p-4">
+            <section className="rounded-2xl border border-gold-200/15 bg-[#0d0d12]/85 p-4">
               <h2 className="text-sm font-bold text-white">
                 Requests{" "}
-                <span className="ml-1 text-cyan-200">
+                <span className="ml-1 text-gold-200">
                   {state.incoming.length}
                 </span>
               </h2>
@@ -507,7 +507,7 @@ export function FriendsHub() {
             </section>
           )}
 
-          <section className="rounded-2xl border border-white/10 bg-[#080d14]/85 p-4">
+          <section className="rounded-2xl border border-white/10 bg-[#0d0d12]/85 p-4">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-bold text-white">Your friends</h2>
               <span className="text-xs text-slate-500">
@@ -533,7 +533,7 @@ export function FriendsHub() {
                     onClick={() => setSelectedFriendId(friend.id)}
                     className={`flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition ${
                       friend.id === selectedFriendId
-                        ? "border border-cyan-200/20 bg-cyan-300/[0.08]"
+                        ? "border border-gold-200/20 bg-gold-300/[0.08]"
                         : "border border-transparent hover:bg-white/[0.04]"
                     }`}
                   >
@@ -551,7 +551,7 @@ export function FriendsHub() {
                         @{friend.handle}
                       </span>
                     </span>
-                    <MessageCircle className="size-4 text-cyan-200/70" />
+                    <MessageCircle className="size-4 text-gold-200/70" />
                   </button>
                 ))}
               </div>
@@ -565,7 +565,7 @@ export function FriendsHub() {
           </section>
         </aside>
 
-        <section className="flex min-h-[520px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#080d14]/85 shadow-xl shadow-black/20">
+        <section className="flex min-h-[520px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d12]/85 shadow-xl shadow-black/20">
           {selectedFriend ? (
             <>
               <header className="flex items-center gap-3 border-b border-white/10 p-4">
@@ -578,7 +578,7 @@ export function FriendsHub() {
                   <h2 className="truncate text-sm font-bold text-white">
                     {selectedFriend.displayName}
                   </h2>
-                  <p className="text-xs text-cyan-100/70">
+                  <p className="text-xs text-gold-100/70">
                     @{selectedFriend.handle}
                   </p>
                 </div>
@@ -597,13 +597,13 @@ export function FriendsHub() {
               >
                 {messages.length === 0 ? (
                   <div className="m-auto max-w-sm text-center">
-                    <MessageCircle className="mx-auto size-8 text-cyan-200/70" />
+                    <MessageCircle className="mx-auto size-8 text-gold-200/70" />
                     <p className="mt-3 text-sm font-semibold text-white">
                       Say hello to @{selectedFriend.handle}
                     </p>
                     <p className="mt-1 text-xs text-slate-500">
                       Messages are private to accepted friends and retained in
-                      your SideQuests account.
+                      your Nightfall account.
                     </p>
                   </div>
                 ) : (
@@ -624,14 +624,14 @@ export function FriendsHub() {
                   onChange={(event) => setDraft(event.target.value)}
                   maxLength={1000}
                   placeholder="Write a message…"
-                  className="h-11 min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-200/50"
+                  className="h-11 min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-gold-200/50"
                 />
                 <Button
                   type="submit"
                   size="icon"
                   aria-label="Send message"
                   disabled={busy || !draft.trim()}
-                  className="size-11 shrink-0 rounded-xl bg-cyan-300 text-slate-950 hover:bg-cyan-200"
+                  className="size-11 shrink-0 rounded-xl bg-gold-300 text-slate-950 hover:bg-gold-200"
                 >
                   <Send className="size-4" />
                 </Button>
@@ -639,7 +639,7 @@ export function FriendsHub() {
             </>
           ) : (
             <div className="m-auto max-w-sm p-8 text-center">
-              <UsersRound className="mx-auto size-10 text-cyan-200/70" />
+              <UsersRound className="mx-auto size-10 text-gold-200/70" />
               <h2 className="mt-4 text-lg font-bold text-white">
                 Your conversation space
               </h2>
@@ -655,7 +655,7 @@ export function FriendsHub() {
       {notice && (
         <p
           role="status"
-          className="rounded-xl border border-cyan-200/15 bg-cyan-300/[0.04] p-3 text-xs text-cyan-100/90"
+          className="rounded-xl border border-gold-200/15 bg-gold-300/[0.04] p-3 text-xs text-gold-100/90"
         >
           {notice}
         </p>

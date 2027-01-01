@@ -4,11 +4,11 @@ import { NextRequest, NextResponse } from "next/server"
 import { readAppValue, writeAppValue } from "@/lib/server/app-store"
 import {
   getClerkUserById,
-  toPublicSideQuestsUser,
+  toPublicNightfallUser,
 } from "@/lib/server/sidequests-directory"
 import {
-  isSideQuestsProfileComplete,
-  readSideQuestsProfile,
+  isNightfallProfileComplete,
+  readNightfallProfile,
 } from "@/lib/server/sidequests-profile"
 import { getCurrentSignedInClerkUser } from "@/lib/server/sidequests-session"
 import {
@@ -40,7 +40,7 @@ type WatchParty = {
   hostId: string
   guestId: string
   participants: string[]
-  members: ReturnType<typeof toPublicSideQuestsUser>[]
+  members: ReturnType<typeof toPublicNightfallUser>[]
   createdAt: string
   status: "waiting" | "countdown" | "ended"
   startAt: string | null
@@ -58,15 +58,15 @@ async function currentIdentity() {
       ),
     }
   if (
-    !isSideQuestsProfileComplete(
-      readSideQuestsProfile(identity.user.privateMetadata)
+    !isNightfallProfileComplete(
+      readNightfallProfile(identity.user.privateMetadata)
     )
   ) {
     return {
       error: NextResponse.json(
         {
           error:
-            "Complete your SideQuests profile before joining a watch party.",
+            "Complete your Nightfall profile before joining a watch party.",
         },
         { status: 409, headers: privateHeaders }
       ),
@@ -176,8 +176,8 @@ export async function POST(request: NextRequest) {
         guestId: friendId,
         participants: [userId, friendId],
         members: [
-          toPublicSideQuestsUser(hostProfile),
-          toPublicSideQuestsUser(guestProfile),
+          toPublicNightfallUser(hostProfile),
+          toPublicNightfallUser(guestProfile),
         ],
         createdAt: new Date().toISOString(),
         status: "waiting",

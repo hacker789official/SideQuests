@@ -35,14 +35,14 @@ export const SiteSettings = () => {
         <Button
           variant="outline"
           size="icon"
-          className="size-9 shrink-0 rounded-xl border border-cyan-200/20 bg-slate-950/65 text-cyan-100 shadow-[0_0_18px_rgba(34,211,238,0.08)] backdrop-blur-md transition-all hover:border-cyan-200/55 hover:bg-cyan-300/10 hover:text-white"
+          className="size-9 shrink-0 rounded-xl border border-white/10 bg-slate-950/65 text-gold  backdrop-blur-md transition-all hover:border-white/10 hover:bg-white/[0.06] hover:text-white"
         >
           <SettingsIcon className="size-4" />
           <span className="sr-only">Settings</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-80 space-y-4 rounded-2xl border-cyan-200/15 bg-slate-950/95 text-slate-100 shadow-2xl shadow-black/45"
+        className="w-80 space-y-4 rounded-2xl border-white/10 bg-slate-950/95 text-slate-100 shadow-2xl shadow-black/45"
         align="end"
       >
         <div>
@@ -54,7 +54,7 @@ export const SiteSettings = () => {
 
           <div className="mt-4 space-y-2">
             <Label className="text-xs text-muted-foreground">Playback</Label>
-            <div className="flex items-center justify-between gap-3 rounded-xl border border-cyan-200/10 bg-slate-900/65 p-3 transition-colors hover:border-cyan-200/25 hover:bg-slate-900/85">
+            <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-slate-900/65 p-3 transition-colors hover:border-white/10 hover:bg-slate-900/85">
               <span className="text-xs font-semibold text-zinc-100">
                 Direct play from search
               </span>

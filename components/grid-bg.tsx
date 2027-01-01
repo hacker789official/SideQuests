@@ -1,6 +1,10 @@
 export const GridBg: React.FC = () => (
   <div
     aria-hidden="true"
-    className="pointer-events-none absolute inset-x-0 top-0 h-[80dvh] bg-[radial-gradient(circle_at_18%_0%,rgba(8,145,178,0.12),transparent_34%),radial-gradient(circle_at_85%_8%,rgba(37,99,235,0.10),transparent_30%),linear-gradient(to_bottom,rgba(4,18,36,0.55),transparent_72%)]"
+    className="pointer-events-none fixed inset-0 z-0"
+    style={{
+      background:
+        "radial-gradient(1100px 520px at 78% -8%, rgba(214,174,58,0.05), transparent 60%), radial-gradient(900px 480px at 8% -12%, rgba(255,255,255,0.035), transparent 55%)",
+    }}
   />
 )

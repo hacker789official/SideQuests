@@ -2,27 +2,27 @@ import type { MetadataRoute } from "next"
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "SideQuests",
-    short_name: "SideQuests",
+    name: "Nightfall",
+    short_name: "Nightfall",
     description: "Discover, stream, and keep your place across movies, shows, anime, and manga.",
     start_url: "/",
     display: "standalone",
     orientation: "any",
-    background_color: "#060b12",
-    theme_color: "#060b12",
+    background_color: "#09090B",
+    theme_color: "#09090B",
     categories: ["entertainment", "video", "books"],
     icons: [
       {
         src: "/icons/icon-192.png",
         sizes: "192x192",
         type: "image/png",
-        purpose: "maskable",
+        purpose: "any",
       },
       {
         src: "/icons/icon-512.png",
         sizes: "512x512",
         type: "image/png",
-        purpose: "maskable",
+        purpose: "any",
       },
     ],
   }

@@ -20,7 +20,7 @@ export default async function AnimeHub() {
   ])
 
   const actionClassName =
-    "inline-flex min-h-11 items-center rounded-xl border border-cyan-200/35 px-5 py-2 text-sm font-bold text-cyan-100 cp-glow-cyan transition-colors hover:bg-cyan-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100"
+    "inline-flex min-h-11 items-center rounded-xl border border-gold-200/35 px-5 py-2 text-sm font-bold text-gold-100 cp-glow-cyan transition-colors hover:bg-gold-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-100"
 
   return (
     <div className="sidequests-page sq-discovery-page container space-y-16 py-8">
@@ -86,7 +86,7 @@ const Section = ({
       </div>
       <Link
         href={href}
-        className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100"
+        className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-100"
       >
         View all
       </Link>

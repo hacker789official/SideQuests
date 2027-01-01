@@ -3,7 +3,7 @@ import { ArrowUpRight, Mail, Sparkles } from "lucide-react"
 
 export const metadata = {
   title: "Contact & Credits",
-  description: "Contact and creator credits for SideQuests.",
+  description: "Contact and creator credits for Nightfall.",
 }
 
 export default function ContactPage() {
@@ -20,12 +20,12 @@ export default function ContactPage() {
             <Mail className="size-3.5" />
             Contact & credits
           </div>
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">SideQuests original</p>
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-accent">Nightfall original</p>
           <h1 className="mt-3 text-4xl font-black tracking-tight text-white md:text-6xl">
             Built for the next great detour.
           </h1>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400 md:text-lg">
-            SideQuests is a cinematic discovery platform for the stories you want to find, follow, and return to. This space is also the creator credit for the project.
+            Nightfall is a cinematic discovery platform for the stories you want to find, follow, and return to. This space is also the creator credit for the project.
           </p>
         </div>
 
@@ -53,13 +53,13 @@ export default function ContactPage() {
           <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6">
             <p className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500">Platform note</p>
             <p className="mt-4 text-sm leading-relaxed text-zinc-300">
-              SideQuests brings discovery, synced watch progress, anime playback, and manga reading into one focused home for media.
+              Nightfall brings discovery, synced watch progress, anime playback, and manga reading into one focused home for media.
             </p>
             <Link
               href="/"
               className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-accent transition hover:text-white"
             >
-              Return to SideQuests
+              Return to Nightfall
               <ArrowUpRight className="size-4" />
             </Link>
           </div>

@@ -111,10 +111,10 @@ export default async function Detail({
     >
       <WatchHistoryTracker id={id} mediaType="tv" data={tvShow} />
 
-      <div className="grid grid-cols-2 gap-x-5 gap-y-8 rounded-2xl border border-cyan-200/15 bg-slate-950/45 p-5 shadow-[0_16px_48px_rgba(0,0,0,0.2)] sm:p-6 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-5 gap-y-8 rounded-2xl border border-gold-200/15 bg-slate-950/45 p-5 shadow-[0_16px_48px_rgba(0,0,0,0.2)] sm:p-6 lg:grid-cols-4">
         {items.map((item) => (
           <div key={item.title}>
-            <h2 className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-cyan-200/80 md:text-xs">
+            <h2 className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-gold-200/80 md:text-xs">
               {item.title}
             </h2>
             <p className="mt-2 line-clamp-2 text-sm font-medium text-zinc-100 md:text-base">
@@ -132,7 +132,7 @@ export default async function Detail({
           />
           <div className="overlay">
             <div className="p-4 md:p-10">
-              <Badge className="mb-4 gap-1 border border-cyan-200/30 bg-cyan-300/10 text-cyan-100">
+              <Badge className="mb-4 gap-1 border border-gold-200/30 bg-gold-300/10 text-gold-100">
                 <span>S{pad(lastEpisode.season_number)}</span>
                 <span>E{pad(lastEpisode.episode_number)}</span>
               </Badge>
@@ -147,7 +147,7 @@ export default async function Detail({
                 href={`/tv/${id}/seasons?s=${lastEpisode.season_number}`}
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "mt-4 min-h-11 rounded-xl bg-primary font-bold text-primary-foreground hover:bg-cyan-200"
+                  "mt-4 min-h-11 rounded-xl bg-primary font-bold text-primary-foreground hover:bg-gold-200"
                 )}
                 prefetch={false}
               >

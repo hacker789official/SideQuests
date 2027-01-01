@@ -32,4 +32,4 @@ export async function signInWithEmail(username: string, pin: string) {
 export async function signOut() { try { return { data: await signOutAccount() } } catch (error) { return { error: error instanceof Error ? error.message : "Unable to sign out." } } }
 export async function getCurrentSession() { try { return (await getAccountSession()).account } catch { return null } }
 export const verifySignUpCode = async (_email?: string, _code?: string) => ({ error: "Email verification is not used. Your email and PIN account is ready immediately." })
-export const resendSignUpCode = async (_email?: string) => ({ error: "Email verification is not used for SideQuests accounts." })
+export const resendSignUpCode = async (_email?: string) => ({ error: "Email verification is not used for Nightfall accounts." })

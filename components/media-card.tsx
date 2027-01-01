@@ -6,7 +6,7 @@ const Root: React.FC<ComponentProps<"div">> = ({ className, ...props }) => {
   return (
     <div
       className={cn(
-        "group relative aspect-poster overflow-hidden rounded-xl border border-cyan-100/10 bg-slate-900/70 shadow-lg shadow-black/25 transition duration-200 focus-within:border-cyan-200/70 focus-within:ring-2 focus-within:ring-cyan-300/40 focus-within:ring-offset-2 focus-within:ring-offset-background hover:-translate-y-1 hover:scale-[1.015] hover:border-cyan-200/55 hover:shadow-2xl hover:shadow-cyan-950/60",
+        "group relative aspect-poster overflow-hidden rounded-xl border border-gold-100/10 bg-slate-900/70 shadow-lg shadow-black/25 transition duration-200 focus-within:border-gold-200/70 focus-within:ring-2 focus-within:ring-gold-300/40 focus-within:ring-offset-2 focus-within:ring-offset-background hover:-translate-y-1 hover:scale-[1.015] hover:border-gold-200/55 hover:shadow-2xl hover:shadow-gold-950/60",
         className
       )}
       {...props}
@@ -22,7 +22,7 @@ const Content: React.FC<ComponentProps<"div">> = ({
   return (
     <div
       className={cn(
-        "overlay group-hover:opacity-100 group-focus-within:opacity-100 rounded-xl border border-cyan-200/20 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent opacity-0 transition duration-200",
+        "overlay group-hover:opacity-100 group-focus-within:opacity-100 rounded-xl border border-gold-200/20 bg-gradient-to-t from-slate-950 via-slate-950/35 to-transparent opacity-0 transition duration-200",
         className
       )}
       {...props}

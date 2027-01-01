@@ -1,12 +1,12 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/hacker789official/SideQuests/master/public/images/sidequests-neon-glow.jpg" alt="SideQuests cyan neon visual" width="100%" />
-  <h1>SideQuests</h1>
+  <img src="https://raw.githubusercontent.com/hacker789official/Nightfall/master/public/images/sidequests-neon-glow.jpg" alt="Nightfall cyan neon visual" width="100%" />
+  <h1>Nightfall</h1>
   <p><strong>Your next great watch starts with a side quest.</strong></p>
   <p>A cinematic, cyan-lit discovery experience for movies, series, and anime — with a personal library that remembers where you left off.</p>
   <p>
-    <a href="https://sidequestsofficial.vercel.app">Open SideQuests</a>
+    <a href="https://sidequestsofficial.vercel.app">Open Nightfall</a>
     ·
-    <a href="https://github.com/hacker789official/SideQuests/issues">Report an issue</a>
+    <a href="https://github.com/hacker789official/Nightfall/issues">Report an issue</a>
   </p>
   <p>
     <img alt="Next.js" src="https://img.shields.io/badge/Next.js-App%20Router-000000?logo=nextdotjs&logoColor=white" />
@@ -20,7 +20,7 @@
 
 ## Discover what to watch next
 
-SideQuests brings movies, television, and anime into one focused, mobile-friendly place. Browse what is popular, explore titles and episodes, then keep your watchlist and progress close at hand.
+Nightfall brings movies, television, and anime into one focused, mobile-friendly place. Browse what is popular, explore titles and episodes, then keep your watchlist and progress close at hand.
 
 ### Highlights
 
@@ -31,7 +31,7 @@ SideQuests brings movies, television, and anime into one focused, mobile-friendl
 - **A cinematic interface** — cyan glass accents, responsive layouts, and atmospheric hero treatments.
 - **Account-backed sync** — Clerk handles sign-in; Supabase stores account and profile data when configured.
 
-> SideQuests uses TMDB and AniList data sources. Their names and marks belong to their respective owners; this project is not affiliated with or endorsed by either service.
+> Nightfall uses TMDB and AniList data sources. Their names and marks belong to their respective owners; this project is not affiliated with or endorsed by either service.
 
 ## Built with
 
@@ -55,8 +55,8 @@ SideQuests brings movies, television, and anime into one focused, mobile-friendl
 ### Install and start
 
 ```bash
-git clone https://github.com/hacker789official/SideQuests.git
-cd SideQuests
+git clone https://github.com/hacker789official/Nightfall.git
+cd Nightfall
 npm install
 cp .env.example .env.local
 npm run dev

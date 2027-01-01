@@ -72,7 +72,7 @@ export const TrendCarousel: React.FC<TrendCarouselProps> = ({
             <Link
               href={link}
               prefetch={false}
-              className="group/explore inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500 transition-colors hover:text-cyan-100"
+              className="group/explore inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-zinc-500 transition-colors hover:text-gold-100"
             >
               Explore
               <MoveUpRight className="size-3.5 transition-transform duration-200 group-hover/explore:-translate-y-0.5 group-hover/explore:translate-x-0.5" />
@@ -89,7 +89,7 @@ export const TrendCarousel: React.FC<TrendCarouselProps> = ({
           onClick={() => api?.scrollPrev()}
           size="icon"
           variant="ghost"
-          className="absolute left-0 top-0 z-30 hidden h-full w-10 rounded-none bg-zinc-950/65 text-white opacity-0 backdrop-blur-sm transition-all group-hover/rail:opacity-100 hover:bg-zinc-950/85 hover:text-cyan-100 md:flex sm:w-12"
+          className="absolute left-0 top-0 z-30 hidden h-full w-10 rounded-none bg-zinc-950/65 text-white opacity-0 backdrop-blur-sm transition-all group-hover/rail:opacity-100 hover:bg-zinc-950/85 hover:text-gold-100 md:flex sm:w-12"
           aria-label="Previous titles"
         >
           <ArrowLeft className="size-6" />
@@ -98,7 +98,7 @@ export const TrendCarousel: React.FC<TrendCarouselProps> = ({
           onClick={() => api?.scrollNext()}
           size="icon"
           variant="ghost"
-          className="absolute right-0 top-0 z-30 hidden h-full w-10 rounded-none bg-zinc-950/65 text-white opacity-0 backdrop-blur-sm transition-all group-hover/rail:opacity-100 hover:bg-zinc-950/85 hover:text-cyan-100 md:flex sm:w-12"
+          className="absolute right-0 top-0 z-30 hidden h-full w-10 rounded-none bg-zinc-950/65 text-white opacity-0 backdrop-blur-sm transition-all group-hover/rail:opacity-100 hover:bg-zinc-950/85 hover:text-gold-100 md:flex sm:w-12"
           aria-label="Next titles"
         >
           <ArrowRight className="size-6" />

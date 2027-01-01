@@ -4,7 +4,7 @@ import {
   hasAccountStoreConfig as isAccountStoreConfigured,
   readAccountStore,
 } from "@/lib/server/app-store"
-import { readSideQuestsProfile } from "@/lib/server/sidequests-profile"
+import { readNightfallProfile } from "@/lib/server/sidequests-profile"
 
 export type SignedInAccount = {
   username: string
@@ -35,7 +35,7 @@ export async function getCurrentSignedInClerkUser() {
 }
 
 /**
- * Resolve Clerk identity to the existing SideQuests identity by verified email.
+ * Resolve Clerk identity to the existing Nightfall identity by verified email.
  * Existing users keep their legacy username and profile/storage key. New users
  * use their immutable Clerk user ID as the stable account key.
  */
@@ -51,7 +51,7 @@ export async function getSignedInAccount(
       typeof account.email === "string" &&
       account.email.trim().toLowerCase() === email
   ) as Record<string, unknown> | undefined
-  const profile = readSideQuestsProfile(user.privateMetadata)
+  const profile = readNightfallProfile(user.privateMetadata)
   const username =
     typeof legacy?.username === "string" ? legacy.username : user.id
   const clerkName = [user.firstName, user.lastName]

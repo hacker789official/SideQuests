@@ -48,7 +48,7 @@ export function ConfirmationDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="border border-cyan-500/20 bg-[#071426] text-slate-100 shadow-2xl shadow-black/50">
+      <DialogContent className="border border-gold-500/20 bg-[#0d0d12] text-slate-100 shadow-2xl shadow-black/50">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{description}</DialogDescription>
@@ -59,7 +59,7 @@ export function ConfirmationDialog({
             <input
               type="checkbox"
               id="dontAskAgain"
-              className="size-4 rounded border-cyan-400/40 bg-[#0b2038] text-primary focus:ring-primary"
+              className="size-4 rounded border-gold-400/40 bg-[#14141b] text-primary focus:ring-primary"
               checked={dontAskAgain}
               onChange={(e) => {
                 setDontAskAgain(e.target.checked)

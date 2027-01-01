@@ -1,5 +1,6 @@
 import {
   ClapperboardIcon,
+  Download,
   HeartIcon,
   HomeIcon,
   Library,
@@ -20,9 +21,9 @@ import { pages } from "@/config/pages"
 export type SiteConfig = typeof siteConfig
 
 export const siteConfig = {
-  name: "SideQuests",
+  name: "Nightfall",
   description:
-    "SideQuests is your cinematic companion for discovering movies, TV shows, and anime. Find your next obsession, keep your place, and return to every story when you are ready.",
+    "Nightfall is your cinematic companion for discovering movies, TV shows, and anime. Find your next obsession, keep your place, and return to every story when you are ready.",
   mainNav: [
     {
       title: "Home",
@@ -168,6 +169,13 @@ const myLibrary = {
   icon: Library,
 }
 
+const downloads = {
+  title: "Downloads",
+  href: "/downloads",
+  icon: Download,
+  description: "Download streams for offline viewing with Nightfall Desktop or in your browser.",
+}
+
 const cartoons = {
   title: "Cartoons",
   href: "/cartoons",
@@ -200,6 +208,7 @@ export const navigation = {
     trending,
     animeManga,
     myLibrary,
+    downloads,
     friends,
     replay,
   ] as NavItem[],

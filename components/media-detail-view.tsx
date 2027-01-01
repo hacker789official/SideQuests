@@ -66,7 +66,7 @@ const Poster: React.FC<ComponentProps<"div">> = ({
   return (
     <div
       className={cn(
-        "animate-scale-up-fade-in relative aspect-poster w-44 place-self-center overflow-hidden rounded-xl border border-cyan-200/20 bg-zinc-900/50 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8),0_0_30px_hsl(var(--primary)/0.12)] backdrop-blur-sm md:w-52 md:place-self-end lg:w-60 xl:w-72",
+        "animate-scale-up-fade-in relative aspect-poster w-44 place-self-center overflow-hidden rounded-xl border border-gold-200/20 bg-zinc-900/50 shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8),0_0_30px_hsl(var(--primary)/0.12)] backdrop-blur-sm md:w-52 md:place-self-end lg:w-60 xl:w-72",
         className
       )}
       {...props}
@@ -109,7 +109,7 @@ const Genre: React.FC<BadgeProps> = ({
     <Badge
       variant={variant}
       className={cn(
-        "select-none rounded-full border border-cyan-200/15 bg-cyan-300/[0.07] px-3 py-1 text-xs font-semibold text-zinc-200 transition-all duration-200 hover:border-cyan-200/40 hover:bg-cyan-300/15",
+        "select-none rounded-full border border-gold-200/15 bg-gold-300/[0.07] px-3 py-1 text-xs font-semibold text-zinc-200 transition-all duration-200 hover:border-gold-200/40 hover:bg-gold-300/15",
         className
       )}
       {...props}

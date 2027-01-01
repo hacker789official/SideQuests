@@ -1,7 +1,8 @@
+import "@/styles/tokens.css"
 import "@/styles/globals.css"
 import { Metadata } from "next"
 import { siteConfig } from "@/config"
-import { GeistSans } from "geist/font/sans"
+import { Plus_Jakarta_Sans } from "next/font/google"
 import HolyLoader from "holy-loader"
 
 import { cn } from "@/lib/utils"
@@ -10,6 +11,15 @@ import { AppFrame } from "@/components/app-frame"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { DynamicProviders } from "@/components/dynamic-providers"
 import { ClerkAuthProvider } from "@/components/clerk-auth-provider"
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover" as const,
+  themeColor: "#09090B",
+}
+
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" })
 
 export const runtime = "nodejs"
 
@@ -27,7 +37,7 @@ export const metadata: Metadata = {
       { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
     ],
     shortcut: ["/icons/icon-192.png"],
-    apple: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
   },
 }
 
@@ -37,12 +47,12 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head />
       <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased",
-          GeistSans.variable
+          jakarta.variable
         )}
       >
         <ClerkAuthProvider enabled={Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY)}>

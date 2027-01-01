@@ -1,6 +1,6 @@
-# SideQuests Provider Architecture
+# Nightfall Provider Architecture
 
-A small, normalized abstraction so SideQuests can eventually support Movies, TV
+A small, normalized abstraction so Nightfall can eventually support Movies, TV
 Shows, Anime, Manga, and Music from different backends without every
 component needing to know which backend it's talking to.
 

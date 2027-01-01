@@ -3,9 +3,9 @@ import { clerkClient } from "@clerk/nextjs/server"
 
 import { findClerkUserByHandle } from "@/lib/server/sidequests-directory"
 import {
-  isSideQuestsProfileComplete,
-  normalizeSideQuestsProfileInput,
-  readSideQuestsProfile,
+  isNightfallProfileComplete,
+  normalizeNightfallProfileInput,
+  readNightfallProfile,
 } from "@/lib/server/sidequests-profile"
 import { getCurrentSignedInClerkUser } from "@/lib/server/sidequests-session"
 
@@ -27,11 +27,11 @@ export async function GET() {
         { status: 401, headers: privateHeaders }
       )
     }
-    const profile = readSideQuestsProfile(identity.user.privateMetadata)
+    const profile = readNightfallProfile(identity.user.privateMetadata)
     return NextResponse.json(
       {
         profile,
-        complete: isSideQuestsProfileComplete(profile),
+        complete: isNightfallProfileComplete(profile),
         imageUrl: identity.user.imageUrl,
       },
       { headers: privateHeaders }
@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
       string,
       unknown
     >
-    const normalized = normalizeSideQuestsProfileInput(
+    const normalized = normalizeNightfallProfileInput(
       body.name,
       body.countryCode,
       body.handle,

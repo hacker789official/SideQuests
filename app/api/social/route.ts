@@ -3,11 +3,11 @@ import { NextRequest, NextResponse } from "next/server"
 import {
   findClerkUserByHandle,
   getClerkUserById,
-  toPublicSideQuestsUser,
+  toPublicNightfallUser,
 } from "@/lib/server/sidequests-directory"
 import {
-  isSideQuestsProfileComplete,
-  readSideQuestsProfile,
+  isNightfallProfileComplete,
+  readNightfallProfile,
 } from "@/lib/server/sidequests-profile"
 import { getCurrentSignedInClerkUser } from "@/lib/server/sidequests-session"
 import {
@@ -36,11 +36,11 @@ async function requireIdentity() {
         { status: 401, headers: privateHeaders }
       ),
     }
-  const profile = readSideQuestsProfile(identity.user.privateMetadata)
-  if (!isSideQuestsProfileComplete(profile))
+  const profile = readNightfallProfile(identity.user.privateMetadata)
+  if (!isNightfallProfileComplete(profile))
     return {
       error: NextResponse.json(
-        { error: "Complete your SideQuests profile before using Friends." },
+        { error: "Complete your Nightfall profile before using Friends." },
         { status: 409, headers: privateHeaders }
       ),
     }
@@ -68,7 +68,7 @@ export async function GET(request: NextRequest) {
         return NextResponse.json({ result: null }, { headers: privateHeaders })
       }
       return NextResponse.json(
-        { result: toPublicSideQuestsUser(match) },
+        { result: toPublicNightfallUser(match) },
         { headers: privateHeaders }
       )
     }
@@ -97,14 +97,14 @@ export async function GET(request: NextRequest) {
       Promise.all(
         state.friends.map(async (id) => {
           const user = await getClerkUserById(id)
-          return user ? toPublicSideQuestsUser(user) : null
+          return user ? toPublicNightfallUser(user) : null
         })
       ),
       Promise.all(
         state.incoming.map(async (item) => {
           const user = await getClerkUserById(item.userId)
           return user
-            ? { ...toPublicSideQuestsUser(user), createdAt: item.createdAt }
+            ? { ...toPublicNightfallUser(user), createdAt: item.createdAt }
             : null
         })
       ),
@@ -112,7 +112,7 @@ export async function GET(request: NextRequest) {
         state.outgoing.map(async (item) => {
           const user = await getClerkUserById(item.userId)
           return user
-            ? { ...toPublicSideQuestsUser(user), createdAt: item.createdAt }
+            ? { ...toPublicNightfallUser(user), createdAt: item.createdAt }
             : null
         })
       ),
@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
       const target = await findClerkUserByHandle(handle)
       if (!target || target.id === userId)
         return NextResponse.json(
-          { error: "No other SideQuests member found with that username." },
+          { error: "No other Nightfall member found with that username." },
           { status: 404, headers: privateHeaders }
         )
       if (await areMutualFriends(userId, target.id))

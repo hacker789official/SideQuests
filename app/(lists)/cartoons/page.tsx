@@ -69,7 +69,7 @@ export default async function CartoonsPage({
             className={`shrink-0 rounded-full border px-4 py-2.5 text-xs font-bold transition ${
               lang === option.code
                 ? "border-primary bg-primary text-primary-foreground"
-                : "border-cyan-300/15 bg-[#0b2038]/80 text-slate-200 hover:border-cyan-300/45 hover:bg-cyan-300/10"
+                : "border-gold-300/15 bg-[#14141b]/80 text-slate-200 hover:border-gold-300/45 hover:bg-gold-300/10"
             }`}
           >
             {option.label}

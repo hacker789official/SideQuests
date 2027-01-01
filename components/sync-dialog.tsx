@@ -21,10 +21,10 @@ export default function SyncDialog({ open, onOpenChange }: SyncDialogProps) {
   const { user, loading } = useAuthSession()
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md border-cyan-200/15 bg-slate-950/95 text-white">
+      <DialogContent className="max-w-md border-gold-200/15 bg-slate-950/95 text-white">
         <DialogHeader>
           <DialogTitle>
-            {user ? "Your SideQuests account" : "Sign in to SideQuests"}
+            {user ? "Your Nightfall account" : "Sign in to Nightfall"}
           </DialogTitle>
         </DialogHeader>
         {user ? (
@@ -35,7 +35,7 @@ export default function SyncDialog({ open, onOpenChange }: SyncDialogProps) {
             </p>
             <Button
               variant="outline"
-              className="w-full border-cyan-200/20 text-cyan-100 hover:bg-cyan-300/10"
+              className="w-full border-gold-200/20 text-gold-100 hover:bg-gold-300/10"
               onClick={() => {
                 onOpenChange(false)
                 window.dispatchEvent(new Event("SIDEQUESTS_EDIT_PROFILE"))
@@ -47,7 +47,7 @@ export default function SyncDialog({ open, onOpenChange }: SyncDialogProps) {
               <Button
                 asChild
                 variant="outline"
-                className="w-full border-cyan-200/20 text-cyan-100 hover:bg-cyan-300/10"
+                className="w-full border-gold-200/20 text-gold-100 hover:bg-gold-300/10"
               >
                 <Link
                   href="/admin/accounts"
@@ -69,7 +69,7 @@ export default function SyncDialog({ open, onOpenChange }: SyncDialogProps) {
             <p>
               {loading
                 ? "Checking your session…"
-                : "Use Clerk to sign in or create an account. Existing SideQuests accounts are matched by verified email; any library already stored with that account will be preserved."}
+                : "Use Clerk to sign in or create an account. Existing Nightfall accounts are matched by verified email; any library already stored with that account will be preserved."}
             </p>
             <Button asChild className="w-full" disabled={loading}>
               <Link href="/sign-in" onClick={() => onOpenChange(false)}>

@@ -63,7 +63,7 @@ export default async function AnimeDetailPage({
       )}
 
       <div className="container -mt-24 flex flex-col gap-8 pb-16 md:flex-row">
-        <div className="relative mx-auto aspect-poster w-48 shrink-0 overflow-hidden rounded-2xl border border-cyan-200/25 shadow-[0_20px_55px_rgba(0,0,0,0.4),0_0_30px_hsl(var(--primary)/0.18)] md:mx-0 md:w-64">
+        <div className="relative mx-auto aspect-poster w-48 shrink-0 overflow-hidden rounded-2xl border border-gold-200/25 shadow-[0_20px_55px_rgba(0,0,0,0.4),0_0_30px_hsl(var(--primary)/0.18)] md:mx-0 md:w-64">
           {cover ? (
             <Image src={cover} alt={title} fill className="object-cover" />
           ) : null}
@@ -96,7 +96,7 @@ export default async function AnimeDetailPage({
               {Media.genres.map((genre) => (
                 <span
                   key={genre}
-                  className="rounded-full border border-cyan-200/25 bg-cyan-300/[0.06] px-3 py-1 text-xs text-cyan-100"
+                  className="rounded-full border border-gold-200/25 bg-gold-300/[0.06] px-3 py-1 text-xs text-gold-100"
                 >
                   {genre}
                 </span>
@@ -107,16 +107,16 @@ export default async function AnimeDetailPage({
           <div className="flex flex-col items-start gap-2 pt-2 sm:flex-row sm:items-center">
             <a
               href="#anime-player"
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-black text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-100 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0 active:scale-[0.98]"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-black text-primary-foreground shadow-lg shadow-primary/20 transition hover:-translate-y-0.5 hover:bg-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-100 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:translate-y-0 active:scale-[0.98]"
             >
               <Play className="size-4 fill-current" />
-              Watch in SideQuests
+              Watch in Nightfall
             </a>
             <Link
               href={`/friends?watchType=anime&watchId=${
                 Media.id
               }&watchTitle=${encodeURIComponent(title)}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-cyan-200/25 bg-cyan-300/[0.06] px-4 py-2.5 text-sm font-bold text-cyan-100 transition hover:border-cyan-200/50 hover:bg-cyan-300/10"
+              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-gold-200/25 bg-gold-300/[0.06] px-4 py-2.5 text-sm font-bold text-gold-100 transition hover:border-gold-200/50 hover:bg-gold-300/10"
             >
               <UsersRound className="size-4" />
               Watch together

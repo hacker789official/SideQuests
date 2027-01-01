@@ -1,5 +1,6 @@
 const { fontFamily } = require("tailwindcss/defaultTheme")
 
+/** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ["class"],
   content: [
@@ -19,13 +20,56 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ["var(--font-geist-sans)", ...fontFamily.sans],
+        sans: ["var(--nf-font-sans)", "var(--font-jakarta)", ...fontFamily.sans],
       },
       aspectRatio: {
         poster: "2 / 3",
+        "poster-wide": "16 / 9",
       },
       colors: {
-        border: "hsl(var(--border))",
+        /* Exact Nightfall tokens as Tailwind colors */
+        nf: {
+          bg: "var(--nf-bg)",
+          surface: "var(--nf-surface)",
+          2: "var(--nf-surface-2)",
+          3: "var(--nf-surface-3)",
+          line: "var(--nf-line)",
+          "line-strong": "var(--nf-line-strong)",
+          text: "var(--nf-text)",
+          muted: "var(--nf-text-2)",
+          faint: "var(--nf-text-3)",
+          gold: "var(--nf-gold)",
+          "gold-strong": "var(--nf-gold-strong)",
+          "gold-deep": "var(--nf-gold-deep)",
+          "gold-ink": "var(--nf-gold-ink)",
+          "gold-soft": "var(--nf-gold-soft)",
+          "gold-line": "var(--nf-gold-line)",
+          cyan: "var(--nf-cyan)",
+          "cyan-soft": "var(--nf-cyan-soft)",
+          danger: "var(--nf-danger)",
+          success: "var(--nf-success)",
+        },
+        /* Brand gold scale. DEFAULT is the exact #D6AE3A. The numbered
+           steps exist so legacy `cyan-*` utilities can be re-pointed here. */
+        gold: {
+          50: "#FBF7EA",
+          100: "#F6ECCB",
+          200: "#EED994",
+          300: "#E5C55E",
+          400: "#DDB545",
+          500: "#D6AE3A",
+          600: "#B8902C",
+          700: "#936F24",
+          800: "#7A5A22",
+          900: "#684B20",
+          950: "#3D2A0F",
+          DEFAULT: "#D6AE3A",
+          ink: "#171204",
+        },
+        /* Kept for older class names; points at the token cyan. */
+        "nf-cyan": "var(--nf-cyan)",
+        "nf-surface": "var(--nf-surface)",
+        border: "var(--nf-line)",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
@@ -59,10 +103,67 @@ module.exports = {
           foreground: "hsl(var(--card-foreground))",
         },
       },
+      fontSize: {
+        display: [
+          "var(--nf-text-display)",
+          { lineHeight: "var(--nf-text-display-lh)", letterSpacing: "var(--nf-text-display-ls)", fontWeight: "800" },
+        ],
+        hero: [
+          "var(--nf-text-hero)",
+          { lineHeight: "0.98", letterSpacing: "-0.035em", fontWeight: "800" },
+        ],
+        page: [
+          "var(--nf-text-page)",
+          { lineHeight: "1.05", letterSpacing: "-0.028em", fontWeight: "800" },
+        ],
+        title: [
+          "var(--nf-text-title)",
+          { lineHeight: "var(--nf-text-title-lh)", letterSpacing: "var(--nf-text-title-ls)", fontWeight: "700" },
+        ],
+        body: [
+          "var(--nf-text-body)",
+          { lineHeight: "var(--nf-text-body-lh)" },
+        ],
+        caption: [
+          "var(--nf-text-caption)",
+          { lineHeight: "var(--nf-text-caption-lh)" },
+        ],
+        overline: [
+          "var(--nf-text-overline)",
+          { lineHeight: "1", letterSpacing: "0.22em", fontWeight: "800" },
+        ],
+      },
       borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        lg: "var(--nf-r-card)",
+        md: "calc(var(--nf-r-card) - 6px)",
+        sm: "calc(var(--nf-r-card) - 10px)",
+        card: "var(--nf-r-card)",
+        sheet: "var(--nf-r-sheet)",
+        media: "var(--nf-r-media)",
+      },
+      boxShadow: {
+        card: "var(--nf-shadow-card)",
+        lift: "var(--nf-shadow-lift)",
+        sheet: "var(--nf-shadow-sheet)",
+        gold: "var(--nf-shadow-gold)",
+        cyan: "var(--nf-shadow-cyan)",
+      },
+      transitionTimingFunction: {
+        standard: "var(--nf-ease-standard)",
+        emphasized: "var(--nf-ease-emphasized)",
+        exit: "var(--nf-ease-exit)",
+      },
+      transitionDuration: {
+        fast: "140ms",
+        base: "220ms",
+        slow: "420ms",
+      },
+      maxWidth: {
+        content: "var(--nf-content-max)",
+      },
+      width: {
+        sidebar: "var(--nf-sidebar-w)",
+        rail: "var(--nf-rail-w)",
       },
       keyframes: {
         "accordion-down": {
@@ -73,10 +174,33 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        "nf-fade-up": {
+          from: { opacity: "0", transform: "translateY(14px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+        "nf-fade-in": {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
+        },
+        "nf-scale-in": {
+          from: { opacity: "0", transform: "scale(0.97) translateY(8px)" },
+          to: { opacity: "1", transform: "scale(1) translateY(0)" },
+        },
+        "nf-shimmer": {
+          "100%": { transform: "translateX(100%)" },
+        },
+        "nf-ken-burns": {
+          from: { transform: "scale(1.02)" },
+          to: { transform: "scale(1.08)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "nf-fade-up": "nf-fade-up 0.5s var(--nf-ease-emphasized) both",
+        "nf-fade-in": "nf-fade-in 0.4s ease both",
+        "nf-scale-in": "nf-scale-in 0.35s var(--nf-ease-emphasized) both",
+        "nf-ken-burns": "nf-ken-burns 12s var(--nf-ease-standard) both",
       },
     },
   },

@@ -1,0 +1,141 @@
+/* ==========================================================================
+   NIGHTFALL DESIGN TOKENS — the single source of truth
+   A private screening room: dark, calm, editorial, confident.
+   Artwork supplies the color; these tokens keep the interface quiet.
+
+   Family resemblance with Alfred comes from the 8pt rhythm, soft corner
+   scale, layered surfaces, bold-tight type and gentle motion — not color.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand & surface color (exact brief values) ---------------------- */
+  --nf-bg: #09090b; /* app background, near-black with a cool-neutral cast */
+  --nf-surface: #0d0d12; /* raised surface: rails, sheets, cards */
+  --nf-surface-2: #14141b; /* hover / selected surface */
+  --nf-surface-3: #1c1c25; /* pressed / well surface */
+  --nf-line: rgba(255, 255, 255, 0.09); /* standard hairline border */
+  --nf-line-strong: rgba(255, 255, 255, 0.16); /* hover/emphasis hairline */
+  --nf-line-faint: rgba(255, 255, 255, 0.05);
+
+  --nf-text: #f4f4f5; /* primary text */
+  --nf-text-2: #a1a1aa; /* secondary text */
+  --nf-text-3: #71717a; /* tertiary / captions / disabled-ish */
+
+  --nf-gold: #d6ae3a; /* primary action + current selection */
+  --nf-gold-strong: #e6c257; /* hover gold */
+  --nf-gold-deep: #a8842a; /* pressed gold */
+  --nf-gold-ink: #171204; /* dark ink that sits on gold */
+  --nf-gold-soft: rgba(214, 174, 58, 0.14); /* gold wash for selected rows */
+  --nf-gold-line: rgba(214, 174, 58, 0.42); /* gold hairline */
+
+  --nf-cyan: #22cfe0; /* rare secondary signal: live / new */
+  --nf-cyan-soft: #8be9f2;
+  --nf-cyan-wash: rgba(34, 207, 224, 0.12);
+
+  --nf-danger: #ef6a73;
+  --nf-danger-wash: rgba(239, 106, 115, 0.12);
+  --nf-success: #43d39e;
+  --nf-success-wash: rgba(67, 211, 158, 0.12);
+
+  /* ---- Type scale: one display, one section title, body, caption ------- */
+  --nf-font-sans: var(--font-jakarta), "Plus Jakarta Sans", "Segoe UI",
+    system-ui, -apple-system, sans-serif;
+
+  --nf-text-display: clamp(2.35rem, 1.55rem + 3.4vw, 4.1rem);
+  --nf-text-display-lh: 1.02;
+  --nf-text-display-ls: -0.032em;
+
+  --nf-text-title: 1.3125rem; /* 21px section title */
+  --nf-text-title-lh: 1.25;
+  --nf-text-title-ls: -0.018em;
+
+  --nf-text-body: 0.9375rem; /* 15px */
+  --nf-text-body-lh: 1.6;
+
+  --nf-text-caption: 0.75rem; /* 12px */
+  --nf-text-caption-lh: 1.45;
+
+  /* Supporting roles (kept small on purpose) */
+  --nf-text-hero: clamp(2.75rem, 1.7rem + 4.6vw, 5.1rem);
+  --nf-text-page: clamp(1.9rem, 1.35rem + 2.2vw, 2.9rem);
+  --nf-text-overline: 0.6875rem; /* 11px */
+  --nf-text-small: 0.8125rem; /* 13px */
+
+  --nf-weight-medium: 500;
+  --nf-weight-semibold: 600;
+  --nf-weight-bold: 700;
+  --nf-weight-extrabold: 800;
+
+  /* ---- 8-point spacing rhythm (4px half-step for tight details) --------- */
+  --nf-sp-0: 0;
+  --nf-sp-1: 0.25rem; /* 4  */
+  --nf-sp-2: 0.5rem; /* 8  */
+  --nf-sp-3: 0.75rem; /* 12 */
+  --nf-sp-4: 1rem; /* 16 */
+  --nf-sp-5: 1.5rem; /* 24 */
+  --nf-sp-6: 2rem; /* 32 */
+  --nf-sp-7: 3rem; /* 48 */
+  --nf-sp-8: 4rem; /* 64 */
+  --nf-sp-9: 6rem; /* 96 */
+
+  /* ---- Corner shape (Alfred family: soft cards, rounder sheets) -------- */
+  --nf-r-media: 0.75rem; /* 12px artwork / thumbnails */
+  --nf-r-card: 1.25rem; /* 20px cards, panels, inputs */
+  --nf-r-sheet: 1.75rem; /* 28px dialogs, popovers */
+  --nf-r-sheet-top: 2rem; /* 32px bottom sheets */
+  --nf-r-pill: 999px; /* filters, chips, pill buttons */
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --nf-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --nf-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --nf-ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --nf-dur-fast: 140ms;
+  --nf-dur-base: 220ms;
+  --nf-dur-slow: 420ms;
+  --nf-dur-hero: 720ms;
+
+  /* ---- Elevation / shadows -------------------------------------------- */
+  --nf-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 34px -18px rgba(0, 0, 0, 0.75);
+  --nf-shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.4),
+    0 26px 52px -22px rgba(0, 0, 0, 0.85);
+  --nf-shadow-sheet: 0 40px 96px -24px rgba(0, 0, 0, 0.92);
+  --nf-shadow-gold: 0 12px 34px -12px rgba(214, 174, 58, 0.55);
+  --nf-shadow-cyan: 0 10px 30px -12px rgba(34, 207, 224, 0.4);
+
+  /* ---- Focus ring (gold, consistent everywhere) ----------------------- */
+  --nf-focus-ring: 0 0 0 2px var(--nf-bg), 0 0 0 4px var(--nf-gold);
+  --nf-focus-ring-inset: inset 0 0 0 2px var(--nf-gold);
+
+  /* ---- Layout chrome --------------------------------------------------- */
+  --nf-sidebar-w: 15.25rem; /* 244px expanded desktop sidebar */
+  --nf-rail-w: 4.75rem; /* 76px icon rail (tablet / narrow desktop) */
+  --nf-topbar-h: 4rem; /* 64px thin top area */
+  --nf-bottomnav-h: 4.5rem; /* 72px phone bottom bar */
+  --nf-gutter: clamp(1rem, 2.6vw, 2.75rem);
+  --nf-content-max: 104rem;
+
+  /* ---- shadcn/ui variable bridge (HSL channels, dark only) ------------ */
+  --background: 240 10% 4%;
+  --foreground: 240 20% 96%;
+  --card: 240 16% 6%;
+  --card-foreground: 240 20% 96%;
+  --popover: 240 15% 7%;
+  --popover-foreground: 240 20% 96%;
+  --primary: 44 66% 53%;
+  --primary-foreground: 43 80% 8%;
+  --secondary: 240 8% 13%;
+  --secondary-foreground: 240 20% 96%;
+  --muted: 240 8% 12%;
+  --muted-foreground: 240 5% 65%;
+  --accent: 240 8% 15%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 4 72% 58%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 240 6% 17%;
+  --input: 240 6% 20%;
+  --ring: 44 66% 53%;
+  --radius: 0.875rem;
+
+  color-scheme: dark;
+}

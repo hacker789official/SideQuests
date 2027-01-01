@@ -13,7 +13,7 @@ const CURATED_COLLECTIONS = [
 
 export const metadata = {
   title: "Curated Collections",
-  description: "Hand-picked movie collections for your next SideQuest.",
+  description: "Hand-picked movie collections for your next watch.",
 }
 
 export default async function CollectionsPage() {

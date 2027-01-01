@@ -1,8 +1,8 @@
 # Provider grid verification
 
-The final SideQuests production preview renders an AutoEmbed-style responsive card grid in the movie stream dialog. The grid shows Server 1, Server 2, Server 3, Server 4, Server 5 · VidCore, Server 6 · VidFast, Server 7 · VidRock, and PrimeSrc with country flags, quality labels, and a check indicator on the active card.
+The final Nightfall production preview renders an AutoEmbed-style responsive card grid in the movie stream dialog. The grid shows Server 1, Server 2, Server 3, Server 4, Server 5 · VidCore, Server 6 · VidFast, Server 7 · VidRock, and PrimeSrc with country flags, quality labels, and a check indicator on the active card.
 
-Server 5 · VidCore remains the default. Selecting a card updates the active source and rebuilds the iframe URL without navigating away from SideQuests. The first-time player guide now says to tap a provider card rather than referring to the removed dropdown.
+Server 5 · VidCore remains the default. Selecting a card updates the active source and rebuilds the iframe URL without navigating away from Nightfall. The first-time player guide now says to tap a provider card rather than referring to the removed dropdown.
 
 The visual audit used the final rebuilt preview at https://3033-i49wjgpjcw9szlykmrsdy-550d75ad.us4.manus.computer/movie/1676318. Typecheck and production build both passed with all 29 routes generated.
 

@@ -81,8 +81,8 @@ export const SearchInput: React.FC<SearchInputProps> = ({
   }
 
   return (
-    <div className="relative flex items-center">
-      <Search className="pointer-events-none absolute left-3 z-10 size-4 text-cyan-200/70 sm:left-4" />
+    <div className="relative flex w-full min-w-0 items-center justify-end">
+      <Search className="pointer-events-none absolute left-3 z-10 size-4 text-gold/70 sm:left-4" />
       <Input
         name={name}
         type={type}
@@ -98,7 +98,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
         aria-controls="search-suggestions"
         autoComplete="off"
         className={cn(
-          "h-10 w-[min(8.5rem,42vw)] rounded-md border border-cyan-300/15 bg-zinc-950/55 px-9 text-xs text-zinc-200 backdrop-blur-md transition-all placeholder:text-zinc-500 focus:border-cyan-300/45 focus:bg-zinc-950/80 focus-visible:ring-primary/30 sm:h-9 sm:w-60 sm:rounded-full sm:px-10 sm:text-sm",
+          "h-10 w-[min(8.5rem,42vw)] rounded-md border border-white/10 bg-zinc-950/55 px-9 text-xs text-zinc-200 backdrop-blur-md transition-all placeholder:text-zinc-500 focus:border-white/10 focus:bg-zinc-950/80 focus-visible:ring-primary/30 sm:h-9 sm:w-60 sm:rounded-full sm:px-10 sm:text-sm",
           className
         )}
       />
@@ -108,7 +108,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
           size="icon"
           variant="ghost"
           aria-label="Clear search"
-          className="absolute right-1 z-10 size-9 rounded-md text-zinc-400 transition-all hover:bg-cyan-300/10 hover:text-cyan-100 sm:size-8 sm:rounded-full"
+          className="absolute right-1 z-10 size-9 rounded-md text-zinc-400 transition-all hover:bg-white/[0.06] hover:text-gold sm:size-8 sm:rounded-full"
           onClick={clear}
         >
           <XIcon className="size-3" />
@@ -119,7 +119,7 @@ export const SearchInput: React.FC<SearchInputProps> = ({
           id="search-suggestions"
           role="group"
           aria-label="Search suggestions"
-          className="absolute right-0 top-[calc(100%+0.5rem)] z-[80] w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-cyan-400/20 bg-[#071426] p-1.5 shadow-2xl shadow-black/50"
+          className="absolute right-0 top-[calc(100%+0.5rem)] z-[80] w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-white/10 bg-nf-surface p-1.5 shadow-2xl shadow-black/50"
         >
           {suggestions.map((suggestion) => (
             <button
@@ -127,12 +127,12 @@ export const SearchInput: React.FC<SearchInputProps> = ({
               type="button"
               aria-label={`${suggestion.title}, ${suggestion.subtitle}`}
               onMouseDown={() => selectSuggestion(suggestion)}
-              className="flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition hover:bg-cyan-400/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
+              className="flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <span className="min-w-0 truncate text-sm font-semibold text-slate-100">
                 {suggestion.title}
               </span>
-              <span className="ml-3 shrink-0 text-[10px] font-bold uppercase tracking-wider text-cyan-300/70">
+              <span className="ml-3 shrink-0 text-[10px] font-bold uppercase tracking-wider text-gold/70">
                 {suggestion.subtitle}
               </span>
             </button>

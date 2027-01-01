@@ -1,4 +1,4 @@
-# SideQuests SEO and accessibility audit
+# Nightfall SEO and accessibility audit
 
 - **Audit date:** 2026-11-16
 - **Production origin:** <https://sidequestsofficial.vercel.app>
@@ -18,7 +18,7 @@ This is an audit of the deployed snapshot, not a claim of WCAG certification. It
 | **P1**   | Unknown movie IDs are soft 404s.                                            | `/movie/999999999` returned HTTP **200** to Mozilla and Googlebot, with no real title/description and only the generic shell in the initial response.                                                                                                                                          | Return a real 404 for missing media and add `noindex` to the not-found response. Recheck an unknown ID with normal and crawler user agents.                                                   |
 | **P1**   | Dynamic movie detail lacks metadata in initial HTML.                        | `/movie/550` (Fight Club) returns HTTP 200 and title content in its body, but the raw `<head>` contains no `<title>`, description, canonical, Open Graph, or Twitter tags. Client hydration later exposed a title in the browser, which is not sufficient evidence for initial-HTML discovery. | Generate metadata from fetched title data before responding: title, description, canonical, OG title/description/type/url/image, and Twitter card. Preserve real not-found status on failure. |
 | **P1**   | Canonical and social-preview tags are missing across sampled public routes. | No `<link rel="canonical">`, `og:*`, or `twitter:*` metadata appeared in the raw `<head>` for `/`, `/movie/popular`, `/tv/popular`, `/anime`, `/cartoons`, `/library`, or `/movie/550`.                                                                                                        | Set the production origin explicitly; add route-specific canonical and OG/Twitter metadata for public pages. Do not emit internal or guessed URLs.                                            |
-| **P2**   | Some destinations use only the generic brand title/description.             | `/cartoons` and `/library` return `<title>SideQuests</title>` and the generic site description; other sampled home/list/anime pages have distinct titles.                                                                                                                                      | Add a descriptive Cartoons title/description. Mark the personal Library `noindex` (and keep its data private); it should not be treated as a public landing page.                             |
+| **P2**   | Some destinations use only the generic brand title/description.             | `/cartoons` and `/library` return `<title>Nightfall</title>` and the generic site description; other sampled home/list/anime pages have distinct titles.                                                                                                                                      | Add a descriptive Cartoons title/description. Mark the personal Library `noindex` (and keep its data private); it should not be treated as a public landing page.                             |
 | **P2**   | Sitemap coverage is stale/incomplete for the current product.               | Of the sampled routes, `/anime` and `/cartoons` are absent; the 13 entries include only the old home, movie, TV, and trending paths. `/library` is absent (appropriate to keep private); dynamic detail URLs are not represented.                                                              | Include current public category routes, not personal Library routes. Decide whether detail URLs are included based on the current public catalogue and crawl policy.                          |
 | **P2**   | Search/crawl policy should be explicit.                                     | `robots.txt` disallows `/search`, `/api/`, and movie/TV watch paths, but does not disallow `/library`; no route-specific robots meta was present on the sampled Library response.                                                                                                              | Keep search and watch/player pages out of search results using deliberate `noindex` policy; use robots disallow only where appropriate. Add `noindex` to personal/library and error pages.    |
 
@@ -28,10 +28,10 @@ The following routes returned HTTP 200 to both a normal Mozilla user agent and `
 
 | Route                         | Initial response observations                                                  |
 | ----------------------------- | ------------------------------------------------------------------------------ |
-| `/`                           | `Home - SideQuests`; site description; content-bearing body.                   |
-| `/movie/popular`              | `Popular Movies - SideQuests`; route-specific description and media content.   |
-| `/tv/popular`                 | `Popular TV Shows - SideQuests`; route-specific description and media content. |
-| `/anime`                      | `Anime - SideQuests`; route-specific description and content.                  |
+| `/`                           | `Home - Nightfall`; site description; content-bearing body.                   |
+| `/movie/popular`              | `Popular Movies - Nightfall`; route-specific description and media content.   |
+| `/tv/popular`                 | `Popular TV Shows - Nightfall`; route-specific description and media content. |
+| `/anime`                      | `Anime - Nightfall`; route-specific description and content.                  |
 | `/cartoons`                   | Generic title/description despite route content.                               |
 | `/library`                    | Generic title/description; client-side personal library. Should be noindex.    |
 | `/movie/550`                  | Fight Club content, but no useful metadata in the raw document head.           |

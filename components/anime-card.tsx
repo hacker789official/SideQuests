@@ -23,9 +23,9 @@ export const AnimeCard: React.FC<AnimeCardProps> = ({ media, basePath }) => {
     <Link
       href={`/${basePath}/${media.id}`}
       prefetch={false}
-      className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-200 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <div className="group-hover:-translate-y-1 group-hover:border-cyan-200/60 group-hover:shadow-cyan-950/60 group-focus-visible:border-cyan-200/70 relative aspect-poster overflow-hidden rounded-xl border border-cyan-100/15 bg-muted shadow-lg shadow-black/25 transition duration-200">
+      <div className="group-hover:-translate-y-1 group-hover:border-gold-200/60 group-hover:shadow-gold-950/60 group-focus-visible:border-gold-200/70 relative aspect-poster overflow-hidden rounded-xl border border-gold-100/15 bg-muted shadow-lg shadow-black/25 transition duration-200">
         {image ? (
           <Image
             src={image}
@@ -43,7 +43,7 @@ export const AnimeCard: React.FC<AnimeCardProps> = ({ media, basePath }) => {
         <div className="group-hover:opacity-100 group-focus-visible:opacity-100 absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/15 to-transparent opacity-0 transition-opacity duration-200" />
 
         {score !== null && (
-          <div className="cp-glow-cyan absolute right-2 top-2 rounded-md border border-cyan-200/60 bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold text-cyan-100 backdrop-blur-sm">
+          <div className="cp-glow-cyan absolute right-2 top-2 rounded-md border border-gold-200/60 bg-slate-950/80 px-1.5 py-0.5 text-[10px] font-bold text-gold-100 backdrop-blur-sm">
             {score}
           </div>
         )}

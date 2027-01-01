@@ -185,7 +185,7 @@ export function LibraryToolkit({
       onRefresh()
       announce("Library backup restored.")
     } catch {
-      announce("That file is not a valid SideQuests backup.")
+      announce("That file is not a valid Nightfall backup.")
     }
   }
 

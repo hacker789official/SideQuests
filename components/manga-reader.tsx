@@ -358,7 +358,7 @@ export const MangaReader: React.FC<MangaReaderProps> = ({
           <span>
             {currentChapter ? chapterLabel(currentChapter) : "Finding an in-site chapter…"}
             {readableChapters.length > 0
-              ? ` · ${readableChapters.length} chapters available in SideQuests`
+              ? ` · ${readableChapters.length} chapters available in Nightfall`
               : totalChapters
                 ? ` · ${totalChapters} chapters listed in AniList`
                 : ""}
@@ -395,7 +395,7 @@ export const MangaReader: React.FC<MangaReaderProps> = ({
         {loading ? (
           <div className="flex min-h-[24rem] items-center justify-center gap-3 text-sm text-zinc-500">
             <Loader2 className="size-4 animate-spin" />
-            Preparing reader inside SideQuests…
+            Preparing reader inside Nightfall…
           </div>
         ) : error && activeImageUrls.length === 0 ? (
           <div className="flex min-h-[24rem] flex-col items-center justify-center gap-3 p-6 text-center">
@@ -422,8 +422,8 @@ export const MangaReader: React.FC<MangaReaderProps> = ({
             </p>
             <p className="max-w-md text-sm leading-relaxed text-zinc-500">
               {currentChapter
-                ? "Choose another chapter from the SideQuests reader. Only chapters with page images supplied by MangaDex can be displayed here."
-                : "MangaDex does not currently provide readable page images for this title. The reader stays inside SideQuests and will not redirect you away."}
+                ? "Choose another chapter from the Nightfall reader. Only chapters with page images supplied by MangaDex can be displayed here."
+                : "MangaDex does not currently provide readable page images for this title. The reader stays inside Nightfall and will not redirect you away."}
             </p>
           </div>
         )}
@@ -457,7 +457,7 @@ export const MangaReader: React.FC<MangaReaderProps> = ({
         </div>
 
         <p className="text-[11px] leading-relaxed text-zinc-600">
-          Chapters, page images, and reading progress stay inside SideQuests.
+          Chapters, page images, and reading progress stay inside Nightfall.
         </p>
       </div>
     </section>

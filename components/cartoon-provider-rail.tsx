@@ -22,18 +22,18 @@ export function CartoonProviderRail() {
       </div>
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {providers.map((provider) => (
-          <a key={provider.name} href={provider.href} target="_blank" rel="noopener noreferrer" className="group rounded-2xl border border-cyan-300/15 bg-[#0b2038]/80 p-4 transition hover:-translate-y-0.5 hover:border-cyan-300/45 hover:bg-cyan-300/10">
+          <a key={provider.name} href={provider.href} target="_blank" rel="noopener noreferrer" className="group rounded-2xl border border-gold-300/15 bg-[#14141b]/80 p-4 transition hover:-translate-y-0.5 hover:border-gold-300/45 hover:bg-gold-300/10">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="text-sm font-bold text-slate-100 group-hover:text-cyan-100">{provider.name}</h3>
+                <h3 className="text-sm font-bold text-slate-100 group-hover:text-gold-100">{provider.name}</h3>
                 <p className="mt-1 text-[11px] leading-5 text-slate-400">{provider.kind}</p>
               </div>
-              <ExternalLink className="size-4 shrink-0 text-cyan-300/60" />
+              <ExternalLink className="size-4 shrink-0 text-gold-300/60" />
             </div>
           </a>
         ))}
       </div>
-      <p className="text-[11px] leading-5 text-muted-foreground">Availability, languages, subscriptions, and geographic access are controlled by each official provider. SideQuests does not scrape or proxy their playback.</p>
+      <p className="text-[11px] leading-5 text-muted-foreground">Availability, languages, subscriptions, and geographic access are controlled by each official provider. Nightfall does not scrape or proxy their playback.</p>
     </section>
   )
 }

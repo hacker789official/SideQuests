@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
       headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
-        "User-Agent": "SideQuests-public-catalog/1.0",
+        "User-Agent": "Nightfall-public-catalog/1.0",
       },
       body: JSON.stringify(query ? { s: query.toLowerCase(), p: page } : { t: 1, p: page }),
       next: { revalidate: 3600 },

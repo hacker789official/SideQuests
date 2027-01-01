@@ -1,12 +1,12 @@
-# SideQuests verification email — design-only setup spec
+# Nightfall verification email — design-only setup spec
 
 **Status:** Preview only. Do not activate, save as a live Clerk template, change billing, or alter application code as part of this draft.
 
 ## Proposed email
 
-- **Subject:** Your SideQuests sign-in code
+- **Subject:** Your Nightfall sign-in code
 - **Preheader:** Your one-time code is ready. It expires soon.
-- **From:** `SideQuests` as the proposed sender name. Clerk's documented **From** setting is an email address (custom local part on your domain), so configure the actual sender address/domain separately when approved.
+- **From:** `Nightfall` as the proposed sender name. Clerk's documented **From** setting is an email address (custom local part on your domain), so configure the actual sender address/domain separately when approved.
 - **Reply-to:** Leave blank for now, or configure a monitored support address later.
 
 ## Body copy and layout
@@ -15,7 +15,7 @@
 >
 > # Your sign-in code
 >
-> Use this code to continue to SideQuests and get back to your watchlist.
+> Use this code to continue to Nightfall and get back to your watchlist.
 >
 > **[Insert the verification code here]**
 >
@@ -28,10 +28,10 @@ No CTA is needed: the recipient completes verification with the code in their si
 ## Clerk Dashboard checklist (only if separately approved and plan-eligible)
 
 - Template: email verification / sign-in code template.
-- Name: `SideQuests — Verification code`.
-- From: proposed display name `SideQuests`; configure a valid sender email/domain as required by Clerk.
+- Name: `Nightfall — Verification code`.
+- From: proposed display name `Nightfall`; configure a valid sender email/domain as required by Clerk.
 - Reply-To: blank, or a monitored support address configured later.
-- Subject: `Your SideQuests sign-in code`.
+- Subject: `Your Nightfall sign-in code`.
 - Preheader: `Your one-time code is ready. It expires soon.`
 - Body: use the copy and code-block placement above; insert the code using the Dashboard **Variable** picker rather than an assumed placeholder.
 - Keep the expiry language consistent with the actual configured code lifetime; the draft intentionally avoids promising a specific number of minutes.

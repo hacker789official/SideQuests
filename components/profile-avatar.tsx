@@ -25,12 +25,12 @@ const avatarIcons: Record<ProfileCharacterAvatarId, LucideIcon> = {
 }
 
 const avatarThemes: Record<ProfileCharacterAvatarId, string> = {
-  hero: "from-cyan-300/35 to-blue-600/40 text-cyan-100",
+  hero: "from-gold-300/35 to-blue-600/40 text-gold-100",
   cat: "from-fuchsia-300/35 to-violet-700/45 text-fuchsia-100",
   astronaut: "from-sky-300/35 to-indigo-700/45 text-sky-100",
   ninja: "from-slate-300/20 to-slate-700/60 text-slate-100",
   mage: "from-violet-300/35 to-indigo-700/45 text-violet-100",
-  ghost: "from-emerald-300/30 to-cyan-700/45 text-emerald-100",
+  ghost: "from-emerald-300/30 to-gold-700/45 text-emerald-100",
 }
 
 const sizeClasses = {
@@ -56,7 +56,7 @@ export function ProfileAvatar({
     return (
       <span
         className={cn(
-          "relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full border border-cyan-200/30 bg-slate-900",
+          "relative inline-grid shrink-0 place-items-center overflow-hidden rounded-full border border-gold-200/30 bg-slate-900",
           sizeClasses[size],
           className
         )}

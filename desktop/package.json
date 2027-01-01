@@ -1,0 +1,14 @@
+{
+  "name": "nightfall-desktop",
+  "private": true,
+  "scripts": {
+    "dev": "tauri dev",
+    "build:mac-arm": "tauri build --target aarch64-apple-darwin",
+    "build:mac-intel": "tauri build --target x86_64-apple-darwin",
+    "build:win-x64": "tauri build --target x86_64-pc-windows-msvc",
+    "build:win-arm": "tauri build --target aarch64-pc-windows-msvc"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

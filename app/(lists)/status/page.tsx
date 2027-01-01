@@ -2,7 +2,7 @@ import { ProviderHealthDashboard } from "@/components/provider-health-dashboard"
 
 export const metadata = {
   title: "Provider Health",
-  description: "Check the reachability of SideQuests playback providers.",
+  description: "Check the reachability of Nightfall playback providers.",
 }
 
 export default function ProviderHealthPage() {

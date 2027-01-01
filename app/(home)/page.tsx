@@ -1,142 +1,158 @@
 import { Metadata } from "next"
 import Link from "next/link"
-import { tmdb } from "@/tmdb/api"
-import {
-  ArrowUpRight,
-  Clapperboard,
-  Compass,
-  MonitorPlay,
-  Sparkles,
-} from "lucide-react"
+import { ArrowRight, Clapperboard } from "lucide-react"
 
-import { MovieHero } from "@/components/movie-hero"
-import { PersonalRecommendations } from "@/components/personal-recommendations"
+import { tmdb } from "@/tmdb/api"
+import { anilist } from "@/anilist/api"
+
+import { MovieCard } from "@/components/movie-card"
+import { TvCard } from "@/components/tv-card"
+import { AnimeCard } from "@/components/anime-card"
+import { Rail } from "@/components/nightfall/rail"
+import {
+  FeaturedHero,
+  type FeaturedTitle,
+} from "@/components/nightfall/featured-hero"
+import { ContinueRail } from "@/components/nightfall/continue-rail"
+import { NewEpisodesRail } from "@/components/nightfall/new-episodes-rail"
 import { QuickGenreFilters } from "@/components/quick-genre-filters"
-import { TrendCarousel } from "@/components/trend-carousel"
-import { WatchHistoryCarousel } from "@/components/watch-history-carousel"
+import { PersonalRecommendations } from "@/components/personal-recommendations"
 
 export const metadata: Metadata = { title: "Home" }
 export const revalidate = 604800
 
-const destinations = [
-  {
-    href: "/movie/popular",
-    label: "FEATURES",
-    title: "Movies",
-    icon: Clapperboard,
-    tone: "movie",
-  },
-  {
-    href: "/tv/popular",
-    label: "LONG FORM",
-    title: "Series",
-    icon: MonitorPlay,
-    tone: "series",
-  },
-  {
-    href: "/anime",
-    label: "ANIME + MANGA",
-    title: "Anime",
-    icon: Sparkles,
-    tone: "anime",
-  },
-  {
-    href: "/cartoons",
-    label: "ALL AGES",
-    title: "Cartoons",
-    icon: Compass,
-    tone: "cartoons",
-  },
-]
-
 export default async function Home() {
-  const [{ results: movies }, { results: tvShows }] = await Promise.all([
-    tmdb.trending.movie({ time: "day", page: "1" }),
-    tmdb.trending.tv({ time: "day", page: "1" }),
-  ])
+  // Fetch every row independently so one failing provider never blanks the page.
+  const [moviesResult, tvResult, animeResult, mangaResult] =
+    await Promise.allSettled([
+      tmdb.trending.movie({ time: "day", page: "1" }),
+      tmdb.trending.tv({ time: "day", page: "1" }),
+      anilist.browse.trending({ type: "ANIME", perPage: 14 }),
+      anilist.browse.trending({ type: "MANGA", perPage: 14 }),
+    ])
 
-  const featured = movies[0]
-  const trailerKey = featured
-    ? await tmdb.movie
-        .videos({ id: featured.id })
-        .then(
-          (response) =>
-            response.results.find(
-              (video) => video.site === "YouTube" && video.type === "Trailer"
-            )?.key
-        )
-        .catch(() => undefined)
-    : undefined
-  const shuffleChoices = [
-    ...movies
-      .slice(0, 8)
-      .map((item) => ({ id: item.id, mediaType: "movie" as const })),
-    ...tvShows
-      .slice(0, 8)
-      .map((item) => ({ id: item.id, mediaType: "tv" as const })),
-  ]
+  const movies =
+    moviesResult.status === "fulfilled" ? moviesResult.value.results ?? [] : []
+  const tvShows =
+    tvResult.status === "fulfilled" ? tvResult.value.results ?? [] : []
+  const anime =
+    animeResult.status === "fulfilled" ? animeResult.value.Page.media ?? [] : []
+  const manga =
+    mangaResult.status === "fulfilled" ? mangaResult.value.Page.media ?? [] : []
+
+  const featured: FeaturedTitle[] = [
+    ...movies.slice(0, 4).map((item) => ({
+      id: item.id,
+      mediaType: "movie" as const,
+      title: item.title,
+      overview: item.overview,
+      year: item.release_date ? item.release_date.slice(0, 4) : null,
+      rating: item.vote_average,
+      backdrop: item.backdrop_path,
+    })),
+    ...tvShows.slice(0, 3).map((item) => ({
+      id: item.id,
+      mediaType: "tv" as const,
+      title: item.name,
+      overview: item.overview,
+      year: item.first_air_date ? item.first_air_date.slice(0, 4) : null,
+      rating: item.vote_average,
+      backdrop: item.backdrop_path,
+    })),
+  ].slice(0, 6)
+
+  const trending = [
+    ...movies.slice(0, 12).map((item) => ({ ...item, media_type: "movie" as const })),
+    ...tvShows.slice(0, 12).map((item) => ({ ...item, media_type: "tv" as const })),
+  ].slice(0, 20)
 
   return (
-    <main className="sq-home">
-      <MovieHero
-        movies={movies}
-        label="THE ARCADE SELECTS"
-        trailerKey={trailerKey}
-        shuffleChoices={shuffleChoices}
-      />
-      <section className="sq-portals" aria-label="Explore SideQuests">
-        <div className="sq-portals__intro">
-          <p>
-            <span /> PICK A PORTAL
-          </p>
-          <h2>
-            What are you <em>in the mood for?</em>
-          </h2>
-        </div>
-        <div className="sq-portals__grid">
-          {destinations.map(
-            ({ href, label, title, icon: Icon, tone }, index) => (
-              <Link
-                href={href}
-                key={href}
-                className={`sq-portal sq-portal--${tone}`}
-                prefetch={false}
-              >
-                <span className="sq-portal__index">0{index + 1}</span>
-                <Icon className="sq-portal__icon" strokeWidth={1.5} />
-                <span className="sq-portal__label">{label}</span>
-                <strong>{title}</strong>
-                <ArrowUpRight className="sq-portal__arrow" />
+    <main className="nf-home">
+      {/* 1 — Featured title */}
+      <div className="px-[var(--nf-gutter)] pt-4 sm:pt-6">
+        {featured.length > 0 ? (
+          <FeaturedHero titles={featured} />
+        ) : (
+          <section className="sq-stage sq-stage--empty" aria-label="Featured titles">
+            <div className="sq-stage__empty-copy">
+              <span className="sq-stage__eyebrow">
+                <Clapperboard className="size-4" /> Nightfall
+              </span>
+              <h1>
+                Your private <em>screening room.</em>
+              </h1>
+              <p>
+                Movies, series, anime and manga — calm, dark and focused on the
+                artwork. Connect a catalog key to fill the room with titles.
+              </p>
+              <Link href="/movie/popular" className="sq-stage__play">
+                Browse movies
+                <ArrowRight className="size-4" />
               </Link>
-            )
-          )}
-        </div>
-      </section>
-      <QuickGenreFilters />
-      <div className="sq-home__lanes">
-        <section className="sq-home__continue">
-          <div className="sq-home__section-tag">
-            <span /> YOUR STORY, RIGHT WHERE YOU LEFT IT
-          </div>
-          <WatchHistoryCarousel
-            title="Continue Watching"
-            mode="continue"
-            link="/library"
-          />
-        </section>
+            </div>
+          </section>
+        )}
+      </div>
+
+      <div className="sq-home__lanes mt-10 sm:mt-14">
+        {/* 2 — Continue watching (hidden automatically when empty) */}
+        <ContinueRail />
+
+        {/* 3 — Trending today */}
+        {trending.length > 0 && (
+          <Rail
+            id="trending-today"
+            title="Trending today"
+            eyebrow="What everyone is watching"
+            href="/trending/movie"
+            count={trending.length}
+          >
+            {trending.map((item) =>
+              item.media_type === "tv" ? (
+                <TvCard key={`tv-${item.id}`} {...(item as any)} />
+              ) : (
+                <MovieCard key={`movie-${item.id}`} {...(item as any)} />
+              )
+            )}
+          </Rail>
+        )}
+
+        {/* 4 — New episodes from saved shows (hidden when none) */}
+        <NewEpisodesRail />
+
+        {/* 5 — Anime */}
+        {anime.length > 0 && (
+          <Rail
+            id="anime"
+            title="Anime"
+            eyebrow="Trending on AniList"
+            href="/anime"
+            count={anime.length}
+          >
+            {anime.map((media) => (
+              <AnimeCard key={media.id} media={media} basePath="anime" />
+            ))}
+          </Rail>
+        )}
+
+        {/* 6 — Manga */}
+        {manga.length > 0 && (
+          <Rail
+            id="manga"
+            title="Manga"
+            eyebrow="Trending on AniList"
+            href="/manga"
+            count={manga.length}
+          >
+            {manga.map((media) => (
+              <AnimeCard key={media.id} media={media} basePath="manga" />
+            ))}
+          </Rail>
+        )}
+
+        {/* 7 — Mood & genre rows */}
+        <QuickGenreFilters />
         <PersonalRecommendations />
-        <TrendCarousel
-          type="movie"
-          title="In the spotlight"
-          link="/trending/movie"
-          items={movies}
-        />
-        <TrendCarousel
-          type="tv"
-          title="The series queue"
-          link="/trending/tv"
-          items={tvShows}
-        />
       </div>
     </main>
   )

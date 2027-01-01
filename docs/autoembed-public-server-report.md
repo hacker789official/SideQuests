@@ -6,7 +6,7 @@ This report records provider URL templates that appeared as plain-text reference
 
 ## Publicly exposed URL references
 
-| Provider/domain reference | Movie pattern | TV pattern | Status in SideQuests |
+| Provider/domain reference | Movie pattern | TV pattern | Status in Nightfall |
 |---|---|---|---|
 | VidCore | `https://vidcore.net/movie/{id}` | `https://vidcore.net/tv/{id}/...` | Configured as Server 5/default |
 | VidFast | `https://vidfast.vc/movie/{id}` | `https://vidfast.vc/tv/{id}/...` | Configured as Server 6 |
@@ -33,8 +33,8 @@ This report records provider URL templates that appeared as plain-text reference
 
 The exact labels in the supplied screenshot—Max, Vidpro, V2, Premium, 4K, Nxsha, Super, Vidcore, Rock, PrimeSrc, 2Embed, Cinemaos, Prime, Netflix, Hotstar, Vidnest, and Tongo—are not all represented as independent documented endpoints. Several are likely internal labels for provider-managed routes, quality modes, or alternate hosts. AutoEmbed’s own server choices are controlled by its player page rather than exposed as a stable public server-list API.
 
-SideQuests therefore uses the safe automatic model: the player fetches `/api/player-sources` when opened, receives only providers with explicit URL builders in the SideQuests registry, and falls back to the local registry if the API is unavailable. It does not scrape private runtime state, guess hidden routes, or present non-working labels as selectable servers.
+Nightfall therefore uses the safe automatic model: the player fetches `/api/player-sources` when opened, receives only providers with explicit URL builders in the Nightfall registry, and falls back to the local registry if the API is unavailable. It does not scrape private runtime state, guess hidden routes, or present non-working labels as selectable servers.
 
 ## Verification
 
-The AutoEmbed public movie page loaded successfully over HTTPS, and its delivered watch-page bundle contained the domain references above. A direct attempt to hydrate the watch page in the sandbox browser did not expose a stable server-list interaction or a public server-discovery endpoint. The SideQuests source list was verified through its own `GET /api/player-sources` endpoint and the provider picker preview.
+The AutoEmbed public movie page loaded successfully over HTTPS, and its delivered watch-page bundle contained the domain references above. A direct attempt to hydrate the watch page in the sandbox browser did not expose a stable server-list interaction or a public server-discovery endpoint. The Nightfall source list was verified through its own `GET /api/player-sources` endpoint and the provider picker preview.

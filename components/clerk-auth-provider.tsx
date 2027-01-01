@@ -50,7 +50,7 @@ function ClerkSessionBridge({ children }: { children: ReactNode }) {
         user.fullName ||
         user.firstName ||
         email.split("@")[0] ||
-        "SideQuests member",
+        "Nightfall member",
       username: user.username || user.id,
       clerkUserId: user.id,
       handle: "",

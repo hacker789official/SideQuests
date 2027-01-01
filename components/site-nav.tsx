@@ -41,9 +41,9 @@ const SiteNavItem = ({ title, icon, items, href, description }: NavItem) => {
     <NavigationMenuItem>
       <NavigationMenuTrigger
         className={cn(
-          "h-10 select-none gap-2 rounded-xl border border-transparent bg-transparent px-3 text-[11px] font-extrabold uppercase tracking-widest text-zinc-300 transition-all hover:bg-cyan-300/[0.08] hover:text-white data-[active]:bg-transparent data-[state=open]:bg-cyan-300/[0.08] data-[state=open]:text-white",
+          "h-10 select-none gap-2 rounded-xl border border-transparent bg-transparent px-3 text-[11px] font-extrabold uppercase tracking-widest text-zinc-300 transition-all hover:bg-white/[0.06] hover:text-white data-[active]:bg-transparent data-[state=open]:bg-white/[0.06] data-[state=open]:text-white",
           isActive &&
-            "border-cyan-300/30 bg-cyan-300/10 text-cyan-100 shadow-[0_0_24px_hsl(var(--primary)/0.16)] hover:bg-cyan-300/15 hover:text-cyan-100"
+            "border-white/10 bg-white/[0.06] text-gold  hover:bg-white/[0.06] hover:text-gold"
         )}
       >
         <Icon
@@ -78,9 +78,9 @@ const SiteNavItemSingle = ({ title, icon, href }: NavItem) => {
       <Link href={href} legacyBehavior passHref prefetch={false}>
         <NavigationMenuLink
           className={cn(
-            "inline-flex h-10 w-max select-none items-center justify-center gap-2 rounded-xl border border-transparent bg-transparent px-3 text-[11px] font-extrabold uppercase tracking-widest text-zinc-300 transition-all duration-200 hover:bg-cyan-300/[0.08] hover:text-white",
+            "inline-flex h-10 w-max select-none items-center justify-center gap-2 rounded-xl border border-transparent bg-transparent px-3 text-[11px] font-extrabold uppercase tracking-widest text-zinc-300 transition-all duration-200 hover:bg-white/[0.06] hover:text-white",
             isActive &&
-              "border-cyan-300/30 bg-cyan-300/10 text-cyan-100 shadow-[0_0_24px_hsl(var(--primary)/0.16)] hover:bg-cyan-300/15 hover:text-cyan-100"
+              "border-white/10 bg-white/[0.06] text-gold  hover:bg-white/[0.06] hover:text-gold"
           )}
         >
           <Icon

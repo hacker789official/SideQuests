@@ -1,136 +1,105 @@
 "use client"
 
-import { Suspense, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Sparkles, Zap } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import { useAuthSession } from "@/hooks/use-auth-session"
-import { Button } from "@/components/ui/button"
-import { Skeleton } from "@/components/ui/skeleton"
-import { ProfileAvatar } from "@/components/profile-avatar"
-import { SearchInput } from "@/components/search-input"
-import { SiteMenu } from "@/components/site-menu"
-import { SiteNav } from "@/components/site-nav"
 import { SiteSettings } from "@/components/site-settings"
-import SyncDialog from "@/components/sync-dialog"
+import { SearchTriggerButton } from "@/components/nightfall/search-command"
+import { AccountIconButton } from "@/components/nightfall/account-controls"
+import { KeyboardShortcuts } from "@/components/nightfall/keyboard-shortcuts"
+import { pageTitleForPath } from "@/components/nightfall/nav-config"
 
 export const SiteHeader = () => {
-  const pathname = usePathname()
-  const { user, loading: accountLoading } = useAuthSession()
-  const [showSyncDialog, setShowSyncDialog] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
+  const pathname = usePathname() || "/"
+  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10)
-    }
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
-  if (pathname?.startsWith("/app")) {
-    return null
-  }
-
-  const isFloatingHeaderPage =
-    pathname === "/" || /^\/(movie|tv|person)\/\d+/.test(pathname || "")
+  // Keep --nf-header-h equal to the real top bar height (legacy pages read it).
+  useEffect(() => {
+    const update = () => {
+      const header = document.querySelector<HTMLElement>(".sq-site-header")
+      if (header) {
+        document.documentElement.style.setProperty(
+          "--nf-header-h",
+          `${header.offsetHeight}px`
+        )
+      }
+    }
+    update()
+    window.addEventListener("resize", update)
+    window.addEventListener("orientationchange", update)
+    const t = window.setTimeout(update, 300)
+    return () => {
+      window.removeEventListener("resize", update)
+      window.removeEventListener("orientationchange", update)
+      window.clearTimeout(t)
+    }
+  }, [pathname])
 
   return (
     <header
       className={cn(
-        "sq-site-header fixed inset-x-0 top-0 z-40 w-full transition-all duration-300",
-        isFloatingHeaderPage
-          ? "fixed border-b-0"
-          : "border-b border-white/[0.08] bg-zinc-950/95 backdrop-blur-xl",
-        isFloatingHeaderPage && isScrolled
-          ? "border-b border-cyan-300/15 bg-zinc-950/90 shadow-[0_12px_40px_rgba(0,0,0,0.30)] backdrop-blur-xl"
-          : isFloatingHeaderPage
-          ? "border-transparent bg-gradient-to-b from-zinc-950/95 via-zinc-950/55 to-transparent"
-          : ""
+        "sq-site-header nf-topbar transition-[background-color,border-color] duration-300",
+        scrolled
+          ? "border-b border-[var(--nf-line)] bg-[color-mix(in_srgb,var(--nf-bg)_92%,transparent)] backdrop-blur-2xl"
+          : "border-b border-transparent bg-[color-mix(in_srgb,var(--nf-bg)_68%,transparent)] backdrop-blur-xl"
       )}
     >
-      <div className="sq-site-header__inner container flex h-14 items-center gap-2 px-3 sm:h-16 sm:justify-between sm:gap-3 sm:px-4 lg:h-[4.5rem] lg:px-0">
+      <div className="nf-container flex h-16 items-center gap-2 sm:gap-3">
+        {/* Mobile brand (the sidebar carries the brand on tablet/desktop) */}
         <Link
           href="/"
-          aria-label="SideQuests home"
-          className="sq-site-header__brand group flex shrink-0 items-center gap-2 text-sm font-black tracking-tight text-white"
+          aria-label="Nightfall home"
+          className="flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold lg:hidden"
         >
-          <span className="group-hover:bg-cyan-300/20 flex size-8 items-center justify-center rounded-xl border border-cyan-200/35 bg-cyan-300/10 text-cyan-200 shadow-[0_0_22px_rgba(34,211,238,0.22)] transition sm:size-9">
-            <Zap className="size-4 fill-current sm:size-[18px]" />
-          </span>
-          <span className="hidden sm:inline">
-            Side<span className="text-cyan-300">Quests</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/icons/mark.png"
+            alt=""
+            className="size-8 drop-shadow-[0_0_12px_rgba(214,174,58,0.35)]"
+          />
+          <span className="hidden text-[16px] font-extrabold tracking-[-0.03em] text-nf-text min-[420px]:inline">
+            Nightfall
           </span>
         </Link>
-        <SiteNav />
 
-        <div className="flex min-w-0 flex-1 justify-end gap-1.5 sm:gap-2">
-          <Suspense
-            fallback={<Skeleton className="h-10 w-[min(14rem,50vw)] sm:w-60" />}
+        {/* Desktop page title */}
+        <div className="hidden min-w-0 shrink-0 lg:block">
+          <p
+            key={pathname}
+            className="nf-fade-in truncate text-[15px] font-extrabold tracking-[-0.02em] text-nf-text"
           >
-            <SearchInput className="w-[min(8rem,33vw)] sm:w-56 lg:w-64 2xl:w-52" />
-          </Suspense>
+            {pageTitleForPath(pathname)}
+          </p>
+        </div>
 
+        {/* Search */}
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:justify-center lg:px-6">
+          <SearchTriggerButton
+            variant="icon"
+            className="sm:hidden"
+          />
+          <SearchTriggerButton
+            variant="pill"
+            className="hidden max-w-md sm:inline-flex"
+          />
+        </div>
+
+        {/* Actions */}
+        <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+          <KeyboardShortcuts />
           <SiteSettings />
-
-          <Link
-            href="/subscribe"
-            aria-label="SideQuests Membership"
-            title="Membership"
-            className="inline-flex size-9 shrink-0 items-center justify-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/[0.06] text-cyan-100 transition hover:border-cyan-200/40 hover:bg-cyan-300/[0.12] sm:w-auto sm:px-3"
-          >
-            <Sparkles className="size-4" />
-            <span className="hidden text-[11px] font-bold uppercase tracking-wider sm:inline">
-              Membership
-            </span>
-          </Link>
-
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-9 shrink-0 rounded-full border border-cyan-300/15 bg-white/[0.04] text-zinc-300 shadow-sm backdrop-blur-md transition-all hover:border-cyan-300/40 hover:bg-cyan-300/10 hover:text-cyan-100 active:scale-95"
-            onClick={() => setShowSyncDialog(true)}
-            title={
-              accountLoading
-                ? "Checking account"
-                : user
-                ? `Signed in as ${
-                    user.handle ? `@${user.handle}` : user.displayName
-                  }`
-                : "Sign in"
-            }
-          >
-            {user ? (
-              <ProfileAvatar
-                avatarId={user.avatarId}
-                imageUrl={user.imageUrl}
-                name={user.displayName}
-                size="sm"
-                className="border-cyan-200/30"
-              />
-            ) : (
-              <span className="grid size-8 place-items-center rounded-full bg-cyan-300/10 text-cyan-100">
-                <Zap className="size-4" />
-              </span>
-            )}
-            <span className="sr-only">
-              {accountLoading
-                ? "Checking account"
-                : user
-                ? "Your account"
-                : "Sign in"}
-            </span>
-          </Button>
-
-          <div className="2xl:hidden">
-            <SiteMenu />
-          </div>
+          <AccountIconButton className="lg:hidden" />
         </div>
       </div>
-
-      <SyncDialog open={showSyncDialog} onOpenChange={setShowSyncDialog} />
     </header>
   )
 }

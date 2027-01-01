@@ -6,7 +6,7 @@ import {
 } from "@/lib/server/admin-accounts"
 
 export const dynamic = "force-dynamic"
-export const metadata = { title: "Account report | SideQuests" }
+export const metadata = { title: "Account report | Nightfall" }
 
 const dateLabel = (value: string) =>
   value
@@ -25,7 +25,7 @@ export default async function AdminAccountsPage() {
       <section className="mx-auto max-w-7xl">
         <header className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-cyan-200">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-gold-200">
               Administration
             </p>
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -37,7 +37,7 @@ export default async function AdminAccountsPage() {
           </div>
           <a
             href="/api/admin/accounts/export"
-            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-cyan-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-200 focus:ring-offset-2 focus:ring-offset-[#08090d]"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-gold-300 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-gold-200 focus:outline-none focus:ring-2 focus:ring-gold-200 focus:ring-offset-2 focus:ring-offset-[#08090d]"
           >
             Download CSV
           </a>

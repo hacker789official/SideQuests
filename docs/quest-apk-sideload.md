@@ -1,19 +1,19 @@
-# SideQuests APK for Meta Quest via SideQuest
+# Nightfall APK for Meta Quest via SideQuest
 
 ## Recommended architecture
 
-The current SideQuests project is a Next.js application with server-rendered pages, `/api/account`, `/api/mangadex`, and remote TMDB/MangaDex/provider requests. The practical packaging route is a **Capacitor Android shell** that opens the deployed HTTPS SideQuests site inside an Android WebView. This produces a normal Android APK that can be installed on a Meta Quest as a 2D app. It does not turn the web UI into an immersive OpenXR/Unity VR experience.
+The current Nightfall project is a Next.js application with server-rendered pages, `/api/account`, `/api/mangadex`, and remote TMDB/MangaDex/provider requests. The practical packaging route is a **Capacitor Android shell** that opens the deployed HTTPS Nightfall site inside an Android WebView. This produces a normal Android APK that can be installed on a Meta Quest as a 2D app. It does not turn the web UI into an immersive OpenXR/Unity VR experience.
 
 Because the current app uses server APIs and dynamic routes, do not assume that a plain static export will preserve the complete application. Deploy the Next.js server first, then configure the Capacitor shell to load that HTTPS URL.
 
 ## Build the APK
 
-From the SideQuests project root, install Capacitor and create the Android platform:
+From the Nightfall project root, install Capacitor and create the Android platform:
 
 ```bash
 npm install @capacitor/core @capacitor/android
 npm install --save-dev @capacitor/cli
-npx cap init "SideQuests" "net.arnavrana.sidequests"
+npx cap init "Nightfall" "net.arnavrana.sidequests"
 npx cap add android
 ```
 
@@ -24,7 +24,7 @@ import type { CapacitorConfig } from "@capacitor/cli"
 
 const config: CapacitorConfig = {
   appId: "net.arnavrana.sidequests",
-  appName: "SideQuests",
+  appName: "Nightfall",
   webDir: "out",
   server: {
     url: "https://YOUR-SIDEQUESTS-DOMAIN.example",
@@ -62,9 +62,9 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 
 ## Online-only behavior
 
-The delivered SideQuests build intentionally has **no offline downloads, offline vault, IndexedDB media cache, or offline reader**. Movies, TV shows, anime, and manga load online through the configured APIs and streaming providers. Watch history, reading progress, and account synchronization are application data features; they do not download or repackage media.
+The delivered Nightfall build intentionally has **no offline downloads, offline vault, IndexedDB media cache, or offline reader**. Movies, TV shows, anime, and manga load online through the configured APIs and streaming providers. Watch history, reading progress, and account synchronization are application data features; they do not download or repackage media.
 
-The APK is therefore an online client. It requires an internet connection and a deployed HTTPS SideQuests server for server-rendered routes and `/api/account` and `/api/mangadex`. Do not attempt to cache or redistribute third-party streams without the necessary rights.
+The APK is therefore an online client. It requires an internet connection and a deployed HTTPS Nightfall server for server-rendered routes and `/api/account` and `/api/mangadex`. Do not attempt to cache or redistribute third-party streams without the necessary rights.
 
 ## References
 

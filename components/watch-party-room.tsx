@@ -157,7 +157,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
     return (
       <main className="container min-h-[70vh] pt-28 text-white">
         <div className="flex items-center gap-3 text-sm text-slate-300">
-          <Loader2 className="size-4 animate-spin text-cyan-200" />
+          <Loader2 className="size-4 animate-spin text-gold-200" />
           Opening your private room…
         </div>
       </main>
@@ -169,7 +169,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
         <p role="alert" className="text-sm text-rose-200">
           {error || "This room could not be found."}
         </p>
-        <Link href="/friends" className="text-sm font-semibold text-cyan-200">
+        <Link href="/friends" className="text-sm font-semibold text-gold-200">
           Return to Friends
         </Link>
       </main>
@@ -180,9 +180,9 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
 
   return (
     <main className="container min-h-[80vh] space-y-6 pb-16 pt-24 text-white">
-      <header className="flex flex-col gap-4 rounded-[2rem] border border-cyan-200/15 bg-[#06111a] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <header className="flex flex-col gap-4 rounded-[2rem] border border-gold-200/15 bg-[#0d0d12] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
         <div>
-          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-cyan-200">
+          <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.25em] text-gold-200">
             <UsersRound className="size-3.5" />
             Private watch party
           </p>
@@ -231,7 +231,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
       )}
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,0.6fr)]">
-        <section className="space-y-4 rounded-2xl border border-white/10 bg-[#080d14]/85 p-5 sm:p-6">
+        <section className="space-y-4 rounded-2xl border border-white/10 bg-[#0d0d12]/85 p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-slate-500">
@@ -253,7 +253,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
                 control the external player.
               </p>
             </div>
-            <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-cyan-200/20 bg-cyan-300/10 text-cyan-100">
+            <div className="grid size-14 shrink-0 place-items-center rounded-2xl border border-gold-200/20 bg-gold-300/10 text-gold-100">
               <Play className="size-6 fill-current" />
             </div>
           </div>
@@ -262,7 +262,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
               <Button
                 onClick={() => void post("ready")}
                 disabled={busy || room.status === "ended"}
-                className="rounded-full bg-cyan-300 font-bold text-slate-950 hover:bg-cyan-200"
+                className="rounded-full bg-gold-300 font-bold text-slate-950 hover:bg-gold-200"
               >
                 I’m ready
               </Button>
@@ -272,7 +272,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
                 onClick={() => void post("start")}
                 disabled={busy || !bothReady || room.status === "ended"}
                 variant="outline"
-                className="rounded-full border-cyan-200/25 text-cyan-100 hover:bg-cyan-300/10"
+                className="rounded-full border-gold-200/25 text-gold-100 hover:bg-gold-300/10"
               >
                 Start 10-second countdown
               </Button>
@@ -307,7 +307,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
             )}
           </div>
           <div className="rounded-xl border border-amber-200/15 bg-amber-300/[0.04] p-3 text-xs leading-5 text-amber-100/80">
-            SideQuests embeds an external provider here. Provider restrictions
+            Nightfall embeds an external provider here. Provider restrictions
             mean remote pause, seek, and playback status cannot be reliably
             synchronized; use the countdown and room chat to stay together.
           </div>
@@ -322,9 +322,9 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
           )}
         </section>
 
-        <section className="flex min-h-[430px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#080d14]/85">
+        <section className="flex min-h-[430px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0d12]/85">
           <header className="flex items-center gap-2 border-b border-white/10 p-4">
-            <MessageCircle className="size-4 text-cyan-200" />
+            <MessageCircle className="size-4 text-gold-200" />
             <div>
               <h2 className="text-sm font-bold">Room chat</h2>
               <p className="text-[10px] text-slate-500">
@@ -344,7 +344,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
                   key={item.id}
                   className={`max-w-[90%] rounded-xl px-3 py-2 text-sm ${
                     item.senderId === currentUserId
-                      ? "self-end border border-cyan-200/15 bg-cyan-300/10"
+                      ? "self-end border border-gold-200/15 bg-gold-300/10"
                       : "self-start border border-white/10 bg-white/[0.04]"
                   }`}
                 >
@@ -369,14 +369,14 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
               onChange={(event) => setMessage(event.target.value)}
               maxLength={500}
               placeholder="Message the room…"
-              className="h-10 min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-cyan-200/50"
+              className="h-10 min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-gold-200/50"
             />
             <Button
               type="submit"
               size="icon"
               aria-label="Send room message"
               disabled={busy || !message.trim()}
-              className="size-10 rounded-xl bg-cyan-300 text-slate-950 hover:bg-cyan-200"
+              className="size-10 rounded-xl bg-gold-300 text-slate-950 hover:bg-gold-200"
             >
               <Send className="size-4" />
             </Button>
@@ -385,7 +385,7 @@ export function WatchPartyRoom({ roomId }: { roomId: string }) {
       </div>
       <Link
         href="/friends"
-        className="inline-flex text-xs font-semibold text-cyan-200 hover:text-cyan-100"
+        className="inline-flex text-xs font-semibold text-gold-200 hover:text-gold-100"
       >
         ← Back to Friends & chat
       </Link>

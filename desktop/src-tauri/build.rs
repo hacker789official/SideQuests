@@ -1,0 +1,20 @@
+fn main() {
+    tauri_build::try_build(
+        tauri_build::Attributes::new().app_manifest(
+            tauri_build::AppManifest::new().commands(&[
+                "check_downloader",
+                "run_download",
+                "get_downloads",
+                "delete_download",
+                "delete_all_downloads",
+                "get_downloads_size",
+                "show_in_folder",
+                "open_path",
+                "file_exists",
+                "pick_folder",
+                "open_external",
+            ]),
+        ),
+    )
+    .unwrap();
+}

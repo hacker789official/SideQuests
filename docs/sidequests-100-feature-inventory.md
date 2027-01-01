@@ -1,6 +1,6 @@
-# SideQuests: 100-feature inventory
+# Nightfall: 100-feature inventory
 
-**Status note:** This is an honest implementation inventory, not a claim that 100 new features have already been built. Items marked **Implemented** are present in the current source, including the MangaYi metadata/search rail, Random SideQuest, Daily Featured Quest, curated collections, local user collections with share links, watched/unwatched episode filters, anime audio preference persistence, HD source preference persistence, player shortcuts, picture-in-picture support, and accessibility preferences. MangaYi reader links open on the original source, while SideQuests does not mirror chapter images. Items marked **Planned** remain future roadmap work.
+**Status note:** This is an honest implementation inventory, not a claim that 100 new features have already been built. Items marked **Implemented** are present in the current source, including the MangaYi metadata/search rail, Random SideQuest, Daily Featured Quest, curated collections, local user collections with share links, watched/unwatched episode filters, anime audio preference persistence, HD source preference persistence, player shortcuts, picture-in-picture support, and accessibility preferences. MangaYi reader links open on the original source, while Nightfall does not mirror chapter images. Items marked **Planned** remain future roadmap work.
 
 | # | Feature or idea | Status |
 |---:|---|---|
@@ -60,7 +60,7 @@
 | 54 | PWA icon and splash assets | Implemented |
 | 55 | Android/Meta Quest Capacitor packaging documentation | Implemented |
 | 56 | Third-party player pop-up/ad-blocker notice | Implemented |
-| 57 | SideQuests disclaimer page | Implemented |
+| 57 | Nightfall disclaimer page | Implemented |
 | 58 | Contact and credits page | Implemented |
 | 59 | Ocean cyan/blue visual theme | Implemented (fixed default) |
 | 60 | Glassmorphism visual theme | Removed from active app |
@@ -129,7 +129,7 @@
 | 119 | Accessible live status feedback for library actions | Implemented |
 | 120 | Fixed Ocean visual palette with theme selector removed | Implemented |
 
-**Theme change:** alternate theme switching has been removed from the active app shell and settings. SideQuests now uses one fixed Ocean/cyan presentation only.
+**Theme change:** alternate theme switching has been removed from the active app shell and settings. Nightfall now uses one fixed Ocean/cyan presentation only.
 
 ## Quest Utilities batch: features 121–140
 | # | Feature or idea | Status |
@@ -161,7 +161,7 @@
 
 A passive request to [MangaYi](https://mangayi.com/) returned HTTP 200 with the title “Mangayi - Read Manga & Manhwa Online for Free.” The static HTML exposed Genres and Authors navigation but no ordinary series or chapter anchors. The catalog appears to be hydrated by the site’s Nuxt client or runtime data. The public [robots.txt](https://mangayi.com/robots.txt) contains an empty `Disallow:` directive and a sitemap reference, but that does not grant permission to republish copyrighted chapter images.
 
-The current safe implementation is a metadata-only MangaYi proxy with latest-release and title-search discovery, source attribution, rate limiting, and links back to the original reader. MangaDex remains the in-site reader. No MangaYi chapter images are mirrored by SideQuests.
+The current safe implementation is a metadata-only MangaYi proxy with latest-release and title-search discovery, source attribution, rate limiting, and links back to the original reader. MangaDex remains the in-site reader. No MangaYi chapter images are mirrored by Nightfall.
 
 ## References
 

@@ -17,6 +17,25 @@ reference-projects/
 *.tsbuildinfo
 .vercel
 
+# Tauri / Rust desktop build artifacts (keep desktop/dist/index.html placeholder)
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+
+# Capacitor / mobile build output and local config
+ios/App/Pods/
+ios/App/build/
+*.xcuserstate
+
+# Local design-preview / scratch artifacts
+/preview-shots/
+*.local.bak
+
 playwright-report/
 test-results/
 blob-report/
+
+# OS / editor noise
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

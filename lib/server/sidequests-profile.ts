@@ -1,7 +1,7 @@
 import { isProfileAvatarId, type ProfileAvatarId } from "@/lib/profile-avatars"
 import { regions } from "@/lib/regions"
 
-export type SideQuestsProfile = {
+export type NightfallProfile = {
   name: string
   countryCode: string
   country: string
@@ -14,7 +14,7 @@ const countryByCode = new Map(
   regions.map((region) => [region.iso_3166_1, region.english_name])
 )
 
-const emptyProfile = (): SideQuestsProfile => ({
+const emptyProfile = (): NightfallProfile => ({
   name: "",
   countryCode: "",
   country: "",
@@ -23,7 +23,7 @@ const emptyProfile = (): SideQuestsProfile => ({
   completedAt: "",
 })
 
-export function readSideQuestsProfile(metadata: unknown): SideQuestsProfile {
+export function readNightfallProfile(metadata: unknown): NightfallProfile {
   if (!metadata || typeof metadata !== "object") return emptyProfile()
   const profile = (metadata as Record<string, unknown>).sidequestsProfile
   if (!profile || typeof profile !== "object" || Array.isArray(profile))
@@ -47,8 +47,8 @@ export function readSideQuestsProfile(metadata: unknown): SideQuestsProfile {
   }
 }
 
-export function isSideQuestsProfileComplete(
-  profile: SideQuestsProfile
+export function isNightfallProfileComplete(
+  profile: NightfallProfile
 ): boolean {
   return Boolean(
     profile.name &&
@@ -60,12 +60,12 @@ export function isSideQuestsProfileComplete(
   )
 }
 
-export function normalizeSideQuestsProfileInput(
+export function normalizeNightfallProfileInput(
   nameInput: unknown,
   countryCodeInput: unknown,
   handleInput: unknown,
   avatarIdInput: unknown
-): Omit<SideQuestsProfile, "completedAt"> | null {
+): Omit<NightfallProfile, "completedAt"> | null {
   if (
     typeof nameInput !== "string" ||
     typeof countryCodeInput !== "string" ||

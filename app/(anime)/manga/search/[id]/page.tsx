@@ -32,7 +32,7 @@ export default async function MangaDexDetail({ params }: MangaDexDetailProps) {
   }
 
   const title = getMangaTitle(manga)
-  const description = manga.attributes.description?.en || Object.values(manga.attributes.description || {})[0] || "Open chapters in the SideQuests in-site reader."
+  const description = manga.attributes.description?.en || Object.values(manga.attributes.description || {})[0] || "Open chapters in the Nightfall in-site reader."
   const totalChapters = manga.attributes.lastChapter ? Number(manga.attributes.lastChapter) || null : null
 
   return (

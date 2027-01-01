@@ -1,5 +1,5 @@
 /**
- * SideQuests Provider Architecture — shared types
+ * Nightfall Provider Architecture — shared types
  * ------------------------------------------------------------------
  * This module defines a small, normalized contract that any content
  * provider (TMDB today; anime/manga/music sources later) can implement.

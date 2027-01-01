@@ -215,8 +215,8 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
   }
 
   return (
-    <section className="mt-8 overflow-hidden rounded-2xl border border-cyan-200/15 bg-slate-950/55 shadow-2xl shadow-cyan-950/20">
-      <div className="flex flex-col gap-4 border-b border-cyan-200/10 bg-cyan-300/[0.035] p-4 md:flex-row md:items-center md:justify-between md:p-5">
+    <section className="mt-8 overflow-hidden rounded-2xl border border-gold-200/15 bg-slate-950/55 shadow-2xl shadow-gold-950/20">
+      <div className="flex flex-col gap-4 border-b border-gold-200/10 bg-gold-300/[0.035] p-4 md:flex-row md:items-center md:justify-between md:p-5">
         <div>
           <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-primary">
             <Radio className="size-3.5" />
@@ -236,7 +236,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex h-9 items-center gap-2 rounded-xl border border-cyan-200/25 bg-cyan-300/10 px-3 text-xs font-bold text-cyan-100">
+          <div className="inline-flex h-9 items-center gap-2 rounded-xl border border-gold-200/25 bg-gold-300/10 px-3 text-xs font-bold text-gold-100">
             <Radio className="size-3.5" />
             External player
           </div>
@@ -250,7 +250,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
                 onChange={(event) =>
                   setSource(event.target.value as AnimeSourceId)
                 }
-                className="bg-transparent text-xs font-bold text-cyan-100 outline-none focus-visible:ring-2 focus-visible:ring-cyan-100"
+                className="bg-transparent text-xs font-bold text-gold-100 outline-none focus-visible:ring-2 focus-visible:ring-gold-100"
               >
                 {ANIME_SOURCES.map((item) => (
                   <option
@@ -309,7 +309,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
                 Embedded playback unavailable
               </p>
               <p className="mt-1 max-w-md text-sm text-zinc-500">
-                This title has no MAL identifier, so SideQuests cannot build its
+                This title has no MAL identifier, so Nightfall cannot build its
                 embedded anime route yet.
               </p>
             </div>
@@ -317,7 +317,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
         )}
       </div>
 
-      <div className="flex flex-col gap-4 border-t border-cyan-200/10 bg-cyan-300/[0.02] p-4 md:p-5">
+      <div className="flex flex-col gap-4 border-t border-gold-200/10 bg-gold-300/[0.02] p-4 md:p-5">
         <div className="grid gap-3 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center">
           <label
             htmlFor="anime-episode"
@@ -329,7 +329,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
             id="anime-episode"
             value={safeEpisode}
             onChange={(event) => changeEpisode(Number(event.target.value))}
-            className="h-11 w-full rounded-xl border border-cyan-200/15 bg-black/40 px-3 text-sm font-semibold text-white outline-none transition focus:border-cyan-200/65 focus-visible:ring-2 focus-visible:ring-cyan-300/35"
+            className="h-11 w-full rounded-xl border border-gold-200/15 bg-black/40 px-3 text-sm font-semibold text-white outline-none transition focus:border-gold-200/65 focus-visible:ring-2 focus-visible:ring-gold-300/35"
           >
             {availableEpisodes.map((episodeNumber) => {
               const progress = episodeProgress[`${animeId}_${episodeNumber}`]
@@ -363,7 +363,7 @@ export const AnimeWatchPlayer: React.FC<AnimeWatchPlayerProps> = ({
               ? `Saved locally at ${selectedProgress.progress}% · ${Math.floor(
                   selectedProgress.activeSeconds / 60
                 )}m watched`
-              : "Start playback and SideQuests will save this episode automatically on this device."}
+              : "Start playback and Nightfall will save this episode automatically on this device."}
           </p>
 
           <div className="flex items-center gap-2">

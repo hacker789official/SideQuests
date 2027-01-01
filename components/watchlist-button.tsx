@@ -13,6 +13,9 @@ interface WatchlistButtonProps {
   title: string
   posterPath: string | null | undefined
   voteAverage?: number
+  /** Quiet pill style for hero/featured surfaces. */
+  quiet?: boolean
+  className?: string
 }
 
 export const WatchlistButton: React.FC<WatchlistButtonProps> = ({
@@ -21,6 +24,8 @@ export const WatchlistButton: React.FC<WatchlistButtonProps> = ({
   title,
   posterPath,
   voteAverage = 0,
+  quiet = false,
+  className,
 }) => {
   const [isInWatchlist, setIsInWatchlist] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(false)
@@ -123,30 +128,53 @@ export const WatchlistButton: React.FC<WatchlistButtonProps> = ({
     }
   }
 
+  if (quiet) {
+    return (
+      <Button
+        type="button"
+        variant="quiet"
+        onClick={handleToggle}
+        disabled={loading}
+        aria-pressed={isInWatchlist}
+        className={cn("min-w-0 gap-2 px-5", className)}
+      >
+        {loading ? (
+          <Loader2 className="size-[18px] animate-spin" />
+        ) : isInWatchlist ? (
+          <Check className="size-[18px] text-gold" />
+        ) : (
+          <Bookmark className="size-[18px]" />
+        )}
+        <span>{isInWatchlist ? "Saved" : "Save"}</span>
+      </Button>
+    )
+  }
+
   return (
     <Button
       variant={isInWatchlist ? "secondary" : "outline"}
       onClick={handleToggle}
       disabled={loading}
       className={cn(
-        "group relative flex items-center gap-2 transition-all duration-300 min-w-[150px] font-medium rounded-full",
+        "group relative flex min-w-[150px] items-center gap-2 rounded-full font-medium transition-all duration-300",
         isInWatchlist
-          ? "border-green-500/40 bg-green-500/10 text-green-400 hover:bg-destructive/20 hover:text-destructive hover:border-destructive"
-          : "hover:border-primary hover:bg-primary/10 hover:text-primary"
+          ? "border-[var(--nf-gold-line)] bg-[var(--nf-gold-soft)] text-gold hover:border-[hsl(var(--destructive))]/50 hover:bg-[hsl(var(--destructive))]/10 hover:text-[hsl(var(--destructive))]"
+          : "hover:border-[var(--nf-gold-line)] hover:bg-[var(--nf-gold-soft)] hover:text-gold",
+        className
       )}
     >
       {loading ? (
         <Loader2 className="size-4 animate-spin" />
       ) : isInWatchlist ? (
         <>
-          <Check className="size-4 transition-transform group-hover:scale-0 duration-200 group-hover:hidden" />
-          <Bookmark className="size-4 hidden group-hover:block text-destructive" />
+          <Check className="size-4 transition-transform duration-200 group-hover:scale-0 group-hover:hidden" />
+          <Bookmark className="hidden size-4 text-[hsl(var(--destructive))] group-hover:block" />
           <span className="group-hover:hidden">In Watchlist</span>
           <span className="hidden group-hover:inline">Remove</span>
         </>
       ) : (
         <>
-          <Bookmark className="size-4 transition-transform group-hover:scale-110 duration-200" />
+          <Bookmark className="size-4 transition-transform duration-200 group-hover:scale-110" />
           <span>Add to Watchlist</span>
         </>
       )}

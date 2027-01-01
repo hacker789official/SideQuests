@@ -29,7 +29,7 @@ export function RandomSideQuestButton() {
   return (
     <Button type="button" onClick={chooseSideQuest} variant="outline" className="rounded-full border-primary/50 text-primary hover:bg-primary/10">
       <Shuffle className="mr-2 size-4" />
-      Random SideQuest
+      Random pick
     </Button>
   )
 }

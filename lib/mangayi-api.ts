@@ -22,7 +22,7 @@ export async function searchMangaYi(query: string, page = 1): Promise<MangaYiRes
     headers: {
       Accept: "application/json",
       "Content-Type": "application/json",
-      "User-Agent": "SideQuests-public-catalog/1.0",
+      "User-Agent": "Nightfall-public-catalog/1.0",
     },
     body: JSON.stringify({ s: query.trim().toLowerCase().slice(0, 80), p: page }),
     next: { revalidate: 3600 },

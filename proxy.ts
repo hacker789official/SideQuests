@@ -103,7 +103,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
     !isApiRoute &&
     !isClerkProxyRoute
   ) {
-    return new NextResponse("SideQuests authentication is not configured.", {
+    return new NextResponse("Nightfall authentication is not configured.", {
       status: 503,
       headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
     })

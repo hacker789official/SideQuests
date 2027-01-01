@@ -285,7 +285,7 @@ export const SyncStatus = () => {
   }
 
   return (
-    <div className="space-y-4 rounded-2xl border border-cyan-200/15 bg-slate-950/65 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.25)] backdrop-blur-md">
+    <div className="space-y-4 rounded-2xl border border-gold-200/15 bg-slate-950/65 p-3 shadow-[0_12px_32px_rgba(0,0,0,0.25)] backdrop-blur-md">
       <div className="flex items-center justify-between border-b border-white/5 pb-3">
         <div className="flex items-center gap-2">
           <UserCircle2 className="size-4 text-primary" />
@@ -378,14 +378,14 @@ export const SyncStatus = () => {
       )}
 
       {user && (
-        <div className="rounded-lg border border-cyan-200/10 bg-cyan-950/20 p-3 text-[11px] text-cyan-100/80">
+        <div className="rounded-lg border border-gold-200/10 bg-gold-950/20 p-3 text-[11px] text-gold-100/80">
           Your watchlist and history sync to your signed-in profile across
           devices.
         </div>
       )}
 
       <Dialog open={addProfileOpen} onOpenChange={setAddProfileOpen}>
-        <DialogContent className="max-w-md border-cyan-200/20 bg-slate-950 text-white">
+        <DialogContent className="max-w-md border-gold-200/20 bg-slate-950 text-white">
           <DialogHeader className="text-left">
             <DialogTitle className="text-xl font-black">
               New profile
@@ -401,7 +401,7 @@ export const SyncStatus = () => {
               maxLength={32}
               autoFocus
               placeholder="Profile name"
-              className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm text-white outline-none focus:border-cyan-200/60"
+              className="h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3 text-sm text-white outline-none focus:border-gold-200/60"
             />
             <div className="grid grid-cols-3 gap-2">
               {PROFILE_CHARACTER_AVATARS.map((avatar) => (
@@ -412,8 +412,8 @@ export const SyncStatus = () => {
                   aria-pressed={newProfileAvatar === avatar.id}
                   className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition ${
                     newProfileAvatar === avatar.id
-                      ? "border-cyan-200/70 bg-cyan-300/10 text-cyan-100"
-                      : "border-white/10 bg-white/[0.025] text-slate-300 hover:border-cyan-200/35"
+                      ? "border-gold-200/70 bg-gold-300/10 text-gold-100"
+                      : "border-white/10 bg-white/[0.025] text-slate-300 hover:border-gold-200/35"
                   }`}
                 >
                   <ProfileAvatar
@@ -430,7 +430,7 @@ export const SyncStatus = () => {
             <Button
               onClick={() => void handleCreateProfile()}
               disabled={syncing || !newProfileName.trim()}
-              className="w-full rounded-xl bg-cyan-300 font-bold text-slate-950 hover:bg-cyan-200"
+              className="w-full rounded-xl bg-gold-300 font-bold text-slate-950 hover:bg-gold-200"
             >
               {syncing ? (
                 <Loader2 className="mr-2 size-4 animate-spin" />

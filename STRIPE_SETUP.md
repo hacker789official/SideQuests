@@ -1,4 +1,4 @@
-# SideQuests Stripe setup
+# Nightfall Stripe setup
 
 Checkout is deliberately unavailable until all server-side settings below are present. The app accepts only the fixed `monthly` and `yearly` plan keys; it never accepts an amount or Stripe Price ID from the browser.
 

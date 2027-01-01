@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Membership",
-  description: "Support SideQuests with an optional membership.",
+  description: "Support Nightfall with an optional membership.",
 }
 
 type Props = { searchParams: Promise<{ checkout?: string }> }

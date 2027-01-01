@@ -1,5 +1,5 @@
 {
-  "name": "sidequests",
+  "name": "nightfall",
   "version": "2.0.0",
   "private": true,
   "author": {
@@ -9,10 +9,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
+    "lint": "eslint app components hooks lib tmdb anilist --ext .ts,.tsx",
+    "lint:fix": "eslint app components hooks lib tmdb anilist --ext .ts,.tsx --fix",
     "preview": "next build && next start",
     "typecheck": "tsc --noEmit",
+    "ai:example": "node --env-file=.env.local index.ts",
     "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
     "test:e2e": "playwright test"
@@ -38,7 +39,9 @@
     "@radix-ui/react-tabs": "^1.1.0",
     "@radix-ui/react-toast": "^1.2.1",
     "@radix-ui/react-tooltip": "^1.1.2",
+    "@tauri-apps/api": "^2.13.0",
     "@vercel/analytics": "^1.6.0",
+    "ai": "^7.1.23",
     "class-variance-authority": "^0.7.0",
     "clsx": "^1.2.1",
     "cmdk": "^1.0.0",

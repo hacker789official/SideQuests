@@ -65,15 +65,15 @@ export function QuestUtilities({ totalItems, filter, sort, query, onResetControl
     announce("Preference saved on this device.")
   }
   const copyStats = async () => {
-    const text = `SideQuests library: ${totalItems} saved titles · ${filter} filter · ${sort} sort${query ? ` · search: ${query}` : ""}`
+    const text = `Nightfall library: ${totalItems} saved titles · ${filter} filter · ${sort} sort${query ? ` · search: ${query}` : ""}`
     await navigator.clipboard?.writeText(text)
     announce("Library summary copied.")
   }
   const shareStats = async () => {
-    const text = `My SideQuests library has ${totalItems} saved titles.`
+    const text = `My Nightfall library has ${totalItems} saved titles.`
     const shareApi = (navigator as Navigator & { share?: (data: ShareData) => Promise<void> }).share
     if (typeof shareApi === "function") {
-      await shareApi({ title: "My SideQuests library", text })
+      await shareApi({ title: "My Nightfall library", text })
       announce("Share sheet opened.")
     } else {
       await navigator.clipboard?.writeText(text)
@@ -98,7 +98,7 @@ export function QuestUtilities({ totalItems, filter, sort, query, onResetControl
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-border/50 bg-background/25 p-3 sm:col-span-2 lg:col-span-2">
           <div className="flex items-center justify-between"><p className="flex items-center gap-2 text-xs font-bold"><Target className="size-4 text-primary" />Weekly quest goal</p><span className="text-xs font-black text-primary">{totalItems}/{preferences.goal}</span></div>
-          <input aria-label="Weekly quest goal" type="range" min="1" max="25" value={preferences.goal} onChange={(event) => update({ goal: Number(event.target.value) })} className="mt-3 w-full accent-cyan-400" />
+          <input aria-label="Weekly quest goal" type="range" min="1" max="25" value={preferences.goal} onChange={(event) => update({ goal: Number(event.target.value) })} className="mt-3 w-full accent-gold-400" />
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} /></div>
         </div>
         <Button type="button" variant="outline" className="h-auto min-h-16 justify-start rounded-xl text-left text-xs" onClick={copyStats}><Clipboard className="mr-2 size-4 text-primary" />Copy library summary</Button>
@@ -108,10 +108,10 @@ export function QuestUtilities({ totalItems, filter, sort, query, onResetControl
         <Button type="button" variant="ghost" className="justify-start rounded-xl text-xs" onClick={onClearSearch}><Sparkles className="mr-2 size-3.5" />Clear search instantly</Button>
         <Button type="button" variant="ghost" className="justify-start rounded-xl text-xs" onClick={onResetControls}><RotateCcw className="mr-2 size-3.5" />Reset filters and sort</Button>
         <Button type="button" variant="ghost" className="justify-start rounded-xl text-xs" onClick={() => setTimerRunning((value) => !value)}><Timer className="mr-2 size-3.5" />{timerRunning ? "Pause focus timer" : "Start focus timer"} {sessionSeconds > 0 ? `· ${Math.floor(sessionSeconds / 60)}m` : ""}</Button>
-        <label className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"><Input type="checkbox" checked={preferences.hideSpoilers} onChange={(event) => update({ hideSpoilers: event.target.checked })} className="size-3.5 accent-cyan-400" />Hide spoiler labels</label>
-        <label className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"><Input type="checkbox" checked={preferences.reduceMotion} onChange={(event) => update({ reduceMotion: event.target.checked })} className="size-3.5 accent-cyan-400" />Reduce utility motion</label>
-        <label className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"><Input type="checkbox" checked={preferences.rememberTab} onChange={(event) => update({ rememberTab: event.target.checked })} className="size-3.5 accent-cyan-400" />Remember library tab</label>
-        <label className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"><Input type="checkbox" checked={preferences.showStats} onChange={(event) => update({ showStats: event.target.checked })} className="size-3.5 accent-cyan-400" />Show library stats</label>
+        <label className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"><Input type="checkbox" checked={preferences.hideSpoilers} onChange={(event) => update({ hideSpoilers: event.target.checked })} className="size-3.5 accent-gold-400" />Hide spoiler labels</label>
+        <label className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"><Input type="checkbox" checked={preferences.reduceMotion} onChange={(event) => update({ reduceMotion: event.target.checked })} className="size-3.5 accent-gold-400" />Reduce utility motion</label>
+        <label className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"><Input type="checkbox" checked={preferences.rememberTab} onChange={(event) => update({ rememberTab: event.target.checked })} className="size-3.5 accent-gold-400" />Remember library tab</label>
+        <label className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs"><Input type="checkbox" checked={preferences.showStats} onChange={(event) => update({ showStats: event.target.checked })} className="size-3.5 accent-gold-400" />Show library stats</label>
         <Button type="button" variant="ghost" className="justify-start rounded-xl text-xs text-muted-foreground" onClick={resetPreferences}>Reset utility preferences</Button>
       </div>
       <p className="text-[11px] text-muted-foreground">Preferences stay in this browser only. No offline downloads or background tracking are used.</p>

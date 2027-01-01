@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
 import {
   ChevronRight,
+  Download,
   ExternalLink,
   Film,
   HelpCircle,
@@ -45,6 +46,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { AutoPlayHandler } from "@/components/auto-play-handler"
+import { DownloadModal } from "@/components/downloads/download-modal"
 import { PlayerErrorFallback } from "@/components/player-error-fallback"
 import {
   PlayerGuidedTour,
@@ -97,6 +99,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
   const [iframeLoading, setIframeLoading] = useState<boolean>(true)
   const [showTutorial, setShowTutorial] = useState<boolean>(false)
   const [copiedLink, setCopiedLink] = useState<boolean>(false)
+  const [showDownload, setShowDownload] = useState<boolean>(false)
   const [isOffline, setIsOffline] = useState<boolean>(
     typeof navigator !== "undefined" ? !navigator.onLine : false
   )
@@ -578,25 +581,36 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <DialogTrigger
               className={cn(
-                buttonVariants({ variant: "outline" }),
-                "group relative mr-2 flex min-w-[120px] items-center gap-2 rounded-full font-medium transition-all duration-300 hover:border-primary hover:bg-primary/10 hover:text-primary"
+                buttonVariants({ variant: "default", size: "lg" }),
+                "group relative mr-2 min-w-[150px] gap-2.5 rounded-full font-extrabold shadow-gold transition-all duration-300 hover:-translate-y-0.5"
               )}
               ref={dialogTriggerRef}
               onClick={() => setOpen(true)}
             >
-              <Play className="group-hover:scale-110 size-4 transition-transform duration-200" />
-              <span>Stream</span>
+              <Play className="size-5 fill-current transition-transform duration-200 group-hover:scale-110" />
+              <span>Play</span>
             </DialogTrigger>
             <button
               type="button"
               onClick={openWatchTogether}
               className={cn(
                 buttonVariants({ variant: "outline" }),
-                "group flex min-w-[150px] items-center gap-2 rounded-full border-cyan-200/25 font-medium text-cyan-100 transition hover:border-cyan-200/55 hover:bg-cyan-300/10"
+                "group flex min-w-[150px] items-center gap-2 rounded-full border-gold-200/25 font-medium text-gold-100 transition hover:border-gold-200/55 hover:bg-gold-300/10"
               )}
             >
               <UsersRound className="size-4" />
               <span>Watch together</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowDownload(true)}
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "group flex min-w-[120px] items-center gap-2 rounded-full border-gold-300/25 font-medium text-gold-100 transition hover:border-gold-300/60 hover:bg-gold-300/10"
+              )}
+            >
+              <Download className="size-4" />
+              <span>Download</span>
             </button>
           </div>
         )}
@@ -614,7 +628,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
               }
             }}
             className={cn(
-              "flex max-h-[96vh] w-full max-w-[1380px] shrink-0 flex-col overflow-hidden rounded-2xl border-white/10 bg-[#08080a] p-0 text-zinc-100 shadow-2xl shadow-black/70 md:max-h-[94vh]",
+              "nf-player-dialog flex max-h-[96dvh] w-[calc(100%-0.75rem)] max-w-[1380px] shrink-0 flex-col overflow-y-auto overflow-x-hidden rounded-sheet border border-[var(--nf-line)] bg-[var(--nf-bg)] p-0 text-nf-text shadow-sheet md:max-h-[94dvh] md:w-full",
               isTv ? "md:max-w-[1380px]" : "md:max-w-[1180px]"
             )}
           >
@@ -623,10 +637,10 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
               Stream player for selected movie or TV show.
             </DialogDescription>
 
-            <div className="relative flex items-center justify-between border-b border-white/[0.08] bg-gradient-to-r from-[#121216] via-[#0b0b0e] to-[#160b0d] px-4 py-3.5 pr-12 sm:px-6">
-              <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-red-500/60 to-transparent" />
+            <div className="relative flex items-center justify-between border-b border-white/[0.08] bg-gradient-to-r from-[#121216] via-[#0b0b0e] to-[#14141b] px-4 py-3.5 pr-12 sm:px-6">
+              <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold-/60 to-transparent" />
               <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                <div className="hidden size-10 shrink-0 place-items-center rounded-xl border border-red-400/20 bg-red-500/10 text-red-400 shadow-[0_0_24px_rgba(239,68,68,0.12)] sm:grid">
+                <div className="hidden size-10 shrink-0 place-items-center rounded-xl border border-gold-/20 bg-gold-/10 text-gold- shadow-[0_0_24px_rgba(239,68,68,0.12)] sm:grid">
                   {isTv ? (
                     <Tv className="size-5" />
                   ) : (
@@ -634,9 +648,9 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="mb-0.5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-red-400/80">
+                  <div className="mb-0.5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-gold-/80">
                     <span>Player selected</span>
-                    <span className="size-1 rounded-full bg-red-400" />
+                    <span className="size-1 rounded-full bg-gold-" />
                     <span className="text-zinc-500">
                       {selectedSource.label}
                     </span>
@@ -660,15 +674,25 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                 </div>
               </div>
 
-              <button
-                data-tour="guide-button"
-                onClick={() => setShowTutorial(true)}
-                className="group flex shrink-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-zinc-300 transition-all hover:border-red-400/30 hover:bg-red-500/10 hover:text-white active:scale-[0.98]"
-                title="Open Player Guide & Tips"
-              >
-                <HelpCircle className="group-hover:rotate-12 size-4 text-red-400 transition-transform" />
-                <span className="hidden sm:inline">Player guide</span>
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  onClick={() => setShowDownload(true)}
+                  className="group flex items-center gap-2 rounded-xl border border-gold-400/25 bg-gold-400/10 px-3 py-2 text-xs font-bold text-gold-100 transition-all hover:border-gold-300/60 hover:bg-gold-400/20 hover:text-white active:scale-[0.98]"
+                  title="Download this stream"
+                >
+                  <Download className="size-4 text-gold-300" />
+                  <span className="hidden sm:inline">Download</span>
+                </button>
+                <button
+                  data-tour="guide-button"
+                  onClick={() => setShowTutorial(true)}
+                  className="group flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs font-semibold text-zinc-300 transition-all hover:border-gold-/30 hover:bg-gold-/10 hover:text-white active:scale-[0.98]"
+                  title="Open Player Guide & Tips"
+                >
+                  <HelpCircle className="group-hover:rotate-12 size-4 text-gold- transition-transform" />
+                  <span className="hidden sm:inline">Player guide</span>
+                </button>
+              </div>
             </div>
 
             <div
@@ -678,8 +702,8 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
               )}
             >
               <div className="flex min-h-0 flex-1 flex-col">
-                <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.08] bg-black">
-                  <div className="pointer-events-none absolute inset-0 z-[5] bg-[radial-gradient(circle_at_50%_0%,rgba(239,68,68,0.14),transparent_36%)]" />
+                <div className="nf-player-stage relative aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-[var(--nf-line)] bg-black">
+                  <div className="pointer-events-none absolute inset-0 z-[5] bg-[radial-gradient(circle_at_50%_0%,rgba(214,174,58,0.08),transparent_42%)]" />
 
                   {!iframeError && !isOffline && (
                     <div className="pointer-events-none absolute inset-x-0 top-0 z-[6] flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent px-4 pb-8 pt-4 sm:px-5">
@@ -704,9 +728,9 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
 
                   {iframeLoading && !iframeError && !isOffline && (
                     <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-[#050507]">
-                      <div className="relative grid size-16 place-items-center rounded-2xl border border-red-400/20 bg-red-500/10 shadow-[0_0_50px_rgba(239,68,68,0.14)]">
-                        <div className="absolute inset-0 animate-ping rounded-2xl border border-red-400/20" />
-                        <Sparkles className="size-6 text-red-400" />
+                      <div className="relative grid size-16 place-items-center rounded-2xl border border-gold-/20 bg-gold-/10 shadow-[0_0_50px_rgba(239,68,68,0.14)]">
+                        <div className="absolute inset-0 animate-ping rounded-2xl border border-gold-/20" />
+                        <Sparkles className="size-6 text-gold-" />
                       </div>
                       <div className="text-center">
                         <p className="text-xs font-bold uppercase tracking-[0.22em] text-white">
@@ -787,7 +811,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                           handleSourceChange(value as PlayerSourceId)
                         }
                       >
-                        <SelectTrigger className="h-12 w-full rounded-xl border-white/[0.12] bg-[#121216] px-3 text-left text-sm font-semibold text-white focus:border-cyan-300 focus:ring-cyan-300">
+                        <SelectTrigger className="h-12 w-full rounded-xl border-white/[0.12] bg-[#121216] px-3 text-left text-sm font-semibold text-white focus:border-gold-300 focus:ring-gold-300">
                           <SelectValue placeholder="Select a server" />
                         </SelectTrigger>
                         <SelectContent className="border-white/10 bg-[#101014] text-zinc-100">
@@ -795,7 +819,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                             <SelectItem
                               key={source.id}
                               value={source.id}
-                              className="py-3 focus:bg-cyan-400/10 focus:text-white"
+                              className="py-3 focus:bg-gold-400/10 focus:text-white"
                             >
                               <span className="mr-2" aria-hidden="true">
                                 {source.flag}
@@ -817,7 +841,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                       </button>
                       <button
                         onClick={openPlayer}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-red-500 px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-red-950/30 transition-all hover:bg-red-400 active:scale-[0.98] sm:flex-none"
+                        className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gold- px-3 py-2.5 text-xs font-bold text-white shadow-lg shadow-gold-/30 transition-all hover:bg-gold- active:scale-[0.98] sm:flex-none"
                       >
                         <ExternalLink className="size-3.5" />
                         Open player
@@ -846,7 +870,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                                 handleSeasonChange(parseInt(val, 10))
                               }
                             >
-                              <SelectTrigger className="h-10 border-white/10 bg-white/[0.04] text-zinc-200 focus:border-red-500 focus:ring-red-500">
+                              <SelectTrigger className="h-10 border-white/10 bg-white/[0.04] text-zinc-200 focus:border-gold- focus:ring-gold-">
                                 <SelectValue placeholder="Select season" />
                               </SelectTrigger>
                               <SelectContent className="border-white/10 bg-zinc-950 text-zinc-200">
@@ -876,7 +900,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                               {episode < episodeCount && (
                                 <button
                                   onClick={handleNextEpisode}
-                                  className="flex items-center gap-0.5 text-xs font-semibold text-red-400 transition hover:text-red-300"
+                                  className="flex items-center gap-0.5 text-xs font-semibold text-gold- transition hover:text-gold-"
                                 >
                                   Next episode{" "}
                                   <ChevronRight className="size-3.5" />
@@ -891,7 +915,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                                   className={cn(
                                     "min-w-[52px] shrink-0 rounded-lg border px-3 py-2 text-xs font-semibold transition-all active:scale-[0.97]",
                                     episode === ep
-                                      ? "border-red-400 bg-red-500 text-white shadow-lg shadow-red-950/30"
+                                      ? "border-gold- bg-gold- text-white shadow-lg shadow-gold-/30"
                                       : "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
                                   )}
                                 >
@@ -928,7 +952,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                             handleSeasonChange(parseInt(val, 10))
                           }
                         >
-                          <SelectTrigger className="h-10 border-white/10 bg-white/[0.04] text-zinc-200 focus:border-red-500 focus:ring-red-500">
+                          <SelectTrigger className="h-10 border-white/10 bg-white/[0.04] text-zinc-200 focus:border-gold- focus:ring-gold-">
                             <SelectValue placeholder="Select season" />
                           </SelectTrigger>
                           <SelectContent className="border-white/10 bg-zinc-950 text-zinc-200">
@@ -958,7 +982,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                           {episode < episodeCount && (
                             <button
                               onClick={handleNextEpisode}
-                              className="flex items-center gap-0.5 text-xs font-semibold text-red-400 transition hover:text-red-300"
+                              className="flex items-center gap-0.5 text-xs font-semibold text-gold- transition hover:text-gold-"
                             >
                               Next Episode <ChevronRight className="size-3.5" />
                             </button>
@@ -973,7 +997,7 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
                                 className={cn(
                                   "rounded-lg border py-2.5 text-center text-xs font-semibold transition-all active:scale-[0.97]",
                                   episode === ep
-                                    ? "border-red-400 bg-red-500 text-white shadow-lg shadow-red-950/30"
+                                    ? "border-gold- bg-gold- text-white shadow-lg shadow-gold-/30"
                                     : "border-white/10 bg-white/[0.04] text-zinc-400 hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
                                 )}
                               >
@@ -998,6 +1022,20 @@ export const MediaWatchDialog: React.FC<MediaWatchDialogProps> = ({
         open={showTutorial}
         onClose={() => setShowTutorial(false)}
         isTv={isTv}
+      />
+
+      <DownloadModal
+        open={showDownload}
+        onOpenChange={setShowDownload}
+        mediaName={
+          mediaInfo?.title ||
+          `${isTv ? "TV" : "Movie"} #${tmdbid}${isTv ? ` S${season}E${episode}` : ""}`
+        }
+        sourceUrl={playerUrl}
+        tmdbId={tmdbid}
+        mediaType={isTv ? "tv" : "movie"}
+        season={isTv ? season : null}
+        episode={isTv ? episode : null}
       />
     </>
   )

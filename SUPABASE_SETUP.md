@@ -1,6 +1,6 @@
-# Supabase storage setup for SideQuests
+# Supabase storage setup for Nightfall
 
-SideQuests keeps its existing username/PIN authentication and HTTP-only `sidequests_session` cookie. The Supabase integration uses a server-only backend credential and verifies that cookie before profile reads or writes. It does not use Supabase Auth, and the service credential must never use a `NEXT_PUBLIC_` variable prefix.
+Nightfall keeps its existing username/PIN authentication and HTTP-only `sidequests_session` cookie. The Supabase integration uses a server-only backend credential and verifies that cookie before profile reads or writes. It does not use Supabase Auth, and the service credential must never use a `NEXT_PUBLIC_` variable prefix.
 
 ## Configure the database
 
@@ -17,6 +17,6 @@ The public URL/anon or publishable key is not needed by this server-only adapter
 
 ## Existing data and profiles
 
-The account store and session records are persisted as the existing server-side `sidequests:account-store:v1` document. On the first successful profile-list request, SideQuests creates a `Main` profile and copies that account's existing watch data into it. Each profile has its own watchlist, history, and progress payload. Profile list, selection, CRUD, and sync requests derive the account from the existing cookie and reject unauthenticated callers. Profile names are limited to 32 characters, and an account may have up to five profiles.
+The account store and session records are persisted as the existing server-side `sidequests:account-store:v1` document. On the first successful profile-list request, Nightfall creates a `Main` profile and copies that account's existing watch data into it. Each profile has its own watchlist, history, and progress payload. Profile list, selection, CRUD, and sync requests derive the account from the existing cookie and reject unauthenticated callers. Profile names are limited to 32 characters, and an account may have up to five profiles.
 
 Older browser-only data remains in the current browser and is not automatically uploaded just because the user signs in. The existing explicit sync/link flow should be used to upload it; only a successful API response confirms server storage. If Supabase environment values or the SQL migration have not been configured, profile sync is unavailable and local watch data remains in the browser.
