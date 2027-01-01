@@ -187,7 +187,13 @@ jobs:
         working-directory: desktop
         env:
           NIGHTFALL_APP_URL: ${{ vars.NIGHTFALL_APP_URL }}
-        run: npx tauri build
+        run: |
+          if [ "${{ matrix.platform.name }}" = "Windows" ]; then
+            # Single setup launcher like Alfred (NSIS setup EXE only, no MSI)
+            npx tauri build --bundles nsis
+          else
+            npx tauri build
+          fi
 
       - name: Build Tauri app (macOS universal)
         if: matrix.platform.name == 'macOS'
@@ -204,7 +210,6 @@ jobs:
           if-no-files-found: warn
           path: |
             desktop/src-tauri/target/release/bundle/nsis/*-setup.exe
-            desktop/src-tauri/target/release/bundle/msi/*.msi
 
       - name: Upload macOS disk image
         if: matrix.platform.name == 'macOS'
@@ -247,6 +252,13 @@ jobs:
 
       - name: List release assets
         run: find release-assets -type f -exec ls -lh {} \;
+
+      - name: Name Windows setup like Alfred
+        run: |
+          for f in release-assets/*-setup.exe; do
+            [ -f "$f" ] || continue
+            mv -v "$f" "release-assets/Nightfall-Setup-windows-x64.exe"
+          done
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
