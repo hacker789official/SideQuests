@@ -115,6 +115,8 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: |
+          # gradlew may be committed with CRLF endings ("/bin/sh\r: bad interpreter")
+          sed -i 's/\r$//' ./gradlew
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
 
