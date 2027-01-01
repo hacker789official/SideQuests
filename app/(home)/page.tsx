@@ -61,6 +61,32 @@ export default async function Home() {
     })),
   ].slice(0, 6)
 
+  // If the movie/TV catalog is unreachable (e.g. blocked network or missing
+  // key), keep the hero alive with AniList artwork instead of an empty panel.
+  const stripHtml = (html?: string | null) =>
+    (html || "")
+      .replace(/<br\s*\/?>/gi, " ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&[a-z#0-9]+;/gi, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+
+  const heroTitles: FeaturedTitle[] = featured.length
+    ? featured
+    : anime.slice(0, 5).map((media) => ({
+        id: media.id,
+        mediaType: "anime" as const,
+        title: media.title.english || media.title.romaji || "Untitled",
+        overview: stripHtml(media.description).slice(0, 220),
+        year: media.startDate?.year ? String(media.startDate.year) : null,
+        rating: media.averageScore ? media.averageScore / 10 : null,
+        backdrop:
+          media.bannerImage ||
+          media.coverImage?.extraLarge ||
+          media.coverImage?.large ||
+          null,
+      }))
+
   const trending = [
     ...movies.slice(0, 12).map((item) => ({ ...item, media_type: "movie" as const })),
     ...tvShows.slice(0, 12).map((item) => ({ ...item, media_type: "tv" as const })),
@@ -70,8 +96,8 @@ export default async function Home() {
     <main className="nf-home">
       {/* 1 — Featured title */}
       <div className="px-[var(--nf-gutter)] pt-4 sm:pt-6">
-        {featured.length > 0 ? (
-          <FeaturedHero titles={featured} />
+        {heroTitles.length > 0 ? (
+          <FeaturedHero titles={heroTitles} />
         ) : (
           <section className="sq-stage sq-stage--empty" aria-label="Featured titles">
             <div className="sq-stage__empty-copy">

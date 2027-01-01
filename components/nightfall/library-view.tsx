@@ -287,7 +287,7 @@ export function LibraryView() {
         <div
           role="tablist"
           aria-label="Library sections"
-          className="nf-no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full border border-[var(--nf-line)] bg-[var(--nf-surface)] p-1"
+          className="grid w-full grid-cols-4 gap-1 rounded-full border border-[var(--nf-line)] bg-[var(--nf-surface)] p-1 sm:flex sm:w-auto sm:max-w-full sm:overflow-x-auto"
         >
           {TABS.map((tabDef) => {
             const Icon = tabDef.icon
@@ -300,17 +300,17 @@ export function LibraryView() {
                 type="button"
                 onClick={() => setTab(tabDef.key)}
                 className={cn(
-                  "flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[13px] font-extrabold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold",
+                  "flex min-h-11 min-w-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1 text-[11px] font-extrabold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:shrink-0 sm:gap-2 sm:px-4 sm:text-[13px] [&>svg]:hidden sm:[&>svg]:block",
                   active
                     ? "bg-gold text-gold-ink shadow-[0_8px_22px_-10px_rgba(214,174,58,0.7)]"
                     : "text-nf-muted hover:bg-white/[0.05] hover:text-nf-text"
                 )}
               >
-                <Icon className="size-4" />
-                {tabDef.label}
+                <Icon className="size-4 shrink-0" />
+                <span className="truncate">{tabDef.label}</span>
                 <span
                   className={cn(
-                    "grid min-w-5 place-items-center rounded-full px-1.5 text-[10px] font-extrabold tabular-nums",
+                    "grid min-w-4 shrink-0 place-items-center rounded-full px-1 text-[9px] font-extrabold tabular-nums sm:min-w-5 sm:px-1.5 sm:text-[10px]",
                     active ? "bg-gold-ink/15 text-gold-ink" : "bg-white/[0.07] text-nf-muted"
                   )}
                 >

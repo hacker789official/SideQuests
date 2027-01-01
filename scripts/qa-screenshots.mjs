@@ -98,8 +98,26 @@ const ROUTES = [
   { name: "replay", path: "/wrapped" },
   { name: "search", path: "/search?q=hero" },
   { name: "anime-detail", path: `/anime/${anime[0].id}` },
-  { name: "preview", path: "/design-preview" },
 ]
+
+// Wait for the dev/prod server to accept requests before launching.
+async function waitForServer() {
+  const deadline = Date.now() + 240_000
+  while (Date.now() < deadline) {
+    try {
+      const res = await fetch(BASE + "/library", { signal: AbortSignal.timeout(8000) })
+      if (res.ok || res.status === 503) return true
+    } catch {
+      await new Promise((r) => setTimeout(r, 2500))
+    }
+  }
+  return false
+}
+const up = await waitForServer()
+if (!up) {
+  console.error("Server did not become ready at", BASE)
+  process.exit(1)
+}
 
 const browser = await chromium.launch({ headless: true })
 const report = { base: BASE, shots: [], errors: {} }

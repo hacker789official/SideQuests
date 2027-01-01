@@ -2,7 +2,10 @@
 
 import { getTmdbApiKey, getTmdbReadToken } from "@/lib/security/config"
 
-const baseUrl: string = "https://api.themoviedb.org/3"
+// Override only for local/offline QA (e.g. pointing at an unreachable local
+// port so blocked-network TMDB calls fail fast). Defaults to the official API.
+const baseUrl: string =
+  process.env.TMDB_API_BASE?.replace(/\/$/, "") || "https://api.themoviedb.org/3"
 
 const defaultHeaders: Record<string, string> = {
   "Content-Type": "application/json",

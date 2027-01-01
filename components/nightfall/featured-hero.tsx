@@ -5,6 +5,7 @@ import Link from "next/link"
 import {
   ChevronLeft,
   ChevronRight,
+  Info,
   Pause,
   Play,
   Star,
@@ -16,7 +17,7 @@ import { WatchlistButton } from "@/components/watchlist-button"
 
 export type FeaturedTitle = {
   id: number
-  mediaType: "movie" | "tv"
+  mediaType: "movie" | "tv" | "anime"
   title: string
   overview?: string | null
   year?: string | null
@@ -62,7 +63,11 @@ export function FeaturedHero({ titles }: { titles: FeaturedTitle[] }) {
   if (!active) return null
 
   const go = (next: number) => setIndex((next + count) % count)
-  const playHref = `/${active.mediaType}/${active.id}?play=true`
+  const playHref =
+    active.mediaType === "anime"
+      ? `/anime/${active.id}`
+      : `/${active.mediaType}/${active.id}?play=true`
+  const detailHref = `/${active.mediaType}/${active.id}`
 
   return (
     <div>
@@ -137,15 +142,26 @@ export function FeaturedHero({ titles }: { titles: FeaturedTitle[] }) {
             <Play className="size-5 fill-current" />
             Play
           </Link>
-          <WatchlistButton
-            key={`${active.mediaType}-${active.id}`}
-            tmdbid={active.id}
-            mediaType={active.mediaType}
-            title={active.title}
-            posterPath={null}
-            voteAverage={active.rating ?? 0}
-            quiet
-          />
+          {active.mediaType === "anime" ? (
+            <Link
+              href={detailHref}
+              prefetch={false}
+              className="inline-flex h-12 items-center gap-2 rounded-full border border-[var(--nf-line-strong)] bg-white/[0.04] px-6 text-[15px] font-bold text-nf-text backdrop-blur-md transition hover:border-[var(--nf-gold-line)] hover:text-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            >
+              <Info className="size-[18px]" />
+              Details
+            </Link>
+          ) : (
+            <WatchlistButton
+              key={`${active.mediaType}-${active.id}`}
+              tmdbid={active.id}
+              mediaType={active.mediaType}
+              title={active.title}
+              posterPath={null}
+              voteAverage={active.rating ?? 0}
+              quiet
+            />
+          )}
         </div>
       </div>
 
