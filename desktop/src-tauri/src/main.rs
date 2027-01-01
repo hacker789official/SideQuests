@@ -8,7 +8,7 @@ use downloads::DownloadState;
 use tauri::{Manager, Url, WebviewUrl, WebviewWindowBuilder};
 use tauri_plugin_deep_link::DeepLinkExt;
 
-const DEFAULT_URL: &str = "https://sidequests-arnavarana789-9179s-projects.vercel.app";
+const DEFAULT_URL: &str = "https://sidequestsofficial.vercel.app";
 
 fn main() {
     let base: Url = option_env!("NIGHTFALL_APP_URL")

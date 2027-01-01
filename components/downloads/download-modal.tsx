@@ -76,6 +76,11 @@ const binaryHint = () => {
   return "Windows_x64-portable"
 }
 
+// Stable empty default: a fresh [] per render made the open-effect below
+// fire on every render, looping Radix Presence setState ("Maximum update
+// depth exceeded") and crashing the page when the dialog opened.
+const EMPTY_SUBTITLES: DownloadSubtitle[] = []
+
 export function DownloadModal({
   open,
   onOpenChange,
@@ -86,7 +91,7 @@ export function DownloadModal({
   season,
   episode,
   posterPath,
-  interceptedSubtitles = [],
+  interceptedSubtitles = EMPTY_SUBTITLES,
 }: DownloadModalProps) {
   const { downloads, start, refresh } = useDownloads()
   const [isDesktop, setIsDesktop] = useState(false)

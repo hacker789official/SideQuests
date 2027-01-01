@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
     url:
       process.env.NIGHTFALL_APP_URL ||
       process.env.SIDEQUESTS_APP_URL ||
-      "https://sidequests-arnavarana789-9179s-projects.vercel.app",
+      "https://sidequestsofficial.vercel.app",
     cleartext: false,
   },
   android: { backgroundColor: "#000000" },

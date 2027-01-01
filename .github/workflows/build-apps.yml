@@ -215,3 +215,33 @@ jobs:
             desktop/src-tauri/target/release/bundle/deb/*.deb
             desktop/src-tauri/target/release/bundle/appimage/*.AppImage
             desktop/src-tauri/target/release/bundle/rpm/*.rpm
+
+  # -------------------------------------------------------------------------
+  # GitHub Release — publishes the built apps as downloadable assets.
+  # Runs only on version tags (v*), e.g. `git tag v2.0.0 && git push origin v2.0.0`
+  # -------------------------------------------------------------------------
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, desktop]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all app artifacts
+        uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: release-assets
+
+      - name: List release assets
+        run: find release-assets -type f -exec ls -lh {} \;
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Nightfall ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: release-assets/**
